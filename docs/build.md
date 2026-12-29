@@ -1,0 +1,62 @@
+# US executable layout
+
+The boot program loads at `0x80012000`. The seven programs under `X/` all
+load at `0x80023000`. Each needs its own symbols, linker script and ELF.
+Use the disc spelling `TITTLE`. The program names in Stagecoach are lowercase.
+
+## Memory ranges
+
+The boot startup routine clears memory through `0x80022474` (exclusive).
+Six other executables specify their cleared storage in their headers.
+The following ends are exclusive.
+
+| Program | Entry | Runtime gp | BSS start | BSS end |
+| --- | --- | --- | --- | --- |
+| main | 0x800139B0 | 0x8001BDC0 | 0x8001BDDC | 0x80022474 |
+| loader | 0x80024030 | 0x8005F274 | 0x8005F3D0 | 0x8006F2DC |
+| movie | 0x800245B8 | 0x8004D12C | 0x8004D1B8 | 0x800B5184 |
+| game | 0x80056420 | 0x8008CD4C | 0x8008CF2C | 0x800FA048 |
+| gamevs | 0x8003F814 | 0x800725CC | 0x80072894 | 0x800E7188 |
+| stop | 0x800272F8 | 0x8008CF1C | Unknown | Unknown |
+| missel | 0x80025BFC | 0x80089850 | 0x80089ED4 | 0x800CD564 |
+| tittle | 0x80035858 | 0x80122CC8 | 0x80122F24 | 0x8014624C |
+
+Splat adds `bss_size` to the padded image end. This differs from the
+header's BSS length when the clear range overlaps sector padding. For
+GAMEVS the linked NOLOAD section includes a 0x94-byte gap before the
+header's clear range. STOP supplies zero for both fields. Its project
+end currently marks the padded image end. Check the loader and memory
+references before assigning any further storage to STOP.
+
+## Tooling notes
+
+- Stagecoach's extraction hook normalizes the standalone disc files into
+  the lower-case image and executable pairs that its verifier expects.
+  The Makefile requires all pairs because the verifier can skip programs
+  absent from both the manifest and the extraction directory.
+- Stagecoach's `mkexe.py` lacks BSS options. The secondary executable
+  wrapper calls `psxexe.build` with `entry`, `bss` and `end` from
+  `stagecoach.toml`. No header bytes are copied from the input.
+- Splat decodes some division overflow guards as `tge`. GNU as rejects
+  those under R3000. Only the generated assembly for secondary programs
+  uses MIPS II mode. C and boot assembly retain the R3000 target.
+- Stagecoach parses per-unit compiler flags from Makefile object lists.
+  Keep the intermediate `CLUT_OBJECTS` variable so `trycc.py` sees the
+  same optimization setting as Make.
+
+## Compiler work to revisit
+
+The three boot routines match at -O0 and the seven copies of GetClut
+match at -O2. These small samples cannot distinguish all compiler
+versions or small-data thresholds. Test longer functions with control
+flow, calls and global references before selecting defaults.
+
+- GAME, GAMEVS and STOP have many filled call delay slots and no observed
+  gp-relative loads or stores before their entry stubs. Try -O2 -G0 first
+  in those ranges.
+- MISSEL and TITTLE have optimized code with gp-relative accesses.
+  Try -O2 -G8, then check global sizes and placement against the link.
+- LOADER and MOVIE also use gp-relative addressing. Separate application
+  code from shared library code before inferring flags for each unit.
+- Refine the rodata, data and small-data boundaries as symbols are
+  identified. The current coarse splits establish reproducible builds.

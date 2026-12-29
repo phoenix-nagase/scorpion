@@ -1,0 +1,44 @@
+name: scorpion_usa_game
+sha1: 9e662254980390ba56cdb0c9904d5236119876a6
+
+options:
+  platform: psx
+  basename: game
+  base_path: ../..
+  target_path: disc/usa/game.text
+  asm_path: asm/usa/game
+  src_path: src/game
+  build_path: build/usa
+  ld_script_path: config/usa/game.ld
+  elf_path: build/usa/game.elf
+
+  compiler: GCC
+  gp_value: 0x8008CD4C
+  symbol_addrs_path: config/usa/symbol_addrs.game.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.game.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.game.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  ld_bss_is_noload: true
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+
+segments:
+  - name: game
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    # Header BSS overlaps 0xD4 bytes of sector padding.
+    bss_size: 0x6D048
+    subsegments:
+      - [0x0, rodata]
+      - [0x1998, asm, game]
+      - [0x336B8, c, clut]
+      - [0x336D0, asm, game_tail]
+      - [0x5DF88, data]
+      - { start: 0x69F2C, type: bss, vram: 0x8008CF2C }
+  - [0x6A000]

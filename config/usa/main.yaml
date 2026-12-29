@@ -35,7 +35,7 @@ segments:
     start: 0x0
     vram: 0x80012000
     # From the end of the image to the end crt0 clears to.
-    bss_size: 0x6698
+    bss_size: 0x6474
     subsegments:
       - [0x0, rodata]
       - [0x19A8, asm, crt0]

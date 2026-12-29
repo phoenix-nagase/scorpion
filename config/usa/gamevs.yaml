@@ -1,0 +1,44 @@
+name: scorpion_usa_gamevs
+sha1: 24aec39f60c0a6b2bbb7aad1c8d4ddca72c1904c
+
+options:
+  platform: psx
+  basename: gamevs
+  base_path: ../..
+  target_path: disc/usa/gamevs.text
+  asm_path: asm/usa/gamevs
+  src_path: src/gamevs
+  build_path: build/usa
+  ld_script_path: config/usa/gamevs.ld
+  elf_path: build/usa/gamevs.elf
+
+  compiler: GCC
+  gp_value: 0x800725CC
+  symbol_addrs_path: config/usa/symbol_addrs.gamevs.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.gamevs.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.gamevs.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  ld_bss_is_noload: true
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+
+segments:
+  - name: gamevs
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    # Include the 0x94-byte gap before the header BSS at 0x80072894.
+    bss_size: 0x74988
+    subsegments:
+      - [0x0, rodata]
+      - [0x13F4, asm, gamevs]
+      - [0x1F7C0, c, clut]
+      - [0x1F7D8, asm, gamevs_tail]
+      - [0x4737C, data]
+      - { start: 0x4F800, type: bss, vram: 0x80072800 }
+  - [0x4F800]

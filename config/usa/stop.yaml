@@ -1,0 +1,41 @@
+name: scorpion_usa_stop
+sha1: 649790cfbc72bdfc129e9e0c4328eb880b67ea99
+
+options:
+  platform: psx
+  basename: stop
+  base_path: ../..
+  target_path: disc/usa/stop.text
+  asm_path: asm/usa/stop
+  src_path: src/stop
+  build_path: build/usa
+  ld_script_path: config/usa/stop.ld
+  elf_path: build/usa/stop.elf
+
+  compiler: GCC
+  gp_value: 0x8008CF1C
+  symbol_addrs_path: config/usa/symbol_addrs.stop.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.stop.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.stop.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  ld_bss_is_noload: true
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+
+segments:
+  - name: stop
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    subsegments:
+      - [0x0, rodata]
+      - [0xEE8, asm, stop]
+      - [0x7CEC, c, clut]
+      - [0x7D04, asm, stop_tail]
+      - [0x21134, data]
+  - [0x6A000]

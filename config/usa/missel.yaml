@@ -1,0 +1,44 @@
+name: scorpion_usa_missel
+sha1: 4be282d88c3227f821237f6375d54eeceeed1385
+
+options:
+  platform: psx
+  basename: missel
+  base_path: ../..
+  target_path: disc/usa/missel.text
+  asm_path: asm/usa/missel
+  src_path: src/missel
+  build_path: build/usa
+  ld_script_path: config/usa/missel.ld
+  elf_path: build/usa/missel.elf
+
+  compiler: GCC
+  symbol_addrs_path: config/usa/symbol_addrs.missel.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.missel.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.missel.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  ld_bss_is_noload: true
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+  gp_value: 0x80089850
+
+segments:
+  - name: missel
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    # splat adds bss_size to the padded file end. BSS starts in that padding.
+    bss_size: 0x43564
+    subsegments:
+      - [0x0, rodata]
+      - [0x2BF4, asm, missel]
+      - [0x2263C, c, clut]
+      - [0x22654, asm, missel_tail]
+      - [0x4AF68, data]
+      - { start: 0x66ED4, type: bss, vram: 0x80089ED4 }
+  - [0x67000]

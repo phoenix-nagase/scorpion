@@ -1,4 +1,4 @@
-# Air Combat US boot program
+# Air Combat US programs
 #   make setup DISC=/path/to/track01.bin   # extract (tools/extract.py)
 #   make split                             # asm/ and the linker script
 #   make                                   # build and verify
@@ -37,27 +37,30 @@ LD          := $(CROSS)ld
 OBJCOPY     := $(CROSS)objcopy
 ASFLAGS      = -EL -march=r3000 -mabi=32 -I. -Iinclude -no-pad-sections -O0 -G0
 
-CONFIG      := config/$(REGION)/main.yaml
-LD_SCRIPT   := config/$(REGION)/main.ld
+CONFIG      := config/$(REGION)
 BUILD       := build/$(REGION)
-ELF         := $(BUILD)/main.elf
-IMAGE       := $(BUILD)/main.text
-EXE         := $(BUILD)/$(VERSION)
-UNDEF_LD    := $(BUILD)/undefined.ld
-GP_LD       := config/$(REGION)/gp.ld
-
-# Top-level assembly and the C units; nonmatchings/ comes in through the
-# stubs. A piece of data named after a C unit is that unit's own: its C
-# supplies the bytes, so the split's assembly of it is left out.
-C_FILES     := $(shell find src -maxdepth 1 -name '*.c' 2>/dev/null | sort)
-OWNED_RODATA = $(foreach c,$(2),$(foreach s,rodata data sdata sbss bss,asm/$(REGION)/$(1)/data/$(basename $(notdir $(c))).$(s).s))
-S_FILES     := $(filter-out $(call OWNED_RODATA,main,$(C_FILES)),\
-               $(shell find asm/$(REGION)/main -name '*.s' -not -path '*/nonmatchings/*' 2>/dev/null | sort))
-O_FILES     := $(addprefix $(BUILD)/,$(addsuffix .o,$(S_FILES) $(C_FILES)))
-
+PROGRAMS    := main loader movie game gamevs stop missel tittle
+SECONDARY   := $(filter-out main,$(PROGRAMS))
+EXES        := $(BUILD)/$(VERSION) $(addprefix $(BUILD)/,$(addsuffix .exe,$(SECONDARY)))
 HEADERS     := $(shell find include -name '*.h' 2>/dev/null)
-STUB_ASM    := $(shell find asm/$(REGION)/main -path '*/nonmatchings/*' -name '*.s' 2>/dev/null)
-$(addprefix $(BUILD)/,$(addsuffix .o,$(C_FILES))): $(HEADERS) $(STUB_ASM)
+
+# Keep input lists separate. The programs share addresses and symbol names.
+OWNED_RODATA = $(foreach c,$(2),$(foreach s,rodata data sdata sbss bss,asm/$(REGION)/$(1)/data/$(basename $(notdir $(c))).$(s).s))
+define program_rules
+C_$(1) := $(wildcard $(if $(filter main,$(1)),src,src/$(1))/*.c)
+ASM_$(1) := $(shell find asm/$(REGION)/$(1) -name '*.s' -not -path '*/nonmatchings/*' 2>/dev/null | sort)
+S_$(1) := $$(filter-out $$(call OWNED_RODATA,$(1),$$(C_$(1))),$$(ASM_$(1)))
+OBJ_$(1) := $$(addprefix $(BUILD)/,$$(addsuffix .o,$$(S_$(1)) $$(C_$(1))))
+$$(addprefix $(BUILD)/,$$(addsuffix .o,$$(C_$(1)))): $$(HEADERS) $(wildcard asm/$(REGION)/$(1)/nonmatchings/*/*.s)
+$(BUILD)/$(1).undefined.ld: $(CONFIG)/undefined_funcs_auto$(2).txt $(CONFIG)/undefined_syms_auto$(2).txt
+	@mkdir -p $$(@D)
+	cat $$^ > $$@
+
+$(BUILD)/$(1).elf: $$(OBJ_$(1)) $(BUILD)/$(1).undefined.ld $(CONFIG)/gp$(2).ld $(CONFIG)/$(1).ld
+	$(LD) -EL --no-check-sections -T $(CONFIG)/gp$(2).ld -T $(BUILD)/$(1).undefined.ld \
+	      -T $(CONFIG)/$(1).ld -Map $(BUILD)/$(1).map -o $$@ $$(OBJ_$(1))
+endef
+$(foreach p,$(PROGRAMS),$(eval $(call program_rules,$(p),$(if $(filter main,$(p)),,.$(p)))))
 
 .PHONY: all setup split build verify clean distclean diff progress
 .DEFAULT_GOAL := all
@@ -79,13 +82,25 @@ setup:
 	@test -n "$(DISC)" || { echo "usage: make setup DISC=/path/to/disc.bin"; exit 1; }
 	$(PYTHON) tools/extract.py "$(DISC)"
 
-split: $(CONFIG)
-	rm -rf asm/$(REGION)/main $(LD_SCRIPT)
-	$(PYTHON) -m splat split $(CONFIG)
+# The palette lookup routine matches with optimization in each X/ program.
+CLUT_UNITS := game/clut gamevs/clut loader/clut movie/clut stop/clut tittle/clut missel/clut
+CLUT_OBJECTS := $(CLUT_UNITS:%=$(BUILD)/src/%.c.o)
+$(CLUT_OBJECTS): CC1FLAGS += -O2
 
+# Run splat serially because it writes shared include files.
+split:
+	@set -e; for p in $(PROGRAMS); do \
+	    rm -rf asm/$(REGION)/$$p $(CONFIG)/$$p.ld; \
+	    $(PYTHON) -m splat split $(CONFIG)/$$p.yaml; \
+	done
+
+# Secondary programs contain SDK division traps decoded as tge by splat.
+# Accept that encoding for generated assembly only. Keep C on R3000.
+$(BUILD)/asm/$(REGION)/main/%.s.o: AS_ARCH = -march=r3000
+AS_ARCH = -march=mips2
 $(BUILD)/%.s.o: %.s
 	@mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -o $@ $<
+	$(AS) $(filter-out -march=%,$(ASFLAGS)) $(AS_ARCH) -o $@ $<
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c
@@ -99,35 +114,33 @@ $(BUILD)/%.c.o: %.c
 	$(MASPSX) $(MASPSXFLAGS) < $(BUILD)/$*.s > $(BUILD)/$*.masm
 	$(AS) $(ASFLAGS) -o $@ $(BUILD)/$*.masm
 
-$(UNDEF_LD): config/$(REGION)/undefined_funcs_auto.txt config/$(REGION)/undefined_syms_auto.txt
-	@mkdir -p $(dir $@)
-	cat $^ > $@
-
-$(ELF): $(O_FILES) $(UNDEF_LD) $(GP_LD) $(LD_SCRIPT)
-	$(LD) -EL --no-check-sections -T $(GP_LD) -T $(UNDEF_LD) -T $(LD_SCRIPT) \
-	      -Map $(BUILD)/main.map -o $@ $(O_FILES)
-
-$(IMAGE): $(ELF)
+.PRECIOUS: $(BUILD)/%.text
+$(BUILD)/%.text: $(BUILD)/%.elf
 	$(OBJCOPY) -O binary $< $@
 	$(PYTHON) tools/padimage.py $@
 
-$(EXE): $(IMAGE)
+$(BUILD)/$(VERSION): $(BUILD)/main.text $(CONFIG)/region.mk
 	$(PYTHON) tools/mkexe.py $< $@ --entry $(ENTRY) --addr $(LOAD_ADDR) \
 	          --sp $(SP_ADDR) --region $(REGION_TAG)
 
-build: $(EXE)
+$(BUILD)/%.exe: $(BUILD)/%.text scripts/wrap.py stagecoach.toml $(CONFIG)/region.mk
+	$(PYTHON) scripts/wrap.py $< $@ $(REGION_TAG) $(SP_ADDR)
 
-verify: $(EXE)
+build: $(EXES)
+
+# Stagecoach skips optional unextracted programs. All eight are required here.
+REFERENCES := $(addprefix disc/$(REGION)/,$(addsuffix .text,$(PROGRAMS)) $(addsuffix .exe,$(SECONDARY)) $(VERSION))
+verify: build $(REFERENCES)
 	@$(PYTHON) tools/verify.py $(REGION)
 
 progress:
 	@$(PYTHON) tools/progress.py $(REGION)
 
-diff: $(IMAGE)
+diff: build $(REFERENCES)
 	@$(PYTHON) tools/verify.py $(REGION) --verbose
 
 clean:
 	rm -rf build
 
 distclean: clean
-	rm -rf asm config/*/main.ld config/*/undefined_*_auto*.txt
+	rm -rf asm $(addprefix $(CONFIG)/,$(addsuffix .ld,$(PROGRAMS))) $(CONFIG)/undefined_*_auto*.txt

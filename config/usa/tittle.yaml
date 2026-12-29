@@ -1,0 +1,44 @@
+name: scorpion_usa_tittle
+sha1: 0ac1ef4dba78decf21240390063f87170bc1e754
+
+options:
+  platform: psx
+  basename: tittle
+  base_path: ../..
+  target_path: disc/usa/tittle.text
+  asm_path: asm/usa/tittle
+  src_path: src/tittle
+  build_path: build/usa
+  ld_script_path: config/usa/tittle.ld
+  elf_path: build/usa/tittle.elf
+
+  compiler: GCC
+  symbol_addrs_path: config/usa/symbol_addrs.tittle.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.tittle.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.tittle.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  ld_bss_is_noload: true
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+  gp_value: 0x80122CC8
+
+segments:
+  - name: tittle
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    # splat adds bss_size to the padded file end. BSS starts in that padding.
+    bss_size: 0x2324C
+    subsegments:
+      - [0x0, rodata]
+      - [0x11CC, asm, tittle]
+      - [0x1639C, c, clut]
+      - [0x163B4, asm, tittle_tail]
+      - [0x30E24, data]
+      - { start: 0xFFF24, type: bss, vram: 0x80122F24 }
+  - [0x100000]

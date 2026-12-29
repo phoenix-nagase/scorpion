@@ -1,0 +1,3 @@
+_start = 0x80035858; // type:func
+main = 0x80025350; // type:func
+GetClut = 0x8003939C; // type:func

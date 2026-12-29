@@ -3,7 +3,9 @@ name = "Air Combat"
 
 [disc]
 volume_id = "AIRCOMBAT"
-files = []
+files = ["X/GAME.EXE", "X/GAMEVS.EXE", "X/STOP.EXE", "X/LOADER.EXE",
+         "X/MOVIE.EXE", "X/MISSEL.EXE", "X/TITTLE.EXE"]
+extract_hook = "scripts/extract_programs.py"
 
 [build]
 compiler = "gcc-2.6.3-psx"
@@ -15,6 +17,62 @@ load = 0x80012000
 gp = 0x8001BDC0
 end = 0x80022474
 text = [0x800139A8, 0x80019950]
+
+[programs.loader]
+load = 0x80023000
+gp = 0x8005F274
+end = 0x8006F2DC
+text = [0x80024028, 0x80044EAC]
+entry = 0x80024030
+bss = 0x8005F3D0
+
+[programs.movie]
+load = 0x80023000
+gp = 0x8004D12C
+end = 0x800B5184
+text = [0x80023964, 0x8003905C]
+entry = 0x800245B8
+bss = 0x8004D1B8
+
+[programs.game]
+load = 0x80023000
+gp = 0x8008CD4C
+end = 0x800FA048
+text = [0x80024998, 0x80080F88]
+entry = 0x80056420
+bss = 0x8008CF2C
+
+[programs.gamevs]
+load = 0x80023000
+gp = 0x800725CC
+end = 0x800E7188
+text = [0x800243F4, 0x8006A37C]
+entry = 0x8003F814
+bss = 0x80072894
+
+[programs.stop]
+load = 0x80023000
+gp = 0x8008CF1C
+end = 0x8008D000
+text = [0x80023EE8, 0x80044134]
+entry = 0x800272F8
+bss = 0x0
+
+[programs.missel]
+load = 0x80023000
+gp = 0x80089850
+end = 0x800CD564
+text = [0x80025BF4, 0x8006DF68]
+entry = 0x80025BFC
+bss = 0x80089ED4
+
+[programs.tittle]
+load = 0x80023000
+gp = 0x80122CC8
+end = 0x8014624C
+text = [0x800241CC, 0x80053E24]
+entry = 0x80035858
+bss = 0x80122F24
 
 [[releases]]
 tag = "usa"

@@ -1,0 +1,46 @@
+name: scorpion_usa_loader
+sha1: e787971181638f25a899d4f596ed4775d06d2e6a
+
+options:
+  platform: psx
+  basename: loader
+  base_path: ../..
+  target_path: disc/usa/loader.text
+  asm_path: asm/usa/loader
+  src_path: src/loader
+  build_path: build/usa
+  ld_script_path: config/usa/loader.ld
+  elf_path: build/usa/loader.elf
+
+  compiler: GCC
+  gp_value: 0x8005F274
+  symbol_addrs_path: config/usa/symbol_addrs.loader.txt
+  undefined_funcs_auto_path: config/usa/undefined_funcs_auto.loader.txt
+  undefined_syms_auto_path: config/usa/undefined_syms_auto.loader.txt
+
+  find_file_boundaries: true
+  disasm_unknown: true
+  do_c_func_detection: true
+  asm_inc_header: ""
+  subalign: 4
+  # The cleared data is not in the image: the link places it, and the build
+  # pads the image to a whole sector (tools/padimage.py).
+  ld_bss_is_noload: true
+  # Read-only data precedes code, as Sony's linker laid it out.
+  section_order: [".rodata", ".text", ".data", ".sbss", ".bss"]
+  ld_align_section_vram_end: false
+
+segments:
+  - name: loader
+    type: code
+    start: 0x0
+    vram: 0x80023000
+    bss_size: 0xFADC
+    subsegments:
+      - [0x0, rodata]
+      - [0x1028, asm, loader]
+      - [0xB454, c, clut]
+      - [0xB46C, asm, loader_tail]
+      - [0x21EAC, data]
+      - { start: 0x3C3D0, type: bss, vram: 0x8005F3D0 }
+  - [0x3C800]
