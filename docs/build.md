@@ -236,11 +236,13 @@ Compare section lengths as well as instructions when moving read-only
 data into C. The MISSEL hex alphabet occupies 16 bytes at offset 0x60.
 GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
 an explicit array bound. The byte initializer preserves the exact size.
-The next three reviewed text ranges now live in `missel/data/70.rodata`.
+The next three reviewed text ranges now live in `missel/data/B8.rodata`.
 Their offsets and the total size excluded from the data metric are unchanged.
 
-A useful probe extension would check the size of each supplied section
-against the split it replaces. Other open cases include scheduling
+Use `trycc.py --section-size .rodata=16` to catch the extra byte before
+linking. GAME and GAMEVS also use explicit initializers for this reason.
+The MISSEL CD table now occupies 0x80 through 0xB7. The TITTLE text at
+0x274 follows the object dispatcher table. Open cases include scheduling
 unaligned loads in the TITTLE hex renderer and checking the phase
 bounds used by the graphics angle helpers.
 

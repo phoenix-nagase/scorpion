@@ -22,10 +22,10 @@ extern u8 gLoaderColor[3];
 extern LoaderTables gLoaderTablesA, gLoaderTablesB;
 extern LoaderTables *gLoaderTables[2];
 
-void func_80024424(void);
+void initLoaderText(void);
 void func_80024E10(void);
 void func_80026130(void);
-void func_80027838(void);
+void updateLoaderActors(void);
 void stopSoundCounter(u32);
 int func_8002B574(u32);
 void ResetCallback(void);
@@ -42,13 +42,13 @@ int ResetGraph(int);
 void StopCallback(void);
 
 void initLoaderDisplay(void) {
-    func_80024424();
+    initLoaderText();
     func_80024E10();
 }
 
 void updateLoader(void) {
     func_80026130();
-    func_80027838();
+    updateLoaderActors();
 }
 
 void presentLoaderFrame(void) {

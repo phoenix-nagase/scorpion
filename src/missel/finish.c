@@ -3,7 +3,7 @@ extern volatile SelectionResult *gSelectionState;
 extern int gSelectionExitTimer;
 extern unsigned char gSelectionBackdrop[];
 extern short gSelectionNextMode, gSelectionNextScreen, gSelectionSequence;
-extern void stopSequence(short), func_8002953C(void);
+extern void stopSequence(short), stopSelectionCd(void);
 
 int finishSelection(void) {
     gSelectionBackdrop[0] = 0;
@@ -13,7 +13,7 @@ int finishSelection(void) {
         gSelectionState->mode = gSelectionNextMode;
         gSelectionState->screen = gSelectionNextScreen;
         stopSequence(gSelectionSequence);
-        func_8002953C();
+        stopSelectionCd();
         return 1;
     }
     return 0;
