@@ -329,3 +329,20 @@ The controller unit at 0x8003836C in LOADER has five matching copies in
 GAME, GAMEVS, STOP, MISSEL and TITTLE. Initialization saves the mode and
 sets the button word to all ones. The read wrapper complements the word
 after the BIOS call, so set bits represent pressed buttons.
+
+GAME and GAMEVS now enter through C. Both initialize the disc playlist
+and restore the shared state pointer. The single-player path saves
+campaign progress after the mission. The versus path loops through round
+selection and returns to program 4. The original GAME entry point copies
+an unused nine-byte label. The pause display draws five characters with
+changing horizontal spacing.
+
+The LOADER flight update now matches, including the transition out of
+the minigame. MISSEL includes the shop overlay, file sprites and model
+loading. The inactive path of `updateShopShade` can reach the shrink
+operation with an uninitialized group pointer. Check the caller's phase
+invariant before using this C outside the matching build.
+
+The SPU block splitter handles alignment gaps, terminal blocks and
+reserved reverb space. Separate temporaries for each split case keep
+the original register allocation without assembly constraints.

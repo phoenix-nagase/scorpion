@@ -2,7 +2,7 @@
 #include "scene.h"
 
 extern void ResetCallback(void), CdInit(void), initPadBuffers(void), gsInitGeometry(void);
-extern void func_8004A604(void), initMenuCards(void), ResetGraph(int), SetGraphDebug(int);
+extern void initGameSoundRegisters(void), initMenuCards(void), ResetGraph(int), SetGraphDebug(int);
 extern void gsInitGraph(int, int, int, int, int), gsDefineBuffers(int, int, int, int);
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
 extern int openSpuEvent(int, int, int, void *), enableSpuEvent(int);
@@ -21,7 +21,7 @@ void initTitleScreen(void) {
     CdInit();
     initPadBuffers();
     gsInitGeometry();
-    func_8004A604();
+    initGameSoundRegisters();
     initMenuCards();
     ResetGraph(0);
     SetGraphDebug(0);
@@ -63,7 +63,7 @@ extern void initMenuPlaylist(u16 *);
 extern void setMasterVolume(int, int);
 extern void setSoundMix(int, int, int);
 extern void setInputVolume(int, int, int);
-extern void func_8004E7E4(int);
+extern void setLoaderSpuMode(int);
 extern int *gSharedState;
 
 void initTitleAudio(void) {
@@ -77,7 +77,7 @@ void initTitleAudio(void) {
     setMasterVolume(127, 127);
     setSoundMix(0, 0, 1);
     setInputVolume(0, 127, 127);
-    func_8004E7E4(0);
+    setLoaderSpuMode(0);
 }
 
 extern u8 gTitleSequenceTable[], gTitleSequenceData[], *gTitleBankHead, *gTitleBank;

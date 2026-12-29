@@ -66,7 +66,40 @@ def schedule_spill(match):
     return match['head'] + match['spill'] + match['setup']
 
 
+
+# The incoming stack word is outside this frame. Only move a scalar
+# remainder by a positive immediate, so neither division trap can fire.
+REMAINDER = re.compile(
+    r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n"
+    rf"\tsubu\t\$sp,\$sp,(?P<size>{OFFSET})\n)"
+    rf"(?P<saves>(?:{SAVE})+)"
+    rf"(?P<first>\tsw\t\$(?P<reg>1[6-9]|2[0-3]),{OFFSET}\(\$sp\)\n)"
+    rf"(?P<math>\tlw\t\$(?P=reg),(?P<arg>{OFFSET})\(\$sp\)\n"
+    r"\tli\t\$(?P<div>[23]),0x(?P<literal>[0-9a-fA-F]{8})[ \t]*(?:#[^\n]*)?\n"
+    r"(?: #APP\n #NO_APP\n)?"
+    r"\trem\t\$(?P=reg),\$(?P=reg),\$(?P=div)\n)"
+)
+
+
+def schedule_remainder(match):
+    size, arg = int(match['size']), int(match['arg'])
+    if size % 8 or arg % 4 or not size + 16 <= arg <= 32764:
+        return match[0]
+    if not 0 < int(match['literal'], 16) <= 32767:
+        return match[0]
+    regs, slots = set(), set()
+    for line in (match['saves'] + match['first']).splitlines():
+        reg, slot = map(int, re.findall(r'\d+', line))
+        if slot >= size or slot % 4 or reg in regs or slot in slots:
+            return match[0]
+        regs.add(reg)
+        slots.add(slot)
+    return match['head'] + match['first'] + match['math'] + match['saves']
+
+
 def prepare(text):
+    text = REMAINDER.sub(schedule_remainder, text)
+
     def schedule(match):
         size = int(match['size'])
         if size > 32767 or size % 8:

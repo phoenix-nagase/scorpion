@@ -1,9 +1,9 @@
-extern void func_80038EEC(int, char *, ...);
+extern void printDebugFont(int, char *, ...);
 extern int gTitleBuffer, gTitleMaxScanline, gTitleWindows[], gTitleDebug, gTitleScanline, gMenuScriptError, gTitleTimer;
 extern char gTitleNumberFormat[], gTitleScanFormat[], gTitleMaxFormat[], gTitleTimerFormat[];
 extern int gTitleCounter, gTitleStat0, gTitleStat1, gTitleStat2, gTitleStat3, gTitleStat4;
 
-#define PRINT func_80038EEC
+#define PRINT printDebugFont
 #define WINDOW gTitleWindows[gTitleBuffer]
 
 void printTitleStats(void) {

@@ -11,7 +11,7 @@ extern u8 gTitlePackets[][6000];
 extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
 extern void titleStubA(void), titleStubB(void), runTitleScript(MenuObject *), drawTitleObject(MenuObject *);
-extern int func_800359A4(int), VSync(int), ResetGraph(int);
+extern int readSoundCounter(int), VSync(int), ResetGraph(int);
 extern void stopSoundCounter(int), gsSwapBuffers(void), panMenuScreen(int, int);
 extern void gsSortClear(u8, u8, u8, SelectionOT *);
 extern void func_8003C0AC(TitleSprite *, SelectionOT *, int);
@@ -41,7 +41,7 @@ void runTitleFrame(void) {
             drawTitleObject(&gMenuObjects[i]);
     }
     DrawSync(0);
-    gTitleScanline = func_800359A4(0xF2000001);
+    gTitleScanline = readSoundCounter(0xF2000001);
     VSync(0);
     stopSoundCounter(0xF2000001);
     ResetGraph(1);

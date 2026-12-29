@@ -3,7 +3,7 @@
 int gSelectionFrames, gSelectionTimeCount;
 extern int gSelectionTimes[];
 extern void gsSwapBuffers(void), stopSoundCounter(int), func_8004BD9C(void *), gsDrawOT(SelectionOT *);
-extern int func_80040EC0(int);
+extern int readSoundCounter(int);
 
 void flipSelectionBuffers(void) {
     gsSwapBuffers();
@@ -17,5 +17,5 @@ void drawSelectionTable(void *offset, SelectionOT *ot) {
 }
 
 void recordSelectionTime(void) {
-    gSelectionTimes[gSelectionTimeCount++] = func_80040EC0(0xF2000001);
+    gSelectionTimes[gSelectionTimeCount++] = readSoundCounter(0xF2000001);
 }

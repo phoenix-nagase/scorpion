@@ -13,6 +13,23 @@ class PrologueTest(unittest.TestCase):
     tail = "\t.set\tmacro\n\t.set\treorder\n"
     source = head + save1 + copy + ra + branch + save0 + tail
 
+
+    def test_incoming_remainder(self):
+        head = self.head.replace("\tlw\t$2,flag\n", "")
+        math = ("\tlw\t$16,48($sp)\n\tli\t$2,0x0000000a\t# 10\n"
+                " #APP\n #NO_APP\n\trem\t$16,$16,$2\n")
+        source = head + self.ra + self.save1 + self.save0 + math
+        expected = head + self.save0 + math + self.ra + self.save1
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("48(", "20("), ("48(", "47("), ("20(", "16("),
+                         ("20(", "32("), ("20(", "21("), ("$17", "$16"),
+                         ("0000000a", "00000000"), ("0000000a", "ffffffff"),
+                         ("$16,$16", "$16,$17"), ("rem", "div"),
+                         (" #APP\n", " #APP\n\tnop\n")):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
     def test_move_to_slot(self):
         expected = self.head + self.ra + self.save1 + self.save0 + self.branch + self.copy + self.tail
         self.assertEqual(prepare(self.source), expected)

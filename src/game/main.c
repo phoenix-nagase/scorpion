@@ -1,0 +1,51 @@
+#include "types.h"
+
+extern void CdInit(void);
+extern void EnterCriticalSection(void);
+extern void ResetCallback(void);
+extern void ResetGraph(int);
+extern void SetGraphDebug(int);
+extern void SsVabClose(s16);
+extern void StopCallback(void);
+extern void applyMissionBonuses(void);
+extern void awardCampaignUnlocks(void);
+extern void closeSoundDriver(void);
+extern void runMission(void);
+extern void func_8002E43C(void);
+extern void func_80031B48(void);
+extern void func_80056568(int);
+extern void initDiscPlaylist(void *);
+extern void restoreMissionConfig(void);
+extern void saveMissionConfig(void);
+extern void stopPadState(void);
+extern void stopSoundTick(void);
+typedef struct { char bytes[9]; } Label;
+extern Label gFlightLabel;
+extern u8 gFlightPlaylist;
+extern void *gDiscBase;
+extern s16 gFlightBank;
+
+void main(void) {
+    Label label = gFlightLabel; /* FAKE(pad): preserve the unused label copy. */
+    ResetCallback();
+    gDiscBase = (void *)0x80010000;
+    CdInit();
+    initDiscPlaylist(&gFlightPlaylist);
+    ResetGraph(0);
+    restoreMissionConfig();
+    func_8002E43C();
+    SetGraphDebug(0);
+    EnterCriticalSection();
+    func_80031B48();
+    runMission();
+    applyMissionBonuses();
+    awardCampaignUnlocks();
+    saveMissionConfig();
+    SsVabClose(gFlightBank);
+    stopSoundTick();
+    closeSoundDriver();
+    func_80056568(0xF2000001);
+    stopPadState();
+    ResetGraph(3);
+    StopCallback();
+}

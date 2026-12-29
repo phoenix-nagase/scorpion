@@ -5,7 +5,7 @@ extern int gSelectionCurrentView, gSelectionPadLock, gSelectionUpdateTime;
 extern volatile unsigned short gSelectionPadHeld[], gScorePortPressed[];
 extern void gsClearOT(int, int, SelectionOT *), setupSelectionView(int), GsSetView2(int *);
 extern void GsSetProjection(int), stepSelectionMenu(void), func_8002D0E4(void), func_8002D118(void);
-extern int func_80040EC0(int);
+extern int readSoundCounter(int);
 
 void updateSelectionViews(void) {
     unsigned i;
@@ -30,6 +30,6 @@ void updateSelectionViews(void) {
         stepSelectionMenu();
         func_8002D0E4();
     }
-    gSelectionUpdateTime = func_80040EC0(0xF2000001);
+    gSelectionUpdateTime = readSoundCounter(0xF2000001);
     func_8002D118();
 }

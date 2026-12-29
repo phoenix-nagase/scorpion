@@ -6,7 +6,7 @@ extern int ResetGraph(int);
 extern void CdInit(void);
 extern void initStopPad(void);
 extern void gsInitGeometry(void);
-extern void func_8003832C(void);
+extern void initGameSoundRegisters(void);
 extern int *gSharedState;
 extern void initStopDebug(void);
 extern void initMenuCamera(void);
@@ -29,7 +29,7 @@ void initStopScreen(void) {
     CdInit();
     initStopPad();
     gsInitGeometry();
-    func_8003832C();
+    initGameSoundRegisters();
     gSharedState = (int *)0x80010000;
     initStopAudio();
     initStopObjects();
@@ -58,7 +58,7 @@ extern void func_80038AA4(void), func_80038AB8(void);
 extern void setMasterVolume(int, int);
 extern void setSoundMix(int, int, int);
 extern void setInputVolume(int, int, int);
-extern void func_80038C8C(int);
+extern void setLoaderSpuMode(int);
 
 void initStopAudio(void) {
     gStopCdActive = 0;
@@ -76,7 +76,7 @@ void initStopAudio(void) {
     setMasterVolume(127, 127);
     setSoundMix(0, 0, 1);
     setInputVolume(0, 127, 127);
-    func_80038C8C(0);
+    setLoaderSpuMode(0);
 }
 
 extern int gStopDone;

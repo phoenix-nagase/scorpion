@@ -2,7 +2,7 @@
 
 extern void initTitleScreen(void), stopSoundCounter(int), updateTitlePad(void);
 extern void runTitleFrame(void), updateMenuPlaylist(void), stopSoundVoice(short);
-extern void stopSequence(short), func_8004E7E4(int), setMasterVolume(int, int);
+extern void stopSequence(short), setLoaderSpuMode(int), setMasterVolume(int, int);
 extern void func_8004A3D0(short, int, int), func_8004FAE0(short), SsVabClose(short);
 extern void stopSoundTick(void), closeSoundDriver(void), func_80035A10(void);
 extern void stopPadState(void), StopCallback(void);
@@ -46,7 +46,7 @@ done:
     }
     for (i = 0; i < 24; i++) stopSoundVoice(i);
     stopSequence(gTitleSequence);
-    func_8004E7E4(1);
+    setLoaderSpuMode(1);
     setMasterVolume(0, 0);
     func_8004A3D0(gTitleSequence, 0, 0);
     VSync(3);

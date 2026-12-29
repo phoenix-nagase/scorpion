@@ -23,14 +23,14 @@ extern LoaderTables gLoaderTablesA, gLoaderTablesB;
 extern LoaderTables *gLoaderTables[2];
 
 void initLoaderText(void);
-void func_80024E10(void);
-void func_80026130(void);
+void chooseLoaderScreen(void);
+void updateLoaderScreen(void);
 void updateLoaderActors(void);
 void stopSoundCounter(u32);
-int func_8002B574(u32);
+int readSoundCounter(u32);
 void ResetCallback(void);
-void func_80026E3C(void);
-void func_8002B2B4(void);
+void initLoader(void);
+void readLoaderPad(void);
 int updateLoaderResources(void);
 void updateDiscQueue(void);
 int VSync(int);
@@ -43,11 +43,11 @@ void StopCallback(void);
 
 void initLoaderDisplay(void) {
     initLoaderText();
-    func_80024E10();
+    chooseLoaderScreen();
 }
 
 void updateLoader(void) {
-    func_80026130();
+    updateLoaderScreen();
     updateLoaderActors();
 }
 
@@ -85,7 +85,7 @@ void beginLoaderFrame(void) {
 
 void syncLoaderFrame(void) {
     DrawSyncCallback(0);
-    gLoaderSyncTick = func_8002B574(0xf2000001);
+    gLoaderSyncTick = readSoundCounter(0xf2000001);
 }
 
 void drawLoaderTables(void) {
@@ -101,14 +101,14 @@ void func_80024310(void) {
 
 int main(void) {
     ResetCallback();
-    func_80026E3C();
+    initLoader();
     initLoaderDisplay();
     SetDispMask(1);
     do {
         beginLoaderFrame();
-        func_8002B2B4();
+        readLoaderPad();
         updateLoader();
-        gLoaderTick = func_8002B574(0xf2000001);
+        gLoaderTick = readSoundCounter(0xf2000001);
         flushLoaderText();
         updateLoaderResources();
         updateDiscQueue();

@@ -7,10 +7,10 @@ extern volatile short gSelectionPadHeld[], gScorePortPressed[];
 short gSelectionNextScreen, gSelectionNextMode;
 extern short gSelectionSequence, gSelectionBankId;
 extern void selectionMenuHook(void), resetSelectionCampaign(void), advanceSelectionCampaign(void), applySelectionOptions(void);
-extern void resetSelectionObjects(void), func_8003F3F0(void), func_8003B800(void), func_80030EE4(void);
-extern void func_80037274(void), func_80038C80(void), initTitleGlyphs(void);
+extern void resetSelectionObjects(void), registerDemoSprites(void), func_8003B800(void), registerMapCallbacks(void);
+extern void registerShopCallbacks(void), registerHangarCallbacks(void), initTitleGlyphs(void);
 extern int func_8003CDD8(void), func_8003191C(void), func_800384C4(void), func_80039914(void);
-extern int finishSelection(void), func_8003F4EC(void);
+extern int finishSelection(void), runSelectionFiles(void);
 extern void func_80069C24(short), SsVabClose(short);
 
 void stepSelectionMenu(void) {
@@ -32,11 +32,11 @@ void stepSelectionMenu(void) {
         else advanceSelectionCampaign();
         applySelectionOptions();
         resetSelectionObjects();
-        func_8003F3F0();
+        registerDemoSprites();
         func_8003B800();
-        func_80030EE4();
-        func_80037274();
-        func_80038C80();
+        registerMapCallbacks();
+        registerShopCallbacks();
+        registerHangarCallbacks();
         initTitleGlyphs();
         gSelectionNextScreen = 2;
         gSelectionNextMode = 0;
@@ -69,7 +69,7 @@ void stepSelectionMenu(void) {
         selectionMenuHook();
         break;
     case 7:
-        if (func_8003F4EC()) {
+        if (runSelectionFiles()) {
             gSelectionStep = 2;
             gSelectionResetPad = 1;
         }

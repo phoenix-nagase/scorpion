@@ -3,7 +3,7 @@
 extern void setMasterVolume(short, short);
 extern void setSoundMix(unsigned char, unsigned char, unsigned char);
 extern void setInputVolume(unsigned char, short, short);
-extern void func_80068844(int);
+extern void setLoaderSpuMode(int);
 extern void func_80026780(void);
 
 void setupSelectionScene(void) {
@@ -19,7 +19,7 @@ void setupSelectionScene(void) {
     setMasterVolume(127, 127);
     setSoundMix(0, 0, 1);
     setInputVolume(0, 127, 127);
-    func_80068844(0);
+    setLoaderSpuMode(0);
     setupSelectionLights();
     func_80026780();
 }

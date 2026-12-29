@@ -246,8 +246,8 @@ data into C. The MISSEL hex alphabet occupies 16 bytes at offset 0x60.
 GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
 an explicit array bound. The byte initializer preserves the exact size.
 The difficulty and start prompts are in `missel/data/27C.rodata`. The
-briefings and card prompts follow the map icon table in
-`missel/data/360.rodata`. LOADER's loading text starts at 0x304 within
+briefings follow the map icon table. The card prompts follow the shop
+banner table in `missel/data/1A9C.rodata`. LOADER's loading text starts at 0x304 within
 the image, in `loader/data/C8.rodata`. These splits preserve all reviewed
 asset offsets and the size excluded from the data metric.
 
@@ -286,5 +286,12 @@ in the locally generated assembly until their linked bytes match.
 
 In the LOADER flight update at 0x8002ABF8 the two signed divisions
 use `break 7` for a zero divisor and `tge zero, zero, 93` at offsets
-+808 and +1348 for overflow. The current `--expand-div` probe emits
-`break 6` there. The fade loop also needs register allocation work.
++808 and +1348 for overflow. Use ASPSX 2.09 mode, `--expand-div` and `--march mips2` for these traps.
+Mode 2.09 disables the ordinary common GP handling, so this unit uses
+the explicit extern list. The fade loop keeps the base address live.
+The counter accessors instead use ASPSX 2.60 mode across seven programs.
+
+The GAMEVS HUD number routine computes a remainder from a caller stack
+argument before saving the remaining registers. The prologue pass
+restricts this scheduling to a positive immediate divisor and distinct
+save slots in the current frame.

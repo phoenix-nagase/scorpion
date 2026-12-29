@@ -4,14 +4,14 @@
 extern void CdInit(int); /* PROTO: this caller passes zero to the parameterless initializer */
 extern void initPadBuffers(void);
 extern void gsInitGeometry(void);
-extern void func_800609AC(void);
+extern void initGameSoundRegisters(void);
 extern void initMenuCards(void);
 
 void initSelectionDevices(void) {
     CdInit(0);
     initPadBuffers();
     gsInitGeometry();
-    func_800609AC();
+    initGameSoundRegisters();
     initMenuCards();
 }
 

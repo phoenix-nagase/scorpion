@@ -32,12 +32,12 @@ void drawStopLine(int y) {
     gsSortBox(&gStopBox, &gStopOT[gStopBuffer], 0);
 }
 
-extern void func_8002A83C(int, char *, ...);
+extern void printDebugFont(int, char *, ...);
 extern int gStopWindows[], gStopDebug, gStopScanline, gStopDrawError, gStopTimer;
 extern char gStopNumberFormat[], gStopScanFormat[], gStopMaxFormat[], gStopTimerFormat[];
 extern int gStopCounter0, gStopCounter1, gStopCounter2, gStopCounter3, gStopCounter4, gStopTextureCounter;
 
-#define PRINT func_8002A83C
+#define PRINT printDebugFont
 #define WINDOW gStopWindows[gStopBuffer]
 
 void printStopStats(void) {

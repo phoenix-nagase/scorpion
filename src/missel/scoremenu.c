@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_80068844(int);
+extern void setLoaderSpuMode(int);
 extern void playSelectionSound(int, int);
-#define SOUND(n) do { func_80068844(0); playSelectionSound((n), 0); } while (0)
+#define SOUND(n) do { setLoaderSpuMode(0); playSelectionSound((n), 0); } while (0)
 
 extern volatile u16 gScorePortPressed[];
 int gScoreConfirmationChoice, gScoreConfirmation;

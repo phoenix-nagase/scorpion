@@ -58,7 +58,7 @@ extern u8 gStopPackets[][4000];
 extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
 extern void drawStopLine(int), stopFrameHook(void), stopUpdateHook(void), runStopScript(MenuObject *);
-extern int func_800273E4(int);
+extern int readSoundCounter(int);
 extern void printStopStats(void), func_8002A5DC(int), stopSoundCounter(int), gsSwapBuffers(void);
 extern void panMenuScreen(int, int), gsSortClear(int, int, int, SelectionOT *), gsDrawOT(SelectionOT *);
 extern int VSync(int), ResetGraph(int);
@@ -82,7 +82,7 @@ void runStopFrame(void) {
             drawStopObject(&gStopObjects[i]);
     }
     DrawSync(0);
-    gStopScanline = func_800273E4(0xF2000001);
+    gStopScanline = readSoundCounter(0xF2000001);
     if (gStopDebug) {
         printStopStats();
         func_8002A5DC(gStopWindows[gStopBuffer]);

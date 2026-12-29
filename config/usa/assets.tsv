@@ -9,7 +9,7 @@ stop/data/21134.data	21134	62444	7 TIM images
 missel/data/0.rodata	20	40	menu text
 missel/data/27C.rodata	2D8	30C	difficulty and start prompts
 missel/data/360.rodata	3D0	1964	mission briefings
-missel/data/360.rodata	1B6C	1BE0	memory card prompts
+missel/data/1A9C.rodata	1B6C	1BE0	memory card prompts
 tittle/data/274.rodata	274	2A8	title text
 tittle/data/308.rodata	364	3D8	memory card prompts
 tittle/data/30E24.data	30E24	95A24	14 TIM images
