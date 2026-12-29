@@ -17,11 +17,11 @@ typedef struct { int fields[6]; MenuBodyHeader *owner; } MenuShapePart;
 typedef struct { int fields[7]; MenuBodyHeader *owner; } MenuSpritePart;
 
 extern MenuGroupHandle *allocMenuContainer(void);
-extern void func_8002B93C(MenuGroupHandle *);
+extern MenuGroupHandle *initSelectionTask(MenuGroupHandle *);
 extern MenuBodyHeader *allocMenuShape(void);
 extern MenuBodyHeader *allocMenuBody2D(void);
-extern void func_8002B884(MenuBodyHeader *, void *);
-extern void func_8002B7B8(MenuBodyHeader *, void *);
+extern void initMenuLineBody(MenuBodyHeader *, void *);
+extern void initMenuSpriteBody(MenuBodyHeader *, void *);
 
 extern MenuShapePart *allocMenuLineNodes(unsigned);
 extern void initMenuLine(MenuShapePart *, void *);
@@ -39,7 +39,7 @@ extern int reserveMenuSprite(MenuSpritePart *);
 extern void setMenuSprite(MenuSpritePart *, void *);
 
 
-extern void func_8002C8E0(unsigned, void *);
+extern void releaseSelectionNode(unsigned, void *);
 extern void freeMenuBody3D(void *);
 extern void freeMenuBody2D(void *);
 extern void freeMenuShape(void *);
@@ -57,7 +57,7 @@ void destroyMenuBody(unsigned index, MenuBodyHeader *base) {
         count = body->count;
         nodes = body->nodes;
         for (i = 0; i < count; i++) {
-            func_8002C8E0(i, nodes);
+            releaseSelectionNode(i, nodes);
         }
         freeMenuBody3D(body);
         break;
@@ -66,7 +66,7 @@ void destroyMenuBody(unsigned index, MenuBodyHeader *base) {
         count = body->count;
         nodes = body->nodes;
         for (i = 0; i < count; i++) {
-            func_8002C8E0(i, nodes);
+            releaseSelectionNode(i, nodes);
         }
         freeMenuBody2D(body);
         break;
@@ -75,7 +75,7 @@ void destroyMenuBody(unsigned index, MenuBodyHeader *base) {
         count = body->count;
         nodes = body->nodes;
         for (i = 0; i < count; i++) {
-            func_8002C8E0(i, nodes);
+            releaseSelectionNode(i, nodes);
         }
         freeMenuShape(body);
         break;
@@ -100,12 +100,12 @@ MenuGroupHandle *createMenuLineGroup(short id, void *def, unsigned count, u8 (*p
     if (group == (MenuGroupHandle *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B93C(group);
+    initSelectionTask(group);
     body = allocMenuShape();
     if (body == (MenuBodyHeader *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B884(body, def);
+    initMenuLineBody(body, def);
     group->body = body;
     group->count = 1;
     node = allocMenuLineNodes(count);
@@ -133,12 +133,12 @@ MenuGroupHandle *createMenuBoxGroup(short id, void *def, unsigned count, u8 (*pa
     if (group == (MenuGroupHandle *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B93C(group);
+    initSelectionTask(group);
     body = allocMenuShape();
     if (body == (MenuBodyHeader *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B884(body, def);
+    initMenuLineBody(body, def);
     group->body = body;
     group->count = 1;
     node = allocMenuBoxNodes(count);
@@ -166,12 +166,12 @@ MenuGroupHandle *createMenuSpriteGroup(short id, void *def, unsigned count, u8 (
     if (group == (MenuGroupHandle *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B93C(group);
+    initSelectionTask(group);
     body = allocMenuBody2D();
     if (body == (MenuBodyHeader *)-1) {
         return (MenuGroupHandle *)-1;
     }
-    func_8002B7B8(body, def);
+    initMenuSpriteBody(body, def);
     group->body = body;
     group->count = 1;
     node = allocMenuSpriteNodes(count);
@@ -240,7 +240,7 @@ void attachMenuGroup(short id, unsigned count, void *body) {
     if (group == (MenuGroupHandle *)-1) {
         return;
     }
-    func_8002B93C(group);
+    initSelectionTask(group);
     group->id = id;
     group->body = body;
     group->count = count;

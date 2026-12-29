@@ -5,7 +5,7 @@ extern void runTitleFrame(void), updateMenuPlaylist(void), stopSoundVoice(short)
 extern void stopSequence(short), func_8004E7E4(int), setMasterVolume(int, int);
 extern void func_8004A3D0(short, int, int), func_8004FAE0(short), SsVabClose(short);
 extern void stopSoundTick(void), closeSoundDriver(void), func_80035A10(void);
-extern void func_800464E4(void), StopCallback(void);
+extern void stopPadState(void), StopCallback(void);
 extern int VSync(int), MoveImage(GpuRect *, int, int), ResetGraph(int);
 extern int gTitleRenderState, gTitleCdActive, gTitleFrame, *gSharedState;
 extern volatile u8 gScorePadType, gTitlePadType2;
@@ -65,7 +65,7 @@ done:
     stopSoundTick();
     closeSoundDriver();
     func_80035A10();
-    func_800464E4();
+    stopPadState();
     ResetGraph(3);
     StopCallback();
 }

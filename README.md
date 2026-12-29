@@ -17,13 +17,13 @@ function boundaries are refined.
 | Program | Disc file | Exact | In C | Named |
 | --- | --- | --- | --- | --- |
 | main | `SLUS_000.01` | ✅ | 103 / 123 functions, 24,004 / 24,428 bytes | 121 / 123 functions |
-| loader | `X/LOADER.EXE` | ✅ | 371 / 589 functions, 91,348 / 134,648 bytes | 405 / 589 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 313 / 384 functions, 75,872 / 87,704 bytes | 341 / 384 functions |
-| game | `X/GAME.EXE` | ✅ | 612 / 1,105 functions, 176,084 / 378,148 bytes | 778 / 1,105 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 541 / 930 functions, 153,488 / 286,396 bytes | 674 / 930 functions |
-| stop | `X/STOP.EXE` | ✅ | 416 / 634 functions, 100,156 / 131,532 bytes | 486 / 634 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 623 / 1,077 functions, 164,740 / 295,508 bytes | 766 / 1,077 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 554 / 807 functions, 157,236 / 195,468 bytes | 645 / 807 functions |
+| loader | `X/LOADER.EXE` | ✅ | 403 / 589 functions, 105,556 / 134,648 bytes | 441 / 589 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 315 / 384 functions, 77,356 / 87,704 bytes | 342 / 384 functions |
+| game | `X/GAME.EXE` | ✅ | 628 / 1,105 functions, 187,440 / 378,148 bytes | 798 / 1,105 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 557 / 930 functions, 164,656 / 286,396 bytes | 695 / 930 functions |
+| stop | `X/STOP.EXE` | ✅ | 421 / 634 functions, 101,816 / 131,532 bytes | 493 / 634 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 669 / 1,077 functions, 178,728 / 295,508 bytes | 806 / 1,077 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 560 / 807 functions, 158,940 / 195,468 bytes | 653 / 807 functions |
 
 Run `make report` to verify all eight programs and refresh both this table
 and [the US progress report](progress/SLUS_000.01.json). Commit both updates

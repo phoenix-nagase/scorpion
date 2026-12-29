@@ -27,25 +27,25 @@ int releaseMenuCallback(unsigned short i) {
 }
 
 int gSelectionTaskCount = 0, gSelectionObjectCount = 0;
-extern void func_80029E98(void);
-extern void func_80029F48(int);
-extern void func_8002AA44(void);
-extern void func_8002B178(void);
-extern void func_8002AAF4(void);
-extern void func_8002C80C(void);
+extern void sortSelectionTasks(void);
+extern void runSelectionTasks(int);
+extern void updateActiveTasks(void);
+extern void collectSelectionItems(void);
+extern void sortSelectionItems(void);
+extern void drawSelectionItems(void);
 
 void func_8002D0E4(void) {
     gSelectionTaskCount = 0;
-    func_80029E98();
-    func_80029F48(0);
-    func_8002AA44();
+    sortSelectionTasks();
+    runSelectionTasks(0);
+    updateActiveTasks();
 }
 
 void func_8002D118(void) {
     gSelectionObjectCount = 0;
-    func_8002B178();
-    func_8002AAF4();
-    func_8002C80C();
+    collectSelectionItems();
+    sortSelectionItems();
+    drawSelectionItems();
 }
 
 void swapMenuWords(int *words, int i, int j) {

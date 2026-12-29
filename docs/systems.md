@@ -304,3 +304,28 @@ then allocates a channel for each tone. The direct program entry points
 either choose a voice or use a caller-specified channel. The shared card
 code handles event state, directory access and save transfers in MISSEL
 and TITTLE.
+
+LOADER sorts file requests by disc position, polls reads and dispatches
+the resulting buffers to image and sound handlers. The loading screen
+runs a separate flight minigame. Its player and target code use the
+sprite layout in `src/loader/sprite.h`.
+
+MISSEL orders selection tasks by phase. Each task contributes grouped
+nodes to a draw queue. The queue sorts models, sprites, lines and boxes
+before drawing. The map icons and price panel use this menu code.
+
+The shared SPU allocator accounts for alignment and reserved reverb
+space before splitting blocks. The voice flush samples envelope levels,
+records inactive voices and writes dirty registers to the sound hardware.
+
+GAME and GAMEVS now include manual pitch control, gun bursts and missile
+launches. The angle calculations and pitch updates retain register and
+instruction scheduling constraints. In the GAMEVS gun burst, a volatile
+array supplies three outgoing stack arguments for `playProgramVoice`.
+This depends on the original compiler and stack layout. Recovering the
+full call prototype while preserving the match remains open.
+
+The controller unit at 0x8003836C in LOADER has five matching copies in
+GAME, GAMEVS, STOP, MISSEL and TITTLE. Initialization saves the mode and
+sets the button word to all ones. The read wrapper complements the word
+after the BIOS call, so set bits represent pressed buttons.

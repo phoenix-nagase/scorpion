@@ -31,13 +31,13 @@ int func_8002B574(u32);
 void ResetCallback(void);
 void func_80026E3C(void);
 void func_8002B2B4(void);
-void func_80027B5C(void);
-void func_800265E4(void);
+int updateLoaderResources(void);
+void updateDiscQueue(void);
 int VSync(int);
 void stopSoundTick(void);
 void closeSoundDriver(void);
 void func_8002B5E0(u32);
-void func_800383FC(void);
+void stopPadState(void);
 int ResetGraph(int);
 void StopCallback(void);
 
@@ -110,8 +110,8 @@ int main(void) {
         updateLoader();
         gLoaderTick = func_8002B574(0xf2000001);
         flushLoaderText();
-        func_80027B5C();
-        func_800265E4();
+        updateLoaderResources();
+        updateDiscQueue();
         func_80024310();
         DrawSync(0);
         VSync(0);
@@ -123,7 +123,7 @@ int main(void) {
     closeSoundDriver();
     func_8002B5E0(0xf2000001);
     CdSync(0, 0);
-    func_800383FC();
+    stopPadState();
     ResetGraph(3);
     StopCallback();
 }

@@ -236,8 +236,11 @@ Compare section lengths as well as instructions when moving read-only
 data into C. The MISSEL hex alphabet occupies 16 bytes at offset 0x60.
 GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
 an explicit array bound. The byte initializer preserves the exact size.
-The next three reviewed text ranges now live in `missel/data/B8.rodata`.
-Their offsets and the total size excluded from the data metric are unchanged.
+The difficulty and start prompts are in `missel/data/27C.rodata`. The
+briefings and card prompts follow the map icon table in
+`missel/data/360.rodata`. LOADER's loading text starts at 0x304 within
+the image, in `loader/data/C8.rodata`. These splits preserve all reviewed
+asset offsets and the size excluded from the data metric.
 
 Use `trycc.py --section-size .rodata=16` to catch the extra byte before
 linking. GAME and GAMEVS also use explicit initializers for this reason.
@@ -255,3 +258,24 @@ The sound tick mode table ends at the sequencer control table in each
 sound library. The TITTLE mode table splits the preceding raw section.
 The memory card prompts still occupy 0x364 through 0x3D7 in the image.
 Their section now starts at 0x308. The asset count is unchanged.
+
+For a named small extern, Stagecoach now handles both halves of an
+unaligned word access. Check the offsets on both relocations when
+probing with `--gp-extern`. The build lists the externs per object and
+keeps the small-data threshold separate from the symbol list.
+
+### Remaining sound matches
+
+Use LOADER as a reference for these shared routines. The candidate for
+opening the bank at 0x80039108 keeps a scaled bank index live across
+branches. The original recomputes it. For the note bend at 0x8003ADAC,
+check where the compiler narrows the sequence number and how it indexes
+the voice request. The parameter dispatcher at 0x8003EB5C still differs
+in frame size and spill placement. Allocation at a specified address
+at 0x80044520 has different branch and store scheduling. All four stay
+in the locally generated assembly until their linked bytes match.
+
+In the LOADER flight update at 0x8002ABF8 the two signed divisions
+use `break 7` for a zero divisor and `tge zero, zero, 93` at offsets
++808 and +1348 for overflow. The current `--expand-div` probe emits
+`break 6` there. The fade loop also needs register allocation work.
