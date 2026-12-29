@@ -1,6 +1,6 @@
 #include "gpu.h"
 
-extern void initTitleScreen(void), func_80035A44(int), updateTitlePad(void);
+extern void initTitleScreen(void), stopSoundCounter(int), updateTitlePad(void);
 extern void runTitleFrame(void), updateMenuPlaylist(void), stopSoundVoice(short);
 extern void stopSequence(short), func_8004E7E4(int), setMasterVolume(int, int);
 extern void func_8004A3D0(short, int, int), func_8004FAE0(short), SsVabClose(short);
@@ -16,7 +16,7 @@ void main(void) {
     int i;
     GpuRect row;
     initTitleScreen();
-    func_80035A44(0xF2000001);
+    stopSoundCounter(0xF2000001);
 loop: /* FAKE(goto): preserve the loop entry state test */
     {
         if (gTitleRenderState) goto done;

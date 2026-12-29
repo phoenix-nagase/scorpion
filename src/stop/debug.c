@@ -57,8 +57,8 @@ void printStopStats(void) {
 }
 
 extern int gStopSecondWindow; /* ALIAS: gStopWindows[1] */
-extern int func_8002A310(int, int, int, int, int, int);
-extern void func_8002A26C(int, int);
+extern int openDebugFont(int, int, int, int, int, int);
+extern void loadDebugFont(int, int);
 
 void initStopDebug(void) {
     gStopBox.attr = 0x40000000;
@@ -69,7 +69,7 @@ void initStopDebug(void) {
     gStopBox.r = 0;
     gStopBox.g = 64;
     gStopBox.b = 0;
-    func_8002A26C(960, 0);
-    gStopWindows[0] = func_8002A310(8, 8, 160, 120, 0, 255);
-    gStopSecondWindow = func_8002A310(8, 248, 160, 120, 0, 255);
+    loadDebugFont(960, 0);
+    gStopWindows[0] = openDebugFont(8, 8, 160, 120, 0, 255);
+    gStopSecondWindow = openDebugFont(8, 248, 160, 120, 0, 255);
 }

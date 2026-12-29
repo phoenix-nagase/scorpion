@@ -26,7 +26,7 @@ int releaseMenuCallback(unsigned short i) {
     }
 }
 
-int D_80089AC8 = 0, D_80089ACC = 0;
+int gSelectionTaskCount = 0, gSelectionObjectCount = 0;
 extern void func_80029E98(void);
 extern void func_80029F48(int);
 extern void func_8002AA44(void);
@@ -35,14 +35,14 @@ extern void func_8002AAF4(void);
 extern void func_8002C80C(void);
 
 void func_8002D0E4(void) {
-    D_80089AC8 = 0;
+    gSelectionTaskCount = 0;
     func_80029E98();
     func_80029F48(0);
     func_8002AA44();
 }
 
 void func_8002D118(void) {
-    D_80089ACC = 0;
+    gSelectionObjectCount = 0;
     func_8002B178();
     func_8002AAF4();
     func_8002C80C();

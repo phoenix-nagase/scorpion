@@ -20,7 +20,7 @@ void resetStopSettings(void) {
     gSharedState[0x110 / 4] = gSharedState[0x114 / 4] = 255;
 }
 
-extern void initStopScreen(void), func_80027484(int);
+extern void initStopScreen(void), stopSoundCounter(int);
 extern int repeatStopPad(void);
 extern void runStopFrame(void), updateMenuPlaylist(void);
 extern void stopSoundTick(void), closeSoundDriver(void), func_80027450(void);
@@ -33,7 +33,7 @@ void main(void) {
     int i;
     GpuRect row;
     initStopScreen();
-    func_80027484(0xF2000001);
+    stopSoundCounter(0xF2000001);
     gMenuCdState = 1;
     gMenuCdSync = 0;
     gStopCdActive = 1;

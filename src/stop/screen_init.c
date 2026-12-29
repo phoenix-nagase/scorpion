@@ -15,7 +15,7 @@ extern void initStopLine(void);
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
 extern int openSpuEvent(int, int, int, void *);
 extern int enableSpuEvent(int);
-extern void func_80027348(int, int, int);
+extern void setSoundCounter(int, int, int);
 extern void gsInitGraph(int, int, int, int, int);
 extern void gsDefineBuffers(short, short, short, short);
 extern SelectionOT gStopOT[];
@@ -36,7 +36,7 @@ void initStopScreen(void) {
     resetStopState();
     EnterCriticalSection();
     enableSpuEvent(openSpuEvent(0xF2000001, 2, 8192, 0));
-    func_80027348(0xF2000001, 0x7FFF, 4096);
+    setSoundCounter(0xF2000001, 0x7FFF, 4096);
     ExitCriticalSection();
     gsInitGraph(320, 240, 0, 0, 0);
     gsDefineBuffers(0, 0, 0, 240);

@@ -1,0 +1,20 @@
+#include "scene.h"
+
+extern int gSelectionFrames, gSelectionTimeCount, gSelectionTimes[];
+extern void gsSwapBuffers(void), stopSoundCounter(int), func_8004BD9C(void *), gsDrawOT(SelectionOT *);
+extern int func_80040EC0(int);
+
+void flipSelectionBuffers(void) {
+    gsSwapBuffers();
+    stopSoundCounter(0xF2000001);
+    gSelectionFrames++;
+}
+
+void drawSelectionTable(void *offset, SelectionOT *ot) {
+    func_8004BD9C(offset);
+    gsDrawOT(ot);
+}
+
+void recordSelectionTime(void) {
+    gSelectionTimes[gSelectionTimeCount++] = func_80040EC0(0xF2000001);
+}

@@ -59,7 +59,7 @@ extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
 extern void drawStopLine(int), stopFrameHook(void), stopUpdateHook(void), runStopScript(MenuObject *);
 extern int func_800273E4(int);
-extern void printStopStats(void), func_8002A5DC(int), func_80027484(int), gsSwapBuffers(void);
+extern void printStopStats(void), func_8002A5DC(int), stopSoundCounter(int), gsSwapBuffers(void);
 extern void panMenuScreen(int, int), gsSortClear(int, int, int, SelectionOT *), gsDrawOT(SelectionOT *);
 extern int VSync(int), ResetGraph(int);
 
@@ -89,7 +89,7 @@ void runStopFrame(void) {
         DrawSync(0);
     }
     VSync(0);
-    func_80027484(0xF2000001);
+    stopSoundCounter(0xF2000001);
     ResetGraph(1);
     gsSwapBuffers();
     if (gStopPan == 1) panMenuScreen(gStopPanX, gStopPanY);

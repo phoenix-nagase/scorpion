@@ -103,8 +103,8 @@ $(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
 # The vector and arctangent divisions use trap instructions. Only the assembler
 # needs MIPS II here. Keep cc1 on the R3000 target.
-$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o $(BUILD)/src/shared/gs_light.c.o $(BUILD)/src/shared/track_meta.c.o $(BUILD)/src/shared/spu_control.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
-$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o $(BUILD)/src/shared/gs_light.c.o $(BUILD)/src/shared/track_meta.c.o $(BUILD)/src/shared/spu_control.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o $(BUILD)/src/shared/gs_light.c.o $(BUILD)/src/shared/track_meta.c.o $(BUILD)/src/shared/spu_control.c.o $(BUILD)/src/shared/sound_start.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o $(BUILD)/src/shared/gs_light.c.o $(BUILD)/src/shared/track_meta.c.o $(BUILD)/src/shared/spu_control.c.o $(BUILD)/src/shared/sound_start.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
 
 # maspsx makes these uninitialized variables local. Export them for the
 # assembly objects that still reference them.
@@ -123,25 +123,29 @@ O1_UNITS := game/drop_special game/drop_timed game/linked_effect game/attack \
             game/player_flight gamevs/player_flight game/flight_normal game/flight_turn \
             game/flight_hit gamevs/flight_normal gamevs/flight_turn gamevs/flight_hit \
             game/init_grid gamevs/init_grid game/apply_turn game/flight_bounce \
-            gamevs/apply_turn gamevs/flight_bounce game/restore_mission game/launch_projectile \
-            gamevs/launch_projectile game/burst_attack game/bomb_attack game/check_health \
-            game/timed_attack game/falling_object game/trail_object game/rotating_object \
-            game/turret game/update_shadow gamevs/update_shadow game/update_projectile \
-            game/sample_height gamevs/sample_height game/compute_velocity game/terrain_bounds \
-            tittle/scoreboard tittle/confirm tittle/scoremenu shared/menu_tim \
-            shared/menu_update tittle/resources tittle/screen_init tittle/characters \
-            tittle/character_init tittle/font_init tittle/score_entries tittle/score_file \
-            tittle/binding_defaults tittle/binding_swap tittle/binding_remap tittle/binding_remap_alt \
-            tittle/bindings tittle/bindings_alt tittle/binding_icons tittle/binding_icons_alt \
-            tittle/text tittle/buttons stop/rows stop/blit \
-            stop/scroll stop/script shared/menu_pan stop/camera \
-            tittle/camera stop/resources stop/debug stop/screen_init \
-            stop/main stop/frame stop/exit stop/repeat \
-            stop/pad tittle/scroll tittle/binding_slots tittle/score_script \
-            tittle/start_pad tittle/mode tittle/startup tittle/settings \
-            tittle/reset tittle/main tittle/frame tittle/dispatch \
-            tittle/debug tittle/windows tittle/draw_font tittle/draw_glyphs \
-            tittle/bank \
+            gamevs/apply_turn gamevs/flight_bounce game/flight_control game/flight_ending \
+            gamevs/flight_control gamevs/flight_ending game/flight_recovery gamevs/flight_recovery \
+            game/crash_motion game/flight_crash gamevs/crash_motion gamevs/flight_crash \
+            game/stick_motion gamevs/stick_motion gamevs/flight_start game/restore_mission \
+            game/launch_projectile gamevs/launch_projectile game/burst_attack game/bomb_attack \
+            game/check_health game/timed_attack game/falling_object game/trail_object \
+            game/rotating_object game/turret game/update_shadow gamevs/update_shadow \
+            game/update_projectile game/sample_height gamevs/sample_height game/compute_velocity \
+            game/terrain_bounds tittle/scoreboard tittle/confirm tittle/scoremenu \
+            shared/menu_tim shared/menu_update tittle/resources tittle/screen_init \
+            tittle/characters tittle/character_init tittle/font_init tittle/score_entries \
+            tittle/score_file tittle/binding_defaults tittle/binding_swap tittle/binding_remap \
+            tittle/binding_remap_alt tittle/bindings tittle/bindings_alt tittle/binding_icons \
+            tittle/binding_icons_alt tittle/text tittle/buttons stop/rows \
+            stop/blit stop/scroll stop/script shared/menu_pan \
+            stop/camera tittle/camera stop/resources stop/debug \
+            stop/screen_init stop/main stop/frame stop/exit \
+            stop/repeat stop/pad tittle/scroll tittle/binding_slots \
+            tittle/score_script tittle/start_pad tittle/mode tittle/startup \
+            tittle/settings tittle/reset tittle/main tittle/frame \
+            tittle/dispatch tittle/debug tittle/windows tittle/draw_font \
+            tittle/draw_glyphs tittle/bank tittle/draw_object tittle/print_stats \
+            tittle/draw_stats shared/disc_prepare shared/disc_update \
             game/camera gamevs/camera game/object_flash game/create_flash \
             game/trails game/create_glow game/timed_effect gamevs/static_trail \
             gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
@@ -177,7 +181,7 @@ O1_UNITS := game/drop_special game/drop_timed game/linked_effect game/attack \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/init_grid gamevs/init_grid game/restore_mission game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/sample_height gamevs/sample_height game/compute_velocity game/terrain_bounds game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
+SCHEDULED_UNITS := game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/init_grid gamevs/init_grid game/flight_ending game/restore_mission game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/sample_height gamevs/sample_height game/compute_velocity game/terrain_bounds shared/disc_update game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
                    game/draw_text gamevs/draw_text game/save_mission game/release \
                    gamevs/release gamevs/controls shared/multiply game/flash \
                    gamevs/glow game/speed game/order game/bonus \
@@ -194,20 +198,25 @@ O2_UNITS := shared/fade_in shared/fade_out shared/tempo_step shared/encode_envel
             shared/track_meta shared/tone_parameter shared/track_volume shared/voice_choose \
             shared/noise_voice shared/sound_registers shared/voice_init shared/voice_bend \
             shared/spu_control shared/sound_tick_mode shared/program_voice_pitch shared/sequence_note_off \
-            shared/program_voice_off missel/scoreboard missel/scoremenu missel/score_entries \
+            shared/program_voice_off shared/sound_start shared/noise_key shared/voice_sample \
+            shared/sample_key missel/scoreboard missel/scoremenu missel/score_entries \
             missel/score_file missel/text missel/font_init missel/font \
             missel/audio_options missel/finish missel/prompt missel/reset_campaign \
-            missel/advance missel/step shared/rotation_lookup shared/rotation_zyx \
-            shared/rotation_axes shared/gs_apply_rotation shared/gs_apply_rotation_std shared/gs_ot_work \
-            shared/gs_sort_box shared/gs_init_node shared/gs_node_stack shared/gs_reset \
-            shared/gs_color_transform shared/gs_sort_line shared/gs_compose shared/gs_triangles \
-            shared/gs_link_model shared/gs_buffer_setup shared/gs_clear shared/gs_view \
-            shared/gs_prepare_view shared/gs_screen_transform shared/gs_world_transform shared/gs_set_view2 \
-            shared/gs_link_object shared/gs_init_scale shared/gs_set_scale shared/gs_set_offset \
-            shared/gs_active_buffer shared/gs_single shared/gs_light shared/gs_init_graph \
-            shared/gs_draw_offset shared/gs_swap shared/gs_sort_polygon shared/gs_link_primitive \
-            shared/gs_sort_model_batch shared/gs_sort_node_batch shared/gs_trig shared/gs_trig_std \
-            shared/gs_axis_rotation shared/gs_axis_frame shared/gs_near_identity shared/stream_ready \
+            missel/advance missel/step missel/view missel/update \
+            missel/flip missel/render missel/main missel/setup \
+            missel/characters missel/draw_characters missel/labels missel/draw_labels \
+            missel/reset_objects shared/rotation_lookup shared/rotation_zyx shared/rotation_axes \
+            shared/gs_apply_rotation shared/gs_apply_rotation_std shared/gs_ot_work shared/gs_sort_box \
+            shared/gs_init_node shared/gs_node_stack shared/gs_reset shared/gs_color_transform \
+            shared/gs_sort_line shared/gs_compose shared/gs_triangles shared/gs_link_model \
+            shared/gs_buffer_setup shared/gs_clear shared/gs_view shared/gs_prepare_view \
+            shared/gs_screen_transform shared/gs_world_transform shared/gs_set_view2 shared/gs_link_object \
+            shared/gs_init_scale shared/gs_set_scale shared/gs_set_offset shared/gs_active_buffer \
+            shared/gs_single shared/gs_light shared/gs_init_graph shared/gs_draw_offset \
+            shared/gs_swap shared/gs_sort_polygon shared/gs_link_primitive shared/gs_sort_model_batch \
+            shared/gs_sort_node_batch shared/gs_trig shared/gs_trig_std shared/gs_axis_rotation \
+            shared/gs_axis_frame shared/gs_near_identity shared/stream_ready shared/debug_font \
+            shared/disc_seek shared/disc_play \
             shared/voice_volume shared/voice_clear shared/voice_silence shared/voice_reset \
             shared/sound_select shared/sound_levels shared/sound_envelope shared/sequence_tick \
             shared/spu_state shared/spu_reverb_params shared/track_delta shared/track_pause \
@@ -269,7 +278,7 @@ $(BUILD)/%.s.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(filter-out -march=%,$(ASFLAGS)) $(AS_ARCH) -o $@ $<
 
-EPILOGUE_UNITS := game/drop_special game/drop_timed game/linked_effect game/attack gamevs/trail_emitter game/distances gamevs/opponent_distance gamevs/horizontal_distance game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/reinforcement game/wing_motion game/missile game/guided_missile game/ground_unit game/effects game/objects game/debris game/mission_parameters game/player_flight gamevs/player_flight game/flight_normal game/flight_turn game/flight_hit gamevs/flight_normal gamevs/flight_turn gamevs/flight_hit game/init_grid gamevs/init_grid game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/launch_projectile gamevs/launch_projectile game/burst_attack game/bomb_attack game/timed_attack game/falling_object game/trail_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity game/camera gamevs/camera game/object_flash game/create_flash \
+EPILOGUE_UNITS := game/drop_special game/drop_timed game/linked_effect game/attack gamevs/trail_emitter game/distances gamevs/opponent_distance gamevs/horizontal_distance game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/reinforcement game/wing_motion game/missile game/guided_missile game/ground_unit game/effects game/objects game/debris game/mission_parameters game/player_flight gamevs/player_flight game/flight_normal game/flight_turn game/flight_hit gamevs/flight_normal gamevs/flight_turn gamevs/flight_hit game/init_grid gamevs/init_grid game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control game/flight_ending gamevs/flight_control gamevs/flight_ending game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/crash_motion gamevs/flight_crash gamevs/flight_start game/launch_projectile gamevs/launch_projectile game/burst_attack game/bomb_attack game/timed_attack game/falling_object game/trail_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity shared/disc_seek shared/disc_prepare shared/disc_play shared/disc_update game/camera gamevs/camera game/object_flash game/create_flash \
                   game/trails game/create_glow game/timed_effect gamevs/static_trail \
                   gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
                   game/play_cues gamevs/play_cues game/effect_link game/view_sound \
@@ -291,7 +300,7 @@ $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): scripts/tails.py
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): SHARE_TAIL := 1
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
-PROLOGUE_UNITS := game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity
+PROLOGUE_UNITS := game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/flight_ending game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
 
@@ -326,6 +335,38 @@ $(BUILD)/src/missel/advance.c.o: GP_EXTERNS := gSelectionNewAircraft gSelectionN
 $(BUILD)/src/missel/step.c.o: tools/gpextern.py
 $(BUILD)/src/missel/step.c.o: SDATA_G := 4
 $(BUILD)/src/missel/step.c.o: GP_EXTERNS := gSelectionNextMode gSelectionNextScreen gSelectionPadDelay gSelectionResetPad gSelectionStartDelay gSelectionStep
+
+$(BUILD)/src/missel/update.c.o: tools/gpextern.py
+$(BUILD)/src/missel/update.c.o: SDATA_G := 4
+$(BUILD)/src/missel/update.c.o: GP_EXTERNS := gSelectionPaused
+
+$(BUILD)/src/missel/flip.c.o: tools/gpextern.py
+$(BUILD)/src/missel/flip.c.o: SDATA_G := 4
+$(BUILD)/src/missel/flip.c.o: GP_EXTERNS := gSelectionFrames gSelectionTimeCount
+
+$(BUILD)/src/missel/render.c.o: tools/gpextern.py
+$(BUILD)/src/missel/render.c.o: SDATA_G := 4
+$(BUILD)/src/missel/render.c.o: GP_EXTERNS := gSelectionTimeCount
+
+$(BUILD)/src/missel/main.c.o: tools/gpextern.py
+$(BUILD)/src/missel/main.c.o: SDATA_G := 4
+$(BUILD)/src/missel/main.c.o: GP_EXTERNS := gSelectionDone gSelectionDrawEnd gSelectionDrawStart gSelectionFrameFlag
+
+$(BUILD)/src/missel/setup.c.o: tools/gpextern.py
+$(BUILD)/src/missel/setup.c.o: SDATA_G := 4
+$(BUILD)/src/missel/setup.c.o: GP_EXTERNS := gSelectionPadLock
+
+$(BUILD)/src/missel/labels.c.o: tools/gpextern.py
+$(BUILD)/src/missel/labels.c.o: SDATA_G := 4
+$(BUILD)/src/missel/labels.c.o: GP_EXTERNS := gSelectionLabelBuffer
+
+$(BUILD)/src/missel/draw_labels.c.o: tools/gpextern.py
+$(BUILD)/src/missel/draw_labels.c.o: SDATA_G := 4
+$(BUILD)/src/missel/draw_labels.c.o: GP_EXTERNS := gSelectionLabelBuffer
+
+$(BUILD)/src/missel/reset_objects.c.o: tools/gpextern.py
+$(BUILD)/src/missel/reset_objects.c.o: SDATA_G := 4
+$(BUILD)/src/missel/reset_objects.c.o: GP_EXTERNS := gSelectionObjectCount gSelectionTaskCount
 
 $(BUILD)/src/shared/gs_triangles.c.o: tools/gpextern.py
 $(BUILD)/src/shared/gs_triangles.c.o: SDATA_G := 8
@@ -371,7 +412,7 @@ $(BUILD)/src/shared/gs_sort_node_batch.c.o: tools/gpextern.py
 $(BUILD)/src/shared/gs_sort_node_batch.c.o: SDATA_G := 8
 $(BUILD)/src/shared/gs_sort_node_batch.c.o: GP_EXTERNS := gGsRenderMode gGsLightMode gGsFogMode gGsLightOff gGsFlag7 gGsFlag8 gGsSubdivision gGsBlendMode gGsFlag30 gGsHidden gGsRenderer gGsPacket
 
-EXPAND_UNITS := stop/script shared/gs_init_graph tittle/binding_remap shared/sequence_fade gamevs/trail_emitter game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/flight_turn game/flight_hit gamevs/flight_turn gamevs/flight_hit game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/bomb_attack game/trail_object game/rotating_object game/compute_velocity game/terrain_bounds
+EXPAND_UNITS := stop/script shared/gs_init_graph tittle/binding_remap shared/sequence_fade gamevs/trail_emitter game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/flight_turn game/flight_hit gamevs/flight_turn gamevs/flight_hit game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control gamevs/flight_control game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/flight_crash game/stick_motion gamevs/stick_motion gamevs/flight_start game/bomb_attack game/trail_object game/rotating_object game/compute_velocity game/terrain_bounds shared/disc_play
 $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.

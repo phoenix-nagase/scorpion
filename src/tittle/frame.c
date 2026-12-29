@@ -10,12 +10,12 @@ extern TitleSprite gTitleTextSprite;
 extern u8 gTitlePackets[][6000];
 extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
-extern void titleStubA(void), titleStubB(void), runTitleScript(MenuObject *), func_800255AC(MenuObject *);
+extern void titleStubA(void), titleStubB(void), runTitleScript(MenuObject *), drawTitleObject(MenuObject *);
 extern int func_800359A4(int), VSync(int), ResetGraph(int);
-extern void func_80035A44(int), gsSwapBuffers(void), panMenuScreen(int, int);
+extern void stopSoundCounter(int), gsSwapBuffers(void), panMenuScreen(int, int);
 extern void gsSortClear(u8, u8, u8, SelectionOT *);
 extern void func_8003C0AC(TitleSprite *, SelectionOT *, int);
-extern void drawTitleFont(void), drawTitleGlyphs(void), func_80032520(void);
+extern void drawTitleFont(void), drawTitleGlyphs(void), drawTitleStats(void);
 extern void gsSortBox(TitleLine *, SelectionOT *, int), gsDrawOT(SelectionOT *);
 
 void runTitleFrame(void) {
@@ -38,12 +38,12 @@ void runTitleFrame(void) {
     if (gTitleRenderState) return;
     for (i = 0; i < 64; i++) {
         if ((gMenuObjects[i].flags & 2) && (gMenuObjects[i].flags & 4))
-            func_800255AC(&gMenuObjects[i]);
+            drawTitleObject(&gMenuObjects[i]);
     }
     DrawSync(0);
     gTitleScanline = func_800359A4(0xF2000001);
     VSync(0);
-    func_80035A44(0xF2000001);
+    stopSoundCounter(0xF2000001);
     ResetGraph(1);
     gsSwapBuffers();
     if (gTitlePan == 1) panMenuScreen(gTitlePanX, gTitlePanY);
@@ -55,7 +55,7 @@ void runTitleFrame(void) {
     drawTitleFont();
     drawTitleGlyphs();
     if (gTitleDebug) {
-        func_80032520();
+        drawTitleStats();
         gsSortBox(&gTitleBox, &gTitleOT[gTitleBuffer], 0);
     }
     gsDrawOT(&gTitleOT[gTitleBuffer]);

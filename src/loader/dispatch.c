@@ -26,7 +26,7 @@ void func_80024424(void);
 void func_80024E10(void);
 void func_80026130(void);
 void func_80027838(void);
-void func_8002B614(u32);
+void stopSoundCounter(u32);
 int func_8002B574(u32);
 void ResetCallback(void);
 void func_80026E3C(void);
@@ -54,7 +54,7 @@ void updateLoader(void) {
 void presentLoaderFrame(void) {
     u32 pad[4]; /* FAKE(pad): preserve the frame size */
 
-    func_8002B614(0xf2000001);
+    stopSoundCounter(0xf2000001);
     gLoaderFrames[gLoaderFrameIndex].draw.red = gLoaderColor[0];
     gLoaderFrames[gLoaderFrameIndex].draw.green = gLoaderColor[1];
     gLoaderFrames[gLoaderFrameIndex].draw.blue = gLoaderColor[2];

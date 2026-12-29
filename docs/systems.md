@@ -292,3 +292,9 @@ The SPU controller dispatches IRQ, transfer, noise, pitch modulation,
 reverb and key commands across seven overlays. Its temporary register
 constraints preserve the 16-bit hardware accesses. Voice release and
 pitch changes check channel ownership before applying updates.
+
+VoiceRequest groups the sequence, program and tone state used to set up
+a channel. Some callers still address individual fields by their earlier
+symbol names. The sample and noise paths have distinct panning rules.
+The incoming argument in the
+cruise rule remains a candidate for call-site review.

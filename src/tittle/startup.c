@@ -6,7 +6,7 @@ extern void func_8004A604(void), func_80034F04(void), ResetGraph(int), SetGraphD
 extern void gsInitGraph(int, int, int, int, int), gsDefineBuffers(int, int, int, int);
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
 extern int openSpuEvent(int, int, int, void *), enableSpuEvent(int);
-extern void func_80035908(int, int, int);
+extern void setSoundCounter(int, int, int);
 extern void initMenuScreen(void), resetTitleState(void), initTitleSettings(void), initTitleBank(void);
 extern void initTitleSequence(void), initTitleAudio(void), initMenuCamera(void), initMenuLights(void);
 extern SelectionOT gTitleOT[];
@@ -29,7 +29,7 @@ void initTitleScreen(void) {
     gsDefineBuffers(0, 0, 0, 0);
     EnterCriticalSection();
     enableSpuEvent(openSpuEvent(0xF2000001, 2, 8192, 0));
-    func_80035908(0xF2000001, 0x7FFF, 4096);
+    setSoundCounter(0xF2000001, 0x7FFF, 4096);
     ExitCriticalSection();
     initMenuScreen();
     resetTitleState();

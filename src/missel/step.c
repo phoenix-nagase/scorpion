@@ -5,7 +5,7 @@ extern int gSelectionStep, gSelectionStartDelay, gSelectionPadDelay, gSelectionR
 extern volatile short gSelectionPadHeld[], gScorePortPressed[];
 extern short gSelectionNextScreen, gSelectionNextMode, gSelectionSequence, gSelectionBankId;
 extern void selectionMenuHook(void), resetSelectionCampaign(void), advanceSelectionCampaign(void), applySelectionOptions(void);
-extern void func_80029CC0(void), func_8003F3F0(void), func_8003B800(void), func_80030EE4(void);
+extern void resetSelectionObjects(void), func_8003F3F0(void), func_8003B800(void), func_80030EE4(void);
 extern void func_80037274(void), func_80038C80(void), initTitleGlyphs(void);
 extern int func_8003CDD8(void), func_8003191C(void), func_800384C4(void), func_80039914(void);
 extern int finishSelection(void), func_8003F4EC(void);
@@ -29,7 +29,7 @@ void stepSelectionMenu(void) {
         if (!gSelectionState->flags[0]) resetSelectionCampaign();
         else advanceSelectionCampaign();
         applySelectionOptions();
-        func_80029CC0();
+        resetSelectionObjects();
         func_8003F3F0();
         func_8003B800();
         func_80030EE4();
