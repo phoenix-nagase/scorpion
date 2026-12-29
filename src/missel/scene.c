@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern void func_8006164C(int, int);
+extern void setMasterVolume(short, short);
 extern void setSoundMix(unsigned char, unsigned char, unsigned char);
 extern void func_800686D8(int, int, int);
 extern void func_80068844(int);
@@ -16,7 +16,7 @@ void setupSelectionScene(void) {
         gSelectionTableB[i].depth = 12;
         gSelectionSmallTable[i].depth = 4;
     }
-    func_8006164C(127, 127);
+    setMasterVolume(127, 127);
     setSoundMix(0, 0, 1);
     func_800686D8(0, 127, 127);
     func_80068844(0);

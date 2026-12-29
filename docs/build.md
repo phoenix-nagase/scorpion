@@ -136,11 +136,12 @@ cover the state, handler table, flags and stack within this range.
 The second halfword of the state is also read as the in-interrupt flag.
 The overall cleared range in STOP still needs independent confirmation.
 
-### MISSEL division and compiler probes
+### Division and compiler probes
 
-The vector unit matches at -O2 -G0 with ASPSX 2.09 and --expand-div.
+MISSEL vectors and the shared two-argument arctangent match at -O2 -G0
+with ASPSX 2.09 and --expand-div.
 The assembler needs -march=mips2 for the original division traps. Keep
-this override local to the object and leave the compiler target alone.
+this override local to these objects and leave the compiler target alone.
 Stagecoach trycc uses -march=r3000 for this path, so verify with the
 Makefile until the probe accepts a per-unit assembler architecture.
 The gas probe also raised ValueError on unsplit camera routines.

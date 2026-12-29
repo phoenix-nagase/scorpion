@@ -2,7 +2,8 @@
 
 int setVoiceEnvelope(short i, short bank, short program, short note, short first, short second) {
     short temp[2]; /* FAKE(pad): retain the original stack frame */
-    (void)temp;    if ((unsigned short)i < 24) {
+    (void)temp;
+    if ((unsigned short)i < 24) {
         if (gVoiceChannels[i].bank != bank) return -1;
         if (gVoiceChannels[i].program != program) return -1;
         if (gVoiceChannels[i].note != note) return -1;
@@ -25,7 +26,8 @@ int getVoiceVolume(short i, short *left, short *right) {
 
 int setVoiceVolume(short i, short left, short right) {
     short temp[2]; /* FAKE(pad): retain the original stack frame */
-    (void)temp;    if ((unsigned short)i < 24) {
+    (void)temp;
+    if ((unsigned short)i < 24) {
         gVoiceShadow[i].left = left;
         gVoiceShadow[i].right = right;
         gVoiceDirty[i] |= 3;
@@ -48,7 +50,8 @@ int getScaledVoiceVolume(short i, short *left, short *right) {
 
 int setScaledVoiceVolume(short i, short left, short right) {
     short temp[2]; /* FAKE(pad): retain the original stack frame */
-    (void)temp;    if ((unsigned short)i < 24) {
+    (void)temp;
+    if ((unsigned short)i < 24) {
         left *= 129;
         right *= 129;
         gVoiceShadow[i].left = left;

@@ -101,10 +101,10 @@ $(BUILD)/src/loader/dispatch.c.o $(BUILD)/src/loader/number.c.o $(BUILD)/src/loa
 $(BUILD)/src/missel/menu_tasks.c.o $(BUILD)/src/missel/display.c.o: SDATA_G := 4
 $(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
-# The original vector division uses trap instructions. Only the assembler
+# The vector and arctangent divisions use trap instructions. Only the assembler
 # needs MIPS II here. Keep cc1 on the R3000 target.
-$(BUILD)/src/missel/vectors.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
-$(BUILD)/src/missel/vectors.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
 
 # maspsx makes these uninitialized variables local. Export them for the
 # assembly objects that still reference them.
@@ -116,9 +116,24 @@ $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 O1_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
             game/trails game/create_glow game/timed_effect gamevs/static_trail \
             gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
+            game/play_cues gamevs/play_cues game/effect_link game/cue_timer \
+            game/view_sound game/fade_mix game/relocate_textures game/texture_pack \
+            gamevs/fade_mix gamevs/relocate_textures gamevs/texture_pack game/resource_sum \
             game/transform game/hud_sprite gamevs/transform gamevs/hud_sprite \
             game/projectiles game/mission_setup game/markers game/labels \
             game/reticle game/grid gamevs/labels gamevs/reticle \
+            game/aim_limits game/narrow_cone gamevs/narrow_cone game/object_header \
+            game/range game/find_opponent game/maneuver game/tracking \
+            game/stop_cues gamevs/stop_cues game/text_buffers game/radar \
+            gamevs/text_buffers gamevs/radar game/spawn game/glyph_queue \
+            game/load_texture gamevs/load_texture game/aim_ring game/draw_text \
+            gamevs/aim_ring gamevs/draw_text game/init_ring gamevs/init_ring \
+            game/special_object game/save_mission tittle/title_object tittle/lines_a \
+            tittle/lines_b tittle/title_scripts tittle/sprites_a tittle/sprites_b \
+            tittle/sprites_c tittle/sprites_d tittle/labels tittle/input \
+            tittle/chains tittle/font tittle/score tittle/ops \
+            shared/menu_playlist shared/menu_stop tittle/selection tittle/options \
+            tittle/selection_alt tittle/options_alt \
             game/release shared/multiply gamevs/release gamevs/controls \
             game/flash gamevs/glow game/speed game/order \
             game/bonus game/unlock game/threat game/count \
@@ -133,8 +148,12 @@ O1_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/release gamevs/release gamevs/controls shared/multiply \
-                   game/flash gamevs/glow game/speed game/order game/bonus game/unlock game/threat game/count gamevs/spawn game/reset
+SCHEDULED_UNITS := game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
+                   game/draw_text gamevs/draw_text game/save_mission game/release \
+                   gamevs/release gamevs/controls shared/multiply game/flash \
+                   gamevs/glow game/speed game/order game/bonus \
+                   game/unlock game/threat game/count gamevs/spawn \
+                   game/reset
 $(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
@@ -142,9 +161,17 @@ $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/
 O2_UNITS := shared/voice_volume shared/voice_clear shared/voice_silence shared/voice_reset \
             shared/sound_select shared/sound_levels shared/sound_envelope shared/sequence_tick \
             shared/spu_state shared/spu_reverb_params shared/track_delta shared/track_pause \
-            missel/demo missel/nodes missel/alloc missel/groups \
+            shared/sequence_table shared/spu_init shared/spu_coalesce shared/sequence_note \
+            shared/sequence_bend shared/voice_pitch shared/sound_reverb shared/master_volume \
+            shared/bank_transfer shared/manual_note_off shared/manual_bend missel/demo \
+            missel/nodes missel/alloc missel/groups missel/score \
             shared/cd_begin shared/disc_path shared/disc_entries shared/gpu_display_start \
-            shared/model_primitive shared/gpu_reset shared/model_decode \
+            shared/model_primitive shared/gpu_reset shared/model_decode shared/fixed_atan2 \
+            shared/gs_dispatch shared/gs_sort shared/gs_linked shared/gs_divide_f3 \
+            shared/gs_divide_f4 shared/gs_divide_g3 shared/gs_divide_g4 shared/gs_divide_ft3 \
+            shared/gs_divide_ft4 shared/gs_divide_gt3 shared/gs_divide_gt4 shared/gs_batch_f3 \
+            shared/gs_batch_f4 shared/gs_batch_g3 shared/gs_batch_g4 shared/gs_batch_ft4 \
+            shared/gs_batch_gt3 shared/gs_batch_gt4 shared/gs_batch_ft3 \
             shared/cd_drive shared/cd_events shared/cd_retry shared/cd_sector_ready \
             shared/cd_request shared/model_open shared/model_read shared/texture_upload \
             shared/gpu_defaults shared/rotation shared/gpu_put shared/gpu_display \
@@ -195,9 +222,17 @@ $(BUILD)/%.s.o: %.s
 EPILOGUE_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
                   game/trails game/create_glow game/timed_effect gamevs/static_trail \
                   gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
-                  game/transform game/hud_sprite gamevs/transform gamevs/hud_sprite \
-                  game/projectiles game/mission_setup game/markers game/labels \
-                  game/reticle game/grid gamevs/labels gamevs/reticle
+                  game/play_cues gamevs/play_cues game/effect_link game/view_sound \
+                  game/relocate_textures game/texture_pack gamevs/relocate_textures gamevs/texture_pack \
+                  game/resource_sum game/transform game/hud_sprite gamevs/transform \
+                  gamevs/hud_sprite game/projectiles game/mission_setup game/markers \
+                  game/labels game/reticle game/grid gamevs/labels \
+                  gamevs/reticle game/aim_limits game/narrow_cone gamevs/narrow_cone \
+                  game/find_opponent game/maneuver game/tracking game/stop_cues \
+                  gamevs/stop_cues game/text_buffers game/radar gamevs/text_buffers \
+                  gamevs/radar game/glyph_queue game/load_texture gamevs/load_texture \
+                  game/aim_ring game/draw_text gamevs/aim_ring gamevs/draw_text \
+                  game/init_ring gamevs/init_ring game/special_object
 $(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/epilogue.py
 $(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): SCHEDULE_RETURN := 1
 

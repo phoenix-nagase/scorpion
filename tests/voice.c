@@ -5,6 +5,9 @@
 #include "../src/shared/voice_reset.c"
 #include "../src/shared/voice_clear.c"
 #include "../src/shared/sound_levels.c"
+#include "../src/shared/spu_coalesce.c"
+#include "../src/shared/sequence_table.c"
+#include "../src/shared/voice_pitch.c"
 
 static Voice registers[26];
 Voice *gVoiceRegisters = registers;
@@ -15,7 +18,51 @@ unsigned short gCurrentVoice, gKeyOnLow, gKeyOnHigh, gKeyOffLow, gKeyOffHigh;
 Volume gTrackVolumes[34];
 short gVolumeIndex;
 
+SoundBlock *gSpuBlocks;
+int gSpuBlockIndex;
+SoundTrack *gSoundTracks[2];
+short gSequenceCount, gTrackCount;
+unsigned char gVoiceKey, gVoiceCenter, gVoiceFine, gProgramIndex, gVoiceTone;
+unsigned short gVoicePitchTable[192];
+SequenceTone *gSoundTones;
+
+static void test_blocks(void) {
+    SoundBlock blocks[] = {
+        {0x1010, 16}, {FREE | 0x1020, 16}, {FREE | 0x1030, 16}, {LAST | 0x1040, 64}
+    };
+    gSpuBlocks = blocks;
+    gSpuBlockIndex = 3;
+    coalesceSpuBlocks();
+    assert(gSpuBlockIndex == 1);
+    assert(blocks[0].start == 0x1010 && blocks[0].size == 16);
+    assert(blocks[1].start == (LAST | 0x1020) && blocks[1].size == 96);
+    gSpuBlocks = NULL;
+}
+
+static void test_tracks(void) {
+    SoundTrack tracks[6] = {0};
+    SequenceTone tone = {0};
+    tracks[5].fadeTicks = 9;
+    setSequenceTable(tracks, 2, 3);
+    assert(gSequenceCount == 2 && gTrackCount == 3);
+    assert(gSoundTracks[1] == tracks + 3);
+    assert(!tracks[5].fadeTicks && tracks[5].field74 == 127);
+    gSoundTracks[0] = gSoundTracks[1] = NULL;
+
+    gVoicePitchTable[0] = 4096;
+    gVoicePitchTable[15] = 4300;
+    gVoiceFine = 255;
+    assert(currentVoicePitch() == 4300);
+    gSoundTones = &tone;
+    tone.center = 60;
+    assert(calculateVoicePitch(48, 0) == 2048);
+    assert(calculateVoicePitch(72, 0) == 8192);
+    gSoundTones = NULL;
+}
+
 int main(void) {
+    test_blocks();
+    test_tracks();
     short l, r;
     assert(sizeof(Voice) == 16 && sizeof(Channel) == 24);
     gKeyOnLow = 0xffff;

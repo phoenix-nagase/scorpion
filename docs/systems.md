@@ -98,8 +98,8 @@ mixing coefficients. The callback copies eight result bytes on status
 as an int. Revisit the byte-sized SDK callback prototype when matching
 the registration site.
 
-The decompressor and texture upload remain in assembly. GAME and GAMEVS
-share a Q12 multiply that truncates toward zero. Its signed C arithmetic
+The decompressor remains in assembly. GAME and GAMEVS load texture packs
+and upload pixel and palette rectangles. They share a Q12 multiply that truncates toward zero. Its signed C arithmetic
 assumes the product and its magnitude fit in a 32-bit signed integer.
 The target reads only the low word of the product.
 
@@ -114,8 +114,11 @@ and MISSEL at -O2. Keep the live state and serialized layout separate.
 
 TITTLE walks a circular row list and reads pairs of character bytes.
 It expands glyphs from the BIOS font, uploads each glyph into a 4 × 16
-rectangle in VRAM words and waits for drawing to finish. The scrolling
-update and controller reader still need matching.
+rectangle in VRAM words and waits for drawing to finish. The title pad update
+passes through new presses, starts repeating held buttons at tick 30
+and repeats every five ticks. The low-level reader at 0x8003395C remains
+open. Some out-of-range navigation paths retain incoming register values.
+The source marks these compiler constraints explicitly.
 
 ## Graphics and resources
 
@@ -133,6 +136,14 @@ MISSEL links each 20-byte model record to a 28-byte object in the mesh
 and clears its first word. The routine that maps the mesh offsets before
 linking remains in assembly. GAMEVS range culling and option tinting
 also remain open.
+
+GAME, GAMEVS and MISSEL share polygon dispatch and subdivision routines.
+Their ordering table entries use the projected depth, the table offset
+and a shift. The subdivision work buffer extends beyond the named corner
+array, with additional links starting at byte 168. Treat the structure
+as a partial layout. The second buffer in one MISSEL G4 path omits the
+count argument. The color FT3 variant remains open due to spill order.
+GAME and GAMEVS use separate jump tables for the same sorting code.
 
 ## Flight controls, targets and effects
 
@@ -168,6 +179,11 @@ by 360 with multiplication.
 Both programs clear a target's child link only if it still points to the
 object being released. They decrement the active parent's nonzero count,
 clear the object's active flag and set its target and health to -1.
+
+GAME and GAMEVS initialize aim rings and radar sprites, draw queued
+text and start or stop sound cues. Some object records describe only
+fields accessed by the matching function. Check the complete pool stride
+before using these records for array indexing.
 
 ## Timing and shared drivers
 
@@ -246,3 +262,9 @@ MISSEL's menu container allocator at 0x8002BDA0 compares the incoming
 value of s0 against -1. The C uses an empty register constraint to keep
 this behavior. The allocation searches assume a contiguous range is
 available. ResetGraph also leaves the successful return value unspecified.
+
+The sequence table initializes 168-byte track records. Note events scale
+velocity by channel volume, and a zero velocity stops the note. Pitch
+lookup uses 16 steps per semitone. The SPU allocator merges adjacent free
+blocks, sorts by masked address and folds trailing free space into the
+last block. The allocator entry points and both track fades remain open.
