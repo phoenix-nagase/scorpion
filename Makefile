@@ -68,7 +68,7 @@ $(BUILD)/$(1).elf: $$(OBJ_$(1)) $(BUILD)/$(1).undefined.ld $(CONFIG)/gp$(2).ld $
 endef
 $(foreach p,$(PROGRAMS),$(eval $(call program_rules,$(p),$(if $(filter main,$(p)),,.$(p)))))
 
-.PHONY: all setup split build verify clean distclean diff progress
+.PHONY: all setup split build verify clean distclean diff progress report
 .DEFAULT_GOAL := all
 
 # make 3.81 compares timestamps to the second: before a verified build,
@@ -145,6 +145,10 @@ verify: build
 
 progress:
 	@$(PYTHON) tools/progress.py $(REGION)
+
+report: verify
+	@$(PYTHON) tools/objdiff_report.py $(REGION) -o progress/$(VERSION).json
+	@$(PYTHON) tools/progress.py $(REGION) --readme
 
 diff: build
 	@$(PYTHON) tools/verify.py $(REGION) --require-all --verbose

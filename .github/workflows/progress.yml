@@ -1,0 +1,37 @@
+name: progress
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  report:
+    if: github.repository == 'phoenix-nagase/scorpion' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # lets decmp.dev verify this run belongs to this repository
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Audit tracked files before publishing
+        run: python tools/audit.py . tools
+
+      # Pin the uploader and its digest to the same release as Bellissima.
+      - name: Upload to decmp.dev
+        run: |
+          curl -fsSL https://api.decmp.dev/action/v1.1.0.mjs -o "$RUNNER_TEMP/decmp.mjs"
+          echo "10fb0039a067b4ffe67510959356a691efa6efbb0aae16450c04f8c64da0a5f8  $RUNNER_TEMP/decmp.mjs" | sha256sum -c
+          node "$RUNNER_TEMP/decmp.mjs"
+        env:
+          DECMP_REPORT: progress/SLUS_000.01.json
+          DECMP_VERSION: SLUS_000.01
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SLUS_000.01_report
+          path: progress/SLUS_000.01.json

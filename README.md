@@ -6,6 +6,9 @@ the AIRCOMBAT disc dated 1995-08-22. The boot executable has SHA-1
 
 ## Status
 
+[![code](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=code&measure=matched_code_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01)
+[![data](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=data&measure=matched_data_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01)
+
 Each check covers the loadable image and the complete executable with its
 regenerated PS-X EXE header. Unconverted code builds from locally generated
 assembly. Counts include each copy of shared routines and may change as
@@ -22,9 +25,12 @@ function boundaries are refined.
 | missel | `X/MISSEL.EXE` | ✅ | 35 / 1,076 functions, 3,532 / 295,512 bytes | 55 / 1,076 functions |
 | tittle | `X/TITTLE.EXE` | ✅ | 33 / 806 functions, 3,400 / 195,472 bytes | 54 / 806 functions |
 
-
-After verifying a build, refresh this table with
-`.venv/bin/python tools/progress.py usa --readme`.
+Run `make report` to verify all eight programs and refresh both this table
+and [the US progress report](progress/SLUS_000.01.json). Commit both updates
+with the matching changes. Each push to `main` publishes the report to
+[decmp.dev](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01) and saves a
+`SLUS_000.01_report` artifact for ByteMatch. CI uses the checked-in report
+because it has no disc image. Data coverage includes cleared storage.
 
 ## Rebuild
 
