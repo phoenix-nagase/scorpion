@@ -9,8 +9,14 @@ int cdInitDrive(void);
 extern char *gCdCommands[], *gCdInterrupts[];
 extern char gCdTimeoutFormat[];
 extern int gDriveDeadline, gDrivePolls;
-extern u8 gDriveCommand;
-extern int gDriveSync, gDriveReady;
+#ifndef DRIVE_COMMAND
+#define DRIVE_COMMAND
+#endif
+#ifndef DRIVE_STATUS
+#define DRIVE_STATUS
+#endif
+extern DRIVE_COMMAND u8 gDriveCommand;
+extern DRIVE_STATUS int gDriveSync, gDriveReady;
 
 static inline void startTimeout(void) {
     gDriveDeadline = VSync(-1) + 480;

@@ -3,10 +3,8 @@
 #include "loader.h"
 
 typedef struct {
-    u8 draw[25];
-    u8 r, g, b;
-    u8 packets[64];
-    u8 display[20];
+    GpuDrawEnv draw;
+    GpuDisplayEnv display;
 } LoaderFrame;
 
 typedef struct {
@@ -29,8 +27,6 @@ void func_80024E10(void);
 void func_80026130(void);
 void func_80027838(void);
 void func_8002B614(u32);
-void func_8002C258(void *);
-void func_8002C100(void *);
 int func_8002B574(u32);
 void ResetCallback(void);
 void func_80026E3C(void);
@@ -59,11 +55,11 @@ void presentLoaderFrame(void) {
     u32 pad[4]; /* FAKE(pad): preserve the frame size */
 
     func_8002B614(0xf2000001);
-    gLoaderFrames[gLoaderFrameIndex].r = gLoaderColor[0];
-    gLoaderFrames[gLoaderFrameIndex].g = gLoaderColor[1];
-    gLoaderFrames[gLoaderFrameIndex].b = gLoaderColor[2];
-    func_8002C258(gLoaderCurrentFrame->display);
-    func_8002C100(gLoaderCurrentFrame);
+    gLoaderFrames[gLoaderFrameIndex].draw.red = gLoaderColor[0];
+    gLoaderFrames[gLoaderFrameIndex].draw.green = gLoaderColor[1];
+    gLoaderFrames[gLoaderFrameIndex].draw.blue = gLoaderColor[2];
+    PutDispEnv(&gLoaderCurrentFrame->display);
+    PutDrawEnv(&gLoaderCurrentFrame->draw);
     gLoaderFrameCount++;
 }
 

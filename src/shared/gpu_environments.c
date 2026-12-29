@@ -1,13 +1,5 @@
 #include "gpu.h"
 
-typedef struct {
-    GpuRect clip;
-    s16 offsetX, offsetY;
-    GpuRect textureWindow;
-    u16 page;
-    u8 dither, drawToDisplay;
-} GpuDrawEnv;
-
 extern char gPageFormat[], gClipFormat[], gOffsetFormat[], gWindowFormat[], gDitherFormat[], gDrawDisplayFormat[];
 extern char gDisplayFormat[], gScreenFormat[], gInterlaceFormat[], gRgbFormat[];
 

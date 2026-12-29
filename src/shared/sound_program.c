@@ -1,11 +1,4 @@
-typedef struct {
-    unsigned char tones;
-    unsigned char volume;
-    unsigned char priority;
-    unsigned char mode;
-    unsigned char pan;
-    unsigned char reserved[11];
-} SoundProgram;
+#include "sequence.h"
 
 extern SoundProgram *gSoundPrograms;
 extern int selectSoundProgram(short bank, short program);

@@ -10,7 +10,22 @@
 #include "../src/game/gun.c"
 #include "../src/game/drift.c"
 
-TargetObject *gFlightObjects[64];
+#include "../src/game/speed.c"
+#include "../src/game/threat.c"
+#include "../src/game/reset.c"
+#include "../src/game/count.c"
+#include "../src/game/bonus.c"
+#include "../src/game/unlock.c"
+
+FlightObject *gFlightObjects[64];
+FlightObject gObjects[63];
+SmallObject gSmallObjects[32];
+SpeedLimits gSpeedLimits[1] = {{32000, 1000, {0}}};
+int gDifficulty, gNearestThreat, gWingmanEnabled;
+s8 gDestroyedTargets[73], gSurvivingTargets[73];
+int gMissionIndex, gMissionMode, gCampaignStage, gMissionFactorA, gMissionFactorB;
+u8 gMissionFlags[18];
+u8 *gDiscBase;
 u8 gFlightPad[8];
 int gUseNegcon, gFlightButtons, gPreviousButtons, gPressedButtons;
 u8 gTwistCenter;
@@ -100,7 +115,7 @@ static void test_wait(void) {
 }
 
 static void test_targeting(void) {
-    TargetObject objects[64] = {0};
+    FlightObject objects[64] = {0};
     Aircraft player = {0};
     Effect e = {0};
     assert(sizeof(e) == 0xA4);
@@ -129,7 +144,72 @@ static void test_targeting(void) {
     assert(!e.active && e.x == 32);
 }
 
+static void test_speed(void) {
+    Aircraft plane = {0};
+    assert(offsetof(Aircraft, burst) == 0x12C);
+    assert(offsetof(Aircraft, acceleration) == 0x148);
+    plane.speed = 5000;
+    plane.acceleration = 100;
+    approachFlightSpeed(&plane, 20000);
+    assert(plane.speed == 5100 && plane.acceleration == 108);
+    approachFlightSpeed(&plane, 5100 + 4096);
+    assert(plane.speed == 9196 && !plane.acceleration);
+    plane.state = 3;
+    approachFlightSpeed(&plane, 0);
+    assert(plane.speed == 5100 && plane.acceleration == 4096);
+    approachFlightSpeed(&plane, -1000);
+    approachFlightSpeed(&plane, -1000);
+    assert(plane.speed == 1000);
+    plane.speed = 31000;
+    approachFlightSpeed(&plane, 50000);
+    assert(plane.speed == 32000);
+}
+
+static void test_mission(void) {
+    FlightObject slots[64] = {0};
+    Campaign campaign = {0};
+    assert(sizeof(FlightObject) == 0x19C && sizeof(SmallObject) == 0x128);
+    for (int i = 0; i < 64; i++) gFlightObjects[i] = &slots[i];
+    gWingmanEnabled = 1;
+    resetMissionObjects();
+    assert(slots[1].active == 23);
+    slots[2].active = slots[2].health = slots[2].type = 1;
+    slots[2].model = 5;
+    slots[2].distance = 0x2001;
+    gDifficulty = 2;
+    findNearestThreat();
+    assert(gNearestThreat == -1 && slots[2].flags == 3);
+    gDifficulty = 1;
+    findNearestThreat();
+    assert(gNearestThreat == 2);
+    gObjects[0] = gObjects[62] = slots[2];
+    countInitialTargets();
+    gObjects[62].health = 0;
+    countDestroyedTargets();
+    assert(gDestroyedTargets[5] == 1);
+    slots[2].active = 19;
+    clearTransientObjects();
+    assert(!slots[2].active && slots[1].active == 23);
+
+    gDiscBase = (u8 *)&campaign;
+    gMissionMode = 2;
+    gMissionIndex = 13;
+    applyMissionBonuses();
+    assert(gMissionFlags[14] && gMissionFactorA == 150 && gMissionFactorB == 80);
+    gCampaignStage = 19;
+    awardCampaignUnlocks();
+    assert(campaign.unlocks == 0x40000);
+    for (int i = 1; i < 18; i++) gMissionFlags[i] = 1;
+    awardCampaignUnlocks();
+    assert(campaign.unlocks == 0xC0000);
+    gDifficulty = 2;
+    awardCampaignUnlocks();
+    assert(campaign.unlocks == 0xE0000);
+}
+
 int main(void) {
+    test_speed();
+    test_mission();
     test_targeting();
     test_controls();
     test_toggle();

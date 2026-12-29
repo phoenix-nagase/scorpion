@@ -41,7 +41,7 @@ void setMovieRects(int x0, int y0, int x1, int y1) {
     gMovieDisplay.slice.h = 240;
 }
 
-void func_800350C8(int, int, int);
+void setSoundMix(unsigned char, unsigned char, unsigned char);
 void func_8002DA50(int, int, int);
 void func_80024A18(int);
 void func_80024BA0(DmaCallback);
@@ -58,7 +58,7 @@ void initMovieStream(int frame) {
     gMovieOffsetY = 0;
     gMovieOffsetX = 0;
     gMovieFrame = 0;
-    func_800350C8(0, 0, 1);
+    setSoundMix(0, 0, 1);
     func_8002DA50(0, 127, 127);
     func_80024A18(0);
     func_80024BA0(uploadMovieSlice);
@@ -66,7 +66,6 @@ void initMovieStream(int frame) {
     setStreamMode(1, 1, frame, 0, 0);
     startMovieStream();
 }
-
 
 void stopMovieStream(void) {
     u8 mode = 0x80;
@@ -136,7 +135,6 @@ typedef struct MovieHeader {
     u16 width, height;
     u32 signature[2];
 } MovieHeader;
-
 
 u32 *getMovieChunk(void) {
     int timeout = 0x800000;

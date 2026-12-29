@@ -4,18 +4,36 @@
 typedef struct {
     unsigned int reserved0;
     unsigned char *cursor;
-    unsigned char pad08[4];
+    unsigned char *start;
     unsigned char *loopStart;
     unsigned char loopActive, field11, channel, rpnLsb, rpnMsb, nrpnLsb, nrpnMsb;
-    unsigned char pad17[16];
-    unsigned char loopPending, loopCount, rpnCount, nrpnCount, field2B;
+    unsigned char pan[16];
+    unsigned char loopPending, loopCount, rpnCount, nrpnCount, playing;
     unsigned char program[16];
-    unsigned char pad3C[14];
+    unsigned char pad3C[8];
+    short field44, field46, resolution;
     short bank;
-    unsigned char pad4C[52];
-    unsigned int total, reserved84, delta;
-    unsigned char pad8C[28];
+    short volume[16];
+    short countdown, step, initialStep, field72, field74, left, right, field7A;
+    unsigned int initialDelta;
+    unsigned int total, initialTempo, delta;
+    unsigned int tempo, flags;
+    unsigned char pad94[20];
 } SoundTrack;
+
+typedef struct {
+    unsigned char priority, mode, volume, pan;
+    unsigned char center, shift, minNote, maxNote;
+    unsigned char vibratoWidth, vibratoTime, portamentoWidth, portamentoTime;
+    unsigned char bendMin, bendMax, reserved[2];
+    short adsr1, adsr2, program, sample, extra[4];
+} SequenceTone;
+
+typedef struct {
+    unsigned char tones, volume, priority, mode, pan, reserved;
+    unsigned short attributes;
+    unsigned int fields[2];
+} SoundProgram;
 
 extern SoundTrack *gSoundTracks[];
 extern unsigned int readSequenceDelta(short, short);

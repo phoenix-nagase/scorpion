@@ -16,7 +16,7 @@ void SsHotInit(void) {
 
 extern int gSoundTickLocked, gSoundTickActive, gSoundUsesRestart, gSoundTimer;
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
-extern void RestartCallback(int); /* PROTO: caller supplies zero */
+extern DmaCallback VSyncCallback(DmaCallback);
 extern DmaCallback InterruptCallback(int, DmaCallback);
 
 void stopSoundTick(void) {
@@ -24,7 +24,7 @@ void stopSoundTick(void) {
         gSoundTickActive = 0;
         EnterCriticalSection();
         if (gSoundUsesRestart) {
-            RestartCallback(0);
+            VSyncCallback(0);
             gSoundUsesRestart = 0;
         } else if (gSoundTimer != -1) {
             if (gSoundTimer == 0) InterruptCallback(0, gPreviousTickHandler);

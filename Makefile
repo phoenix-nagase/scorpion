@@ -87,7 +87,7 @@ HOST_CC ?= cc
 HOST_CFLAGS ?= -O2 -Wall -Wextra -Werror
 test-gameplay:
 	@mkdir -p $(BUILD)/tests
-	@set -e; for p in game gamevs; do \
+	@set -e; for p in game gamevs resources; do \
 	    $(HOST_CC) -std=c11 -Iinclude $(HOST_CFLAGS) -UNDEBUG tests/$$p.c -o $(BUILD)/tests/$$p; \
 	    $(BUILD)/tests/$$p; \
 	done
@@ -113,7 +113,10 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := game/view game/gun gamevs/view gamevs/gun \
+O1_UNITS := game/flash gamevs/glow game/speed game/order \
+            game/bonus game/unlock game/threat game/count \
+            gamevs/spawn game/reset \
+            game/view game/gun gamevs/view gamevs/gun \
             game/controls game/target game/drift gamevs/drift \
             gamevs/flash gamevs/order \
             tittle/menu_draw tittle/rows tittle/campaign gamevs/players \
@@ -123,10 +126,24 @@ O1_UNITS := game/view game/gun gamevs/view gamevs/gun \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
+SCHEDULED_UNITS := game/flash gamevs/glow game/speed game/order game/bonus game/unlock game/threat game/count gamevs/spawn game/reset
+$(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
-O2_UNITS := shared/cd_wait shared/cd_mix shared/cd_check shared/cd_dma \
+O2_UNITS := shared/cd_drive shared/cd_events shared/cd_retry shared/cd_sector_ready \
+            shared/cd_request shared/model_open shared/model_read shared/texture_upload \
+            shared/gpu_defaults shared/rotation shared/gpu_put shared/gpu_display \
+            shared/gpu_set shared/gpu_clear shared/gpu_load shared/gpu_store \
+            shared/gpu_forward shared/sequence_mode shared/sequence_reset shared/sequence_stop \
+            shared/spu_driver shared/sound_bank shared/sound_tone shared/sound_attributes \
+            shared/sound_mix shared/sequence_rewind shared/sequence_play shared/spu_transfer \
+            shared/spu_registers shared/spu_memory shared/spu_blocks shared/spu_status \
+            shared/spu_write shared/cd_send shared/cd_service shared/interrupt \
+            shared/dma_interrupt shared/trig shared/fixed_log shared/fixed_atan \
+            shared/spu_manual shared/spu_callback shared/spu_tx shared/spu_dma \
+            shared/spu_common shared/spu_configure shared/fixed_sqrt shared/sequence_advance \
+            shared/cd_wait shared/cd_mix shared/cd_check shared/cd_dma \
             shared/dma_init shared/vblank shared/vsync shared/gpu_otc \
             shared/gpu_driver shared/sound_tick shared/sound_open shared/sound_program \
             shared/sequence_tone shared/sequence_control shared/sequence_delta game/wait \

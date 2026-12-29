@@ -17,7 +17,7 @@ unsigned int readSequenceDelta(short seq, short track) {
     return value * 10;
 }
 
-extern void configureSoundDriver(int);
+extern int configureSoundDriver(int);
 
 void startSoundDriver(void) {
     configureSoundDriver(1);

@@ -120,9 +120,9 @@ update and controller reader still need matching.
 ## Graphics and resources
 
 All seven overlays share GPU packet setup, queue and draw operations,
-image transfers and reverse ordering-table clearing. The coordinate
-encoders vary the field widths according to the GPU type. Forward
-ordering-table clearing still differs in instruction order.
+image transfers and both ordering-table clears. ClearOTag uses a 24-bit
+address field and an eight-bit length. The coordinate encoders vary the
+field widths according to the GPU type.
 
 GAME and GAMEVS read texture metadata from the mode word. For indexed
 images the palette block length locates the pixel block. The other path
@@ -156,7 +156,8 @@ GAMEVS starts at frame 9 and grows the horizontal scale by 256 per tick.
 The flash update fades each channel from 48 to zero in twelve steps.
 
 Run `make test-gameplay` for synthetic host checks of input transitions,
-target selection, waits, firing, ordering and effects. These checks use
+speed, targeting, waits, firing, ordering, effects, campaign unlocks,
+object placement and TIM/TMD resource headers. These checks use
 no disc data. Use `make report` to check the linked PS-X images separately.
 Velocity calculation remains open because the compiler replaces division
 by 360 with multiplication. Object release still differs in register use.
@@ -171,10 +172,59 @@ result when vertical blank handling is enabled.
 The GPU driver uses a 64-entry circular queue. Each 76-byte entry holds
 a command, two arguments and space for 16 packet words. When a packet
 is copied, the entry points at its own storage. The drain routine waits
-for DMA completion before notifying the drawing callback. Display start
-calculation and forward ordering-table clearing remain open.
+for DMA completion before notifying the drawing callback. The display
+start calculation for the alternate GPU type remains open.
 
 The sound tick and sequence controls match in all seven overlays. The
 three sound bank opening wrappers also match in LOADER, GAME, GAMEVS,
 TITTLE and MISSEL. Keep these wrappers separate from the tick routines
 because their placement varies by program.
+
+## Mission objects and aircraft speed
+
+In GAME the pointer table and the contiguous object pool have different
+bounds. Target selection walks slots 1 through 63. Mission counts scan
+63 records of 0x19C bytes and group them into 73 model totals. The end
+count subtracts survivors from each initial total and floors it at zero.
+The counters are reset by the initial pass.
+
+Nearest-threat selection checks type 1, active state, positive health and
+a model below 32. It accepts ties, so a later slot wins at equal distance.
+Models 5, 6, 7 and 19 have additional range limits on difficulties 1 and
+2. The ordering routine compares the same distance field and shifts both
+words of each entry when reserving a slot.
+
+The speed helper at 0x80040558 first checks whether the target is within
+4096 units. Inside that range it snaps to the target and clears acceleration.
+Outside the range it changes speed by the current acceleration and adds
+eight to acceleration up to 4096. Model-specific limits apply afterward.
+The mission bonus and unlock routines use the same flag array. At stage
+19 in mode 2 the unlock test checks flags 1 through 17 and difficulty.
+
+## Fixed-point math and resources
+
+LOADER, GAME and GAMEVS share the six-step CORDIC routine, quadrant
+reduction, logarithm, arctangent and square-root wrapper. The square-root
+core still differs in four register assignments. RotMatrix also matches
+in STOP, MISSEL and TITTLE. GAME has two candidate instruction sequences
+for the matrix function. The matched one calls the adjacent sine and
+cosine routines. Check call destinations before labeling the other.
+
+LOADER and MISSEL advance the TIM cursor in words, including the optional
+palette. TMD vertex, normal and primitive offsets use the first object
+as their base, even when reading a later object. The host tests cover
+consecutive images, a rejected marker and the second object of a model.
+
+## CD and sound interrupts
+
+The dispatch table entry at offset 0x14 receives the vertical blank
+handler installer during interrupt startup. The wrapper is now named
+VSyncCallback. The CD service routine uses a five-entry jump table and
+separate ready and sync responses. The read request keeps a destination,
+cursor, sector count, retry state, deadline and saved callbacks. The
+initial read command sequence remains in assembly.
+
+The SPU transfer path selects DMA or manual writes. DMA rounds the byte
+count up to 64-byte blocks. Completion calls the registered handler or
+delivers the event used by polling. Sound bank, sequence and transfer
+code use the original data from the local disc image.

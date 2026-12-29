@@ -1,19 +1,8 @@
-#include "types.h"
-
-typedef struct {
-    int type, field04, index, parent, child, field14, target;
-    int field1C, count;
-    u8 pad24[12];
-    int active;
-    u8 pad34[16];
-    int field44;
-} TargetObject;
-
-extern TargetObject *gFlightObjects[];
+#include "flight_object.h"
 
 int isTargetSaturated(int target) {
     int i, count = 0;
-    TargetObject *obj;
+    FlightObject *obj;
 
     if (target == 0) {
         for (i = 1; i < 64; i++) {

@@ -9,6 +9,9 @@
 #include "../src/gamevs/drift.c"
 #include "../src/gamevs/gun.c"
 
+#include "../src/gamevs/spawn.c"
+
+u8 gObjectKinds[4] = {0, 0, 17, 0};
 OrderEntry gObjectOrder[4];
 int gViewMode, gTargetView, gViewedObject;
 VersusFlightObject *gFlightObjects[65];
@@ -65,6 +68,13 @@ int main(void) {
     VersusAircraft player = {0};
     startGunBurst(&player);
     assert(player.burst == 4);
+    PlacementVector pos = {4, 5, 6}, rot = {-1, -2, -3};
+    placeSpecialObject(2, 3, 2, 4, 5, 6, &pos, &rot);
+    assert(objects[2].model == 226 && objects[2].active == 17);
+    assert(objects[2].position.y == 5 && objects[2].rotation.z == -3);
+    placeObject(2, 12, 1, 9, 0, 0, 0, &rot, &pos);
+    assert(objects[2].model == 9 && objects[2].active == 12);
+    assert(objects[2].position.y == -2 && objects[2].rotation.z == 6);
     puts("GAMEVS tests passed");
     return 0;
 }

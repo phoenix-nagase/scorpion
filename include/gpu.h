@@ -7,6 +7,16 @@ typedef struct {
     s16 x, y, w, h;
 } GpuRect;
 
+typedef struct {
+    GpuRect clip;
+    s16 offsetX, offsetY;
+    GpuRect textureWindow;
+    u16 page;
+    u8 dither, drawToDisplay;
+    u8 clear, red, green, blue;
+    u32 packet[16];
+} GpuDrawEnv;
+
 typedef void (*GpuCommand)(void *, u32 *);
 typedef void (*DrawCallback)(void);
 
@@ -46,6 +56,8 @@ u32 encodeAreaEnd(s16, s16);
 u32 encodeOffset(s16, s16);
 u32 encodeDrawMode(int, int, u16);
 
+GpuDisplayEnv *PutDispEnv(GpuDisplayEnv *env);
+GpuDrawEnv *PutDrawEnv(GpuDrawEnv *env);
 int GetGraphType(void);
 DrawCallback DrawSyncCallback(DrawCallback callback);
 int DrawSync(int mode);

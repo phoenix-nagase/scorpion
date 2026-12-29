@@ -1,15 +1,5 @@
-#include "cd.h"
+#include "callback.h"
 
-typedef struct {
-    int reserved;
-    DmaCallback (*dma)(int, DmaCallback);
-    DmaCallback (*interrupt)(int, DmaCallback);
-    void (*reset)(void);
-    void (*stop)(void);
-    void (*restart)(void);
-} CallbackOps;
-
-extern CallbackOps *gCallbackOps;
 extern volatile u16 gInInterrupt[]; /* ALIAS: second halfword of gCallbackState */
 extern u16 gCallbackState[];
 extern volatile u16 *gInterruptMask;
@@ -26,8 +16,8 @@ DmaCallback cdSetInterrupt(int channel, DmaCallback callback) {
     return gCallbackOps->dma(channel, callback);
 }
 
-void RestartCallback(void) {
-    gCallbackOps->restart();
+DmaCallback VSyncCallback(DmaCallback callback) {
+    return gCallbackOps->vblank(callback);
 }
 
 void StopCallback(void) {
