@@ -7,7 +7,7 @@ the AIRCOMBAT disc dated 1995-08-22. The boot executable has SHA-1
 ## Status
 
 [![code](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=code&measure=matched_code_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01)
-[![data](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=data&measure=matched_data_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01)
+[![non-asset data](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=non-asset%20data&category=nonasset&measure=matched_data_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01&category=nonasset)
 
 Each check covers the loadable image and the complete executable with its
 regenerated PS-X EXE header. Unconverted code builds from locally generated
@@ -30,7 +30,17 @@ and [the US progress report](progress/SLUS_000.01.json). Commit both updates
 with the matching changes. Each push to `main` publishes the report to
 [decmp.dev](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01) and saves a
 `SLUS_000.01_report` artifact for ByteMatch. CI uses the checked-in report
-because it has no disc image. Data coverage includes cleared storage.
+because it has no disc image. The data badge
+counts variables, tables and cleared storage. It excludes the embedded
+graphics, audio and display text listed in the [asset inventory](config/usa/assets.tsv).
+
+The checked-in report retains every byte. Both `make report` and CI use
+`scripts/tracker.py` to split the reviewed ranges into a separate
+[assets category](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01&category=assets).
+The inventory uses hexadecimal offsets from the start of each load image,
+excluding the executable header, with exclusive end offsets. Update it
+when splitting a listed unit or identifying another embedded asset.
+Unclassified bytes stay in the non-asset count.
 
 ## Rebuild
 

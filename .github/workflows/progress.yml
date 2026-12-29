@@ -21,6 +21,11 @@ jobs:
       - name: Audit tracked files before publishing
         run: python tools/audit.py . tools
 
+      - name: Separate embedded assets from program data
+        run: |
+          python scripts/test_tracker.py
+          python scripts/tracker.py
+
       # Pin the uploader and its digest to the same release as Bellissima.
       - name: Upload to decmp.dev
         run: |
@@ -28,10 +33,10 @@ jobs:
           echo "10fb0039a067b4ffe67510959356a691efa6efbb0aae16450c04f8c64da0a5f8  $RUNNER_TEMP/decmp.mjs" | sha256sum -c
           node "$RUNNER_TEMP/decmp.mjs"
         env:
-          DECMP_REPORT: progress/SLUS_000.01.json
+          DECMP_REPORT: build/SLUS_000.01.json
           DECMP_VERSION: SLUS_000.01
 
       - uses: actions/upload-artifact@v4
         with:
           name: SLUS_000.01_report
-          path: progress/SLUS_000.01.json
+          path: build/SLUS_000.01.json

@@ -148,6 +148,7 @@ progress:
 
 report: verify
 	@$(PYTHON) tools/objdiff_report.py $(REGION) -o progress/$(VERSION).json
+	@$(PYTHON) scripts/tracker.py
 	@$(PYTHON) tools/progress.py $(REGION) --readme
 
 diff: build
