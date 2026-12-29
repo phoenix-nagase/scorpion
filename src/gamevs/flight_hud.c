@@ -10,8 +10,8 @@ extern void drawHealthPanel(int);
 extern void drawReticleLines(int); /* PROTO: the caller passes a player slot ignored by this function */
 extern void drawAimRing(int); /* PROTO: the caller passes a player slot ignored by this function */
 extern void drawPitchLadder(int);
-extern void drawAmmoDisplay(int);
-extern void drawGunDisplay(int);
+extern void drawSpeedDisplay(int);
+extern void drawAltitudeDisplay(int);
 extern void drawThreatDisplay(int);
 extern void drawTargetDisplay(int);
 extern void drawHudTarget(int);
@@ -74,8 +74,8 @@ void drawFlightHud(int slot) {
         drawReticleLines(player);
         drawAimRing(player);
         drawPitchLadder(player);
-        drawAmmoDisplay(player);
-        drawGunDisplay(player);
+        drawSpeedDisplay(player);
+        drawAltitudeDisplay(player);
         drawThreatDisplay(player);
         drawTargetDisplay(player);
         drawHudTarget(player);

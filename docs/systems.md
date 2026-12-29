@@ -347,3 +347,11 @@ invariant before using this C outside the matching build.
 The SPU block splitter handles alignment gaps, terminal blocks and
 reserved reverb space. Separate temporaries for each split case keep
 the original register allocation without assembly constraints.
+
+GAME's pilot action table dispatches to turn, roll and altitude
+maneuvers. GAMEVS speed and altitude panels read fields at offsets
+0x140 and 0x4C. The altitude panel uses the wide number drawing routine.
+
+Seven programs share the fixed-address SPU allocator. It accounts for
+the reserved reverb area, splits free blocks and merges adjacent free
+ranges. MISSEL and TITTLE also share sequence allocation and setup.

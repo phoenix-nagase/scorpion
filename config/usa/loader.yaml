@@ -276,7 +276,7 @@ segments:
       - [0x20E88, c, shared/spu_memory]
       - [0x20EF8, c, shared/spu_malloc]
       - [0x211C4, c, shared/spu_split]
-      - [0x21520, asm, after_spu_split]
+      - [0x21520, c, shared/spu_allocate_at]
       - [0x217D0, c, shared/spu_blocks]
       - [0x219E4, c, shared/reverb_clear]
       - [0x21BB4, asm, after_reverb_clear]

@@ -120,13 +120,21 @@ O1_UNITS := game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_
             game/altitude_tape game/reticle_lines game/target_line gamevs/reticle_lines \
             gamevs/target_line game/debug_flight game/side_flight game/create_debris \
             game/scatter_debris game/cue_panel game/hud_marker gamevs/hud_marker \
-            game/flight_hud gamevs/flight_hud game/main gamevs/main \
-            gamevs/selection_hook gamevs/view_queue gamevs/volume game/volume \
-            gamevs/view_select gamevs/clear_buffers game/warning_loop game/volume_fade \
-            game/warning game/queue_scene game/pause_frame game/screen \
-            game/tables gamevs/light_setup game/frame_update game/frame_present \
-            game/ending game/ending_alt gamevs/select_screen gamevs/round \
-            gamevs/round_screen game/mission_loop \
+            game/flight_hud gamevs/flight_hud game/hud_target gamevs/hud_target \
+            game/health_panel gamevs/health_panel gamevs/speed_display gamevs/altitude_display \
+            game/aim_warning game/hud_gauge gamevs/wide_hud_number game/prepare_tracking \
+            game/turns game/turn_maneuver game/try_split_s game/try_immelmann \
+            game/try_climb game/try_dive game/maneuver_four game/pilot_actions \
+            game/pilot_roll_right game/climb_to_altitude game/level_pilot game/pilot_loop \
+            game/pilot_roll_left game/dive_to_altitude game/pilot_dive game/pilot_climb \
+            game/follow_pilot game/mission_seven game/rejoin_pair game/rejoin_escort \
+            game/rejoin_route game/mission_three game/mission_five game/main \
+            gamevs/main gamevs/selection_hook gamevs/view_queue gamevs/volume \
+            game/volume gamevs/view_select gamevs/clear_buffers game/warning_loop \
+            game/volume_fade game/warning game/queue_scene game/pause_frame \
+            game/screen game/tables gamevs/light_setup game/frame_update \
+            game/frame_present game/ending game/ending_alt gamevs/select_screen \
+            gamevs/round gamevs/round_screen game/mission_loop \
             game/drop_special game/drop_timed game/linked_effect game/attack \
             game/reset_attack_timer gamevs/trail_emitter game/distances gamevs/opponent_distance \
             gamevs/horizontal_distance game/aim_angles game/turret_angles gamevs/aim_angles \
@@ -209,6 +217,13 @@ O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
 SCHEDULED_UNITS := game/speed_tape game/altitude_tape game/reticle_lines gamevs/reticle_lines \
             game/debug_flight game/side_flight game/cue_panel game/hud_marker \
+            game/hud_target game/health_panel gamevs/speed_display gamevs/altitude_display \
+            game/aim_warning game/hud_gauge game/turns game/try_split_s \
+            game/try_immelmann game/try_climb game/try_dive game/maneuver_four \
+            game/pilot_actions game/pilot_roll_right game/climb_to_altitude game/level_pilot \
+            game/pilot_loop game/pilot_roll_left game/dive_to_altitude game/pilot_dive \
+            game/pilot_climb game/follow_pilot game/mission_seven game/rejoin_pair \
+            game/rejoin_escort game/rejoin_route game/mission_three game/mission_five \
             game/warning_loop game/volume_fade game/pause_frame game/ending \
             game/ending_alt \
             game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/init_grid gamevs/init_grid game/flight_ending game/restore_mission game/atlas_frame gamevs/atlas_frame game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/sample_height gamevs/sample_height game/compute_velocity game/terrain_bounds shared/disc_update game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
@@ -231,12 +246,15 @@ O2_UNITS := missel/shop_overlay missel/shop_crosshair missel/wheel_animation mis
             missel/offer missel/hangar_bars missel/hangar_arrows missel/shop_arrow \
             missel/hangar_move missel/hangar_step missel/stock_step missel/stock_trade \
             missel/stock_bars missel/stock_model missel/stock_actions missel/stock_prompt \
-            missel/stock_full shared/root_counter shared/reset_counter loader/flight \
-            loader/init loader/pad shared/counter_irq shared/font_print \
-            loader/screens loader/panels loader/landing loader/code_actors \
-            loader/queue_files movie/dct shared/spu_split shared/sound_init \
+            missel/stock_full missel/shop_step missel/shop_script missel/shop_update \
+            missel/map_choice missel/map_step missel/map_routes missel/stock_callbacks \
+            shared/root_counter shared/reset_counter loader/flight loader/init \
+            loader/pad shared/counter_irq shared/font_print loader/screens \
+            loader/panels loader/landing loader/code_actors loader/queue_files \
+            movie/dct movie/mdec shared/spu_split shared/sound_init \
             shared/spu_mute shared/default_noise shared/complete_bank shared/packed_note \
-            shared/packed_stop shared/sequence_volume shared/sequence_close \
+            shared/packed_stop shared/sequence_volume shared/sequence_close shared/open_seq \
+            shared/open_set shared/seq_init shared/spu_allocate_at \
             shared/fade_in shared/fade_out shared/tempo_step shared/encode_envelope \
             shared/stop_voice shared/stereo_note shared/voice_attributes shared/track_event \
             shared/spu_transfer_mode shared/spu_reset_dma shared/track_control shared/sequence_hold \
@@ -341,13 +359,21 @@ EPILOGUE_UNITS := game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/t
             game/altitude_tape game/reticle_lines game/target_line gamevs/reticle_lines \
             gamevs/target_line game/debug_flight game/side_flight game/create_debris \
             game/scatter_debris game/cue_panel game/hud_marker gamevs/hud_marker \
-            game/flight_hud gamevs/flight_hud game/main gamevs/main \
-            gamevs/selection_hook gamevs/view_queue gamevs/volume game/volume \
-            gamevs/view_select gamevs/clear_buffers game/warning_loop game/volume_fade \
-            game/warning game/queue_scene game/pause_frame game/screen \
-            game/tables gamevs/light_setup game/frame_update game/frame_present \
-            game/ending game/ending_alt gamevs/select_screen gamevs/round \
-            gamevs/round_screen game/mission_loop \
+            game/flight_hud gamevs/flight_hud game/hud_target gamevs/hud_target \
+            game/health_panel gamevs/health_panel gamevs/speed_display gamevs/altitude_display \
+            game/aim_warning game/hud_gauge gamevs/wide_hud_number game/prepare_tracking \
+            game/turns game/turn_maneuver game/try_split_s game/try_immelmann \
+            game/try_climb game/try_dive game/maneuver_four game/pilot_actions \
+            game/pilot_roll_right game/climb_to_altitude game/level_pilot game/pilot_loop \
+            game/pilot_roll_left game/dive_to_altitude game/pilot_dive game/pilot_climb \
+            game/follow_pilot game/mission_seven game/rejoin_pair game/rejoin_escort \
+            game/rejoin_route game/mission_three game/mission_five game/main \
+            gamevs/main gamevs/selection_hook gamevs/view_queue gamevs/volume \
+            game/volume gamevs/view_select gamevs/clear_buffers game/warning_loop \
+            game/volume_fade game/warning game/queue_scene game/pause_frame \
+            game/screen game/tables gamevs/light_setup game/frame_update \
+            game/frame_present game/ending game/ending_alt gamevs/select_screen \
+            gamevs/round gamevs/round_screen game/mission_loop \
             game/drop_special game/drop_timed game/linked_effect game/attack gamevs/trail_emitter game/distances gamevs/opponent_distance gamevs/horizontal_distance game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/reinforcement game/wing_motion game/missile game/guided_missile game/ground_unit game/effects game/objects game/debris game/mission_parameters game/player_flight gamevs/player_flight game/flight_normal game/flight_turn game/flight_hit gamevs/flight_normal gamevs/flight_turn gamevs/flight_hit game/init_grid gamevs/init_grid game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control game/flight_ending gamevs/flight_control gamevs/flight_ending game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/crash_motion gamevs/flight_crash gamevs/flight_start game/flight_angles gamevs/flight_angles game/roll_control gamevs/roll_control game/draw_hex game/column_labels game/memory_rows gamevs/draw_hex gamevs/column_labels gamevs/memory_rows game/draw_decimal gamevs/draw_decimal game/debug_blink game/button_label gamevs/debug_blink gamevs/button_label game/memory_view gamevs/memory_view game/pitch_control game/manual_control gamevs/pitch_control gamevs/manual_control game/gun_burst game/launch_missile gamevs/gun_burst gamevs/launch_missile game/bearing game/flight_sound game/aim_scan game/warning_tiles game/atlas_frame game/ending_input gamevs/bearing gamevs/flight_sound gamevs/aim_scan gamevs/warning_tiles gamevs/atlas_frame gamevs/ending_input game/launch_projectile gamevs/launch_projectile game/burst_attack game/bomb_attack game/timed_attack game/falling_object game/trail_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity shared/disc_seek shared/disc_prepare shared/disc_play shared/disc_update game/camera gamevs/camera game/object_flash game/create_flash \
                   game/trails game/create_glow game/timed_effect gamevs/static_trail \
                   gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
@@ -370,7 +396,14 @@ $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): scripts/tails.py
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): SHARE_TAIL := 1
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
-PROLOGUE_UNITS := gamevs/hud_number \
+PROLOGUE_UNITS := gamevs/hud_number game/hud_target game/health_panel gamevs/speed_display \
+            gamevs/altitude_display game/aim_warning game/hud_gauge game/prepare_tracking \
+            game/turns game/turn_maneuver game/try_split_s game/try_immelmann \
+            game/try_climb game/try_dive game/maneuver_four game/pilot_actions \
+            game/pilot_roll_right game/climb_to_altitude game/level_pilot game/pilot_loop \
+            game/pilot_roll_left game/dive_to_altitude game/pilot_dive game/pilot_climb \
+            game/follow_pilot game/mission_seven game/rejoin_pair game/rejoin_escort \
+            game/rejoin_route game/mission_three game/mission_five \
             game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/flight_ending game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity shared/gs_batch_color_ft3
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
@@ -386,7 +419,9 @@ $(BUILD)/src/missel/task_bodies.c.o: GP_EXTERNS := gSelectionZeroPoint
 EXPAND_UNITS := game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud_number \
             gamevs/place_terrain game/speed_tape game/altitude_tape game/target_line \
             gamevs/target_line game/create_debris game/scatter_debris game/flight_hud \
-            gamevs/flight_hud \
+            gamevs/flight_hud game/hud_target gamevs/hud_target game/health_panel \
+            gamevs/health_panel gamevs/speed_display gamevs/altitude_display game/aim_warning \
+            game/hud_gauge gamevs/wide_hud_number game/follow_pilot \
             stop/script shared/gs_init_graph tittle/binding_remap shared/sequence_fade gamevs/trail_emitter game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/flight_turn game/flight_hit gamevs/flight_turn gamevs/flight_hit game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control gamevs/flight_control game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/flight_crash game/stick_motion gamevs/stick_motion gamevs/flight_start game/flight_angles gamevs/flight_angles game/level_pitch game/roll_control gamevs/level_pitch gamevs/roll_control game/draw_decimal gamevs/draw_decimal game/memory_view gamevs/memory_view game/pitch_control game/manual_control gamevs/pitch_control gamevs/manual_control game/gun_burst game/launch_missile gamevs/gun_burst gamevs/launch_missile game/bearing game/warning_tiles gamevs/bearing gamevs/warning_tiles game/bomb_attack game/trail_object game/rotating_object game/compute_velocity game/terrain_bounds shared/disc_play
 $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
@@ -400,7 +435,8 @@ COMMON_G4 := missel/shop_overlay missel/shop_crosshair missel/wheel_animation mi
             missel/offer missel/hangar_bars missel/hangar_arrows missel/shop_arrow \
             missel/hangar_move missel/hangar_step missel/stock_step missel/stock_trade \
             missel/stock_bars missel/stock_model missel/stock_actions missel/stock_prompt \
-            missel/stock_full \
+            missel/stock_full missel/shop_step missel/shop_script missel/shop_update \
+            missel/map_choice missel/map_step missel/map_routes missel/stock_callbacks \
             missel/scoremenu missel/score_file missel/font \
              missel/audio_options missel/finish missel/reset_campaign \
              missel/advance missel/step missel/update \
@@ -438,6 +474,9 @@ $(BUILD)/src/loader/flight.c.o: GP_EXTERNS := gFlightStep gFlightPreviousScore g
 
 $(BUILD)/src/loader/flight.c.o: MASPSXFLAGS = --aspsx-version=2.09 --expand-div -G$(SDATA_G)
 $(BUILD)/src/loader/flight.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+
+$(BUILD)/src/shared/seq_init.c.o: MASPSXFLAGS = --aspsx-version=2.09 --expand-div -G$(SDATA_G)
+$(BUILD)/src/shared/seq_init.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c

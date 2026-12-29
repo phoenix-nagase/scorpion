@@ -297,3 +297,7 @@ The GAMEVS HUD number routine computes a remainder from a caller stack
 argument before saving the remaining registers. The prologue pass
 restricts this scheduling to a positive immediate divisor and distinct
 save slots in the current frame.
+
+The MOVIE MDEC diagnostics occupy 169 bytes of read-only data at the
+start of the image. With four-byte subalignment the next section starts
+at 0xAC. Splitting at 0xA9 would include three bytes of padding twice.

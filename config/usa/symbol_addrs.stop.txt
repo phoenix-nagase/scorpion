@@ -490,6 +490,7 @@ coalesceSpuBlocks = 0x80042F28; // type:func
 SpuInitMalloc = 0x80043228; // type:func
 SpuMalloc = 0x80043298; // type:func
 splitSpuBlock = 0x80043564; // type:func
+allocateSpuAt = 0x800438C0; // type:func
 spuHasBlockAtOrAbove = 0x80043B70; // type:func
 spuHasBlockAtOffset = 0x80043BE0; // type:func
 SpuFree = 0x80043C58; // type:func

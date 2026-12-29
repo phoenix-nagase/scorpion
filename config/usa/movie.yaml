@@ -37,7 +37,8 @@ segments:
     vram: 0x80023000
     bss_size: 0x67984
     subsegments:
-      - [0x0, rodata]
+      - [0x0, .rodata, movie/mdec]
+      - [0xAC, rodata]
       - [0x59C, .rodata, shared/cd_service]
       - [0x5B0, rodata]
       - [0x690, .rodata, shared/sound_tick_mode]
@@ -53,7 +54,8 @@ segments:
       - [0x19D4, c, shared/reset_counter]
       - [0x1A08, asm, after_reset_counter]
       - [0x1A18, c, movie/dct]
-      - [0x1BC4, asm, after_dct]
+      - [0x1BC4, c, movie/mdec]
+      - [0x2054, asm, after_mdec]
       - [0x28B0, c, shared/gpu_reset]
       - [0x2A80, c, shared/gpu_reverse]
       - [0x2BF8, c, shared/gpu_queue]
@@ -208,7 +210,7 @@ segments:
       - [0x15150, c, shared/spu_memory]
       - [0x151C0, c, shared/spu_malloc]
       - [0x1548C, c, shared/spu_split]
-      - [0x157E8, asm, after_spu_split]
+      - [0x157E8, c, shared/spu_allocate_at]
       - [0x15A98, c, shared/spu_blocks]
       - [0x15CAC, c, shared/reverb_clear]
       - [0x15E7C, asm, after_reverb_clear]

@@ -83,7 +83,7 @@ void initTitleAudio(void) {
 extern u8 gTitleSequenceTable[], gTitleSequenceData[], *gTitleBankHead, *gTitleBank;
 extern short gTitleBankId, gTitleSequence;
 extern void setSequenceTable(u8 *, int, int), setSoundTickMode(int);
-extern short SsVabOpenHead(u8 *, short), func_8004B3C8(u8 *, short);
+extern short SsVabOpenHead(u8 *, short), openSequence(u8 *, short);
 extern void transferSoundBank(u8 *, short);
 extern short SsVabTransCompleted(short);
 extern void SsInit(void), func_8004AD7C(void), func_8004AD90(void);
@@ -95,7 +95,7 @@ void initTitleSequence(void) {
     gTitleBankId = SsVabOpenHead(gTitleBankHead, -1);
     transferSoundBank(gTitleBank, gTitleBankId);
     SsVabTransCompleted(1);
-    gTitleSequence = func_8004B3C8(gTitleSequenceData, gTitleBankId);
+    gTitleSequence = openSequence(gTitleSequenceData, gTitleBankId);
     SsInit();
     if (gSharedState[7]) func_8004AD7C();
     else func_8004AD90();
