@@ -279,3 +279,10 @@ The triangle batch functions share C and jump tables across GAME,
 GAMEVS, STOP, MISSEL and TITTLE. The two grid initializers use a register
 constraint to preserve the incoming saved register value. Its meaning
 at the call sites still needs investigation.
+
+The graphics batch dispatchers now include model and polygon sorting.
+The trigonometry helpers assume a valid phase. Their return value outside
+that range is undefined. The STOP menu also has its own script dispatcher.
+
+The shared sound code includes voice initialization, priority selection,
+noise playback, pitch bend, track volume and sequencer metadata handling.

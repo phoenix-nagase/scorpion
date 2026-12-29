@@ -20,4 +20,4 @@ typedef struct {
 
 extern s16 gGsOffsetX, gGsOffsetY;
 extern u32 *gGsPacket;
-u32 *gsLinkPrimitive(u32 *, OrderingTable *, u16, u8);
+u32 *gsLinkPrimitive(u32 *, OrderingTable *, u16, int);

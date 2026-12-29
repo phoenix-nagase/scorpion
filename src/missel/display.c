@@ -17,7 +17,7 @@ void initSelectionDevices(void) {
 
 extern int ResetGraph(int);
 extern int SetGraphDebug(int);
-extern void func_80045CA4(int, int, int, int, int);
+extern void gsInitGraph(int, int, int, int, int);
 extern void gsDefineBuffers(int, int, int, int);
 extern short gSelectionDisplayMode;
 extern void gsInitViewScale(void);
@@ -27,14 +27,14 @@ extern void gsClearOT(int, int, SelectionOT *);
 extern void gsSortClear(int, int, int, SelectionOT *);
 extern void gsDrawOT(SelectionOT *);
 extern int VSync(int);
-extern void func_8004BCE4(void);
+extern void gsSwapBuffers(void);
 
 int gSelectionFrame = 0;
 
 void initSelectionDisplay(void) {
     ResetGraph(0);
     SetGraphDebug(0);
-    func_80045CA4(640, 480, 1, 1, 0);
+    gsInitGraph(640, 480, 1, 1, 0);
     gsDefineBuffers(0, 0, 0, 0);
     gSelectionDisplayMode = 2;
     gsInitViewScale();
@@ -52,9 +52,9 @@ void initSelectionDisplay(void) {
     gsDrawOT(&gSelectionSmallTable[0]);
     DrawSync(0);
     VSync(0);
-    func_8004BCE4();
+    gsSwapBuffers();
     gsDrawOT(&gSelectionSmallTable[1]);
     DrawSync(0);
     VSync(0);
-    func_8004BCE4();
+    gsSwapBuffers();
 }

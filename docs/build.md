@@ -241,8 +241,8 @@ Their offsets and the total size excluded from the data metric are unchanged.
 
 A useful probe extension would check the size of each supplied section
 against the split it replaces. Other open cases include scheduling
-unaligned loads in the TITTLE hex renderer and reproducing the register
-allocation of the larger graphics dispatchers.
+unaligned loads in the TITTLE hex renderer and checking the phase
+bounds used by the graphics angle helpers.
 
 At 0x80041160 in LOADER, resetting SPU DMA starts a new routine after the
 BIOS event stub. The seven copies each have four bytes of alignment
