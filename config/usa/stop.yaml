@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/stop.text
   asm_path: asm/usa/stop
-  src_path: src/stop
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/stop.ld
   elf_path: build/usa/stop.elf
@@ -35,7 +35,13 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0xEE8, asm, stop]
-      - [0x7CEC, c, clut]
+      - [0x7CEC, c, shared/clut]
       - [0x7D04, asm, stop_tail]
+      - [0x10F70, c, shared/cd_api]
+      - [0x110A0, c, shared/cd_control]
+      - [0x11454, c, shared/cd_read]
+      - [0x11580, c, shared/cd_stream]
+      - [0x117A0, c, shared/cd_pos]
+      - [0x11924, asm, after_cd]
       - [0x21134, data]
   - [0x6A000]

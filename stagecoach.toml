@@ -77,3 +77,73 @@ bss = 0x80122F24
 [[releases]]
 tag = "usa"
 boot = "SLUS_000.01"
+
+[releases.sources]
+main = [
+    "src/frame.c",
+    "src/bootmain.c",
+    "src/file_index.c",
+    "src/disc_queue.c",
+    "src/disc_sort.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+loader = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+movie = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+game = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+gamevs = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+stop = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+missel = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]
+tittle = [
+    "src/shared/clut.c",
+    "src/shared/cd_api.c",
+    "src/shared/cd_control.c",
+    "src/shared/cd_read.c",
+    "src/shared/cd_stream.c",
+    "src/shared/cd_pos.c",
+]

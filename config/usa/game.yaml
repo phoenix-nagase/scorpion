@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/game.text
   asm_path: asm/usa/game
-  src_path: src/game
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/game.ld
   elf_path: build/usa/game.elf
@@ -37,8 +37,14 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x1998, asm, game]
-      - [0x336B8, c, clut]
+      - [0x336B8, c, shared/clut]
       - [0x336D0, asm, game_tail]
+      - [0x4D568, c, shared/cd_api]
+      - [0x4D698, c, shared/cd_control]
+      - [0x4DA4C, c, shared/cd_read]
+      - [0x4DB78, c, shared/cd_stream]
+      - [0x4DD98, c, shared/cd_pos]
+      - [0x4DF1C, asm, after_cd]
       - [0x5DF88, data]
       - { start: 0x69F2C, type: bss, vram: 0x8008CF2C }
   - [0x6A000]

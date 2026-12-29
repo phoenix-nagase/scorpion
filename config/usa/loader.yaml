@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/loader.text
   asm_path: asm/usa/loader
-  src_path: src/loader
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/loader.ld
   elf_path: build/usa/loader.elf
@@ -39,8 +39,14 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x1028, asm, loader]
-      - [0xB454, c, clut]
+      - [0xB454, c, shared/clut]
       - [0xB46C, asm, loader_tail]
+      - [0x109D8, c, shared/cd_api]
+      - [0x10B08, c, shared/cd_control]
+      - [0x10EBC, c, shared/cd_read]
+      - [0x10FE8, c, shared/cd_stream]
+      - [0x11208, c, shared/cd_pos]
+      - [0x1138C, asm, after_cd]
       - [0x21EAC, data]
       - { start: 0x3C3D0, type: bss, vram: 0x8005F3D0 }
   - [0x3C800]

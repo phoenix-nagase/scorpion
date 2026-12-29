@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/tittle.text
   asm_path: asm/usa/tittle
-  src_path: src/tittle
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/tittle.ld
   elf_path: build/usa/tittle.elf
@@ -37,8 +37,14 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x11CC, asm, tittle]
-      - [0x1639C, c, clut]
+      - [0x1639C, c, shared/clut]
       - [0x163B4, asm, tittle_tail]
+      - [0x1F620, c, shared/cd_api]
+      - [0x1F750, c, shared/cd_control]
+      - [0x1FB04, c, shared/cd_read]
+      - [0x1FC30, c, shared/cd_stream]
+      - [0x1FE50, c, shared/cd_pos]
+      - [0x1FFD4, asm, after_cd]
       - [0x30E24, data]
       - { start: 0xFFF24, type: bss, vram: 0x80122F24 }
   - [0x100000]

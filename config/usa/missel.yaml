@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/missel.text
   asm_path: asm/usa/missel
-  src_path: src/missel
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/missel.ld
   elf_path: build/usa/missel.elf
@@ -37,8 +37,14 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x2BF4, asm, missel]
-      - [0x2263C, c, clut]
+      - [0x2263C, c, shared/clut]
       - [0x22654, asm, missel_tail]
+      - [0x39510, c, shared/cd_api]
+      - [0x39640, c, shared/cd_control]
+      - [0x399F4, c, shared/cd_read]
+      - [0x39B20, c, shared/cd_stream]
+      - [0x39D40, c, shared/cd_pos]
+      - [0x39EC4, asm, after_cd]
       - [0x4AF68, data]
       - { start: 0x66ED4, type: bss, vram: 0x80089ED4 }
   - [0x67000]

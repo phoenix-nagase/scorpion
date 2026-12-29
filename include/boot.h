@@ -3,9 +3,7 @@
 
 #include "types.h"
 
-typedef struct DiscPos {
-    u8 minute, second, frame, track;
-} DiscPos;
+#include "cd.h"
 
 typedef struct DiscFile {
     DiscPos pos;
@@ -67,14 +65,5 @@ int Exec(Program *, int, char **);
 int bootPrintf(char *fmt, ...);
 void biosExit(int code);
 DiscFile *CdSearchFile(DiscFile *, char *);
-int CdPosToInt(DiscPos *);
-DiscPos *CdIntToPos(int, DiscPos *);
-int CdSync(int, u8 *);
-int CdControl(int, DiscPos *, u8 *);
-int CdRead(int, u32, int);
-int CdReadSync(int, u8 *);
-int CdControlB(u8, u8 *, u8 *);
-typedef void (*DiscCallback)(u8, u8 *);
-DiscCallback setDiscCallback(DiscCallback callback);
 
 #endif

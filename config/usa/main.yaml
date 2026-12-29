@@ -45,6 +45,12 @@ segments:
       - [0x2060, c, disc_queue]
       - [0x2948, c, disc_sort]
       - [0x2C40, asm, sdk]
+      - [0x2C90, c, shared/cd_api]
+      - [0x2DC0, c, shared/cd_control]
+      - [0x3174, c, shared/cd_read]
+      - [0x32A0, c, shared/cd_stream]
+      - [0x34C0, c, shared/cd_pos]
+      - [0x3644, asm, after_cd]
       - [0x7950, data]
       - { start: 0x9DC0, type: .sdata, name: bootmain, linker_section_order: .data }
       - { start: 0x9DC4, type: .sdata, name: disc_queue, linker_section_order: .data }

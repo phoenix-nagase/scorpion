@@ -7,7 +7,7 @@ options:
   base_path: ../..
   target_path: disc/usa/movie.text
   asm_path: asm/usa/movie
-  src_path: src/movie
+  src_path: src
   build_path: build/usa
   ld_script_path: config/usa/movie.ld
   elf_path: build/usa/movie.elf
@@ -39,8 +39,14 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x964, asm, movie]
-      - [0x587C, c, clut]
+      - [0x587C, c, shared/clut]
       - [0x5894, asm, movie_tail]
+      - [0x70E8, c, shared/cd_api]
+      - [0x7218, c, shared/cd_control]
+      - [0x75CC, c, shared/cd_read]
+      - [0x76F8, c, shared/cd_stream]
+      - [0x7918, c, shared/cd_pos]
+      - [0x7A9C, asm, after_cd]
       - [0x1605C, data]
       - { start: 0x2A1B8, type: bss, vram: 0x8004D1B8 }
   - [0x2A800]

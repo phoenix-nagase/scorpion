@@ -86,3 +86,22 @@ other compiler and assembler versions may also match.
 ```sh
 .venv/bin/python tools/trycc.py -p main src/disc_queue.c 0x80014060 0x8E8 --section-base .sbss=0x8001BDE0
 ```
+
+## Shared C units
+
+The release's explicit source lists in `stagecoach.toml` feed Make and
+Stagecoach. Add the source path there and the matching segment to each
+program's YAML. The path in the split is relative to `src/`. Keep basenames
+unique within a program. A shared path compiles once. Each link supplies
+its own addresses for functions and data.
+
+The 21 CD routines in `src/shared/cd_*.c` cover 2,484 consecutive bytes
+per executable at -O2 -G0. The conversions between sectors and BCD time
+provide a common anchor for the nearby command and callback routines.
+Several short wrappers look identical after relocation masking. Their
+order, call destinations and the complete linked images establish the
+correspondence. SDK names and prototypes are inferred from the binaries.
+
+STOP has callback storage beyond its padded image. The symbol pins reflect
+its observed accesses. The full cleared range is still unknown, so twins
+can miss routines whose references fall outside the configured end.

@@ -46,12 +46,18 @@ HEADERS     := $(shell find include -name '*.h' 2>/dev/null)
 
 # Keep input lists separate. The programs share addresses and symbol names.
 OWNED_RODATA = $(foreach c,$(2),$(foreach s,rodata data sdata sbss bss,asm/$(REGION)/$(1)/data/$(basename $(notdir $(c))).$(s).s))
+# A source common to several executables compiles once. Each link resolves
+# its references against that program's symbol file.
+SOURCES := $(shell $(PYTHON) tools/project.py sources --region $(REGION))
+ifeq ($(strip $(SOURCES)),)
+$(error Could not load source lists for $(REGION))
+endif
 define program_rules
-C_$(1) := $(wildcard $(if $(filter main,$(1)),src,src/$(1))/*.c)
+C_$(1) := $(patsubst $(1):%,%,$(filter $(1):%.c,$(SOURCES)))
 ASM_$(1) := $(shell find asm/$(REGION)/$(1) -name '*.s' -not -path '*/nonmatchings/*' 2>/dev/null | sort)
 S_$(1) := $$(filter-out $$(call OWNED_RODATA,$(1),$$(C_$(1))),$$(ASM_$(1)))
 OBJ_$(1) := $$(addprefix $(BUILD)/,$$(addsuffix .o,$$(S_$(1)) $$(C_$(1))))
-$$(addprefix $(BUILD)/,$$(addsuffix .o,$$(C_$(1)))): $$(HEADERS) $(wildcard asm/$(REGION)/$(1)/nonmatchings/*/*.s)
+$$(addprefix $(BUILD)/,$$(addsuffix .o,$$(C_$(1)))): $$(HEADERS) $(shell find asm/$(REGION)/$(1)/nonmatchings -name '*.s' 2>/dev/null)
 $(BUILD)/$(1).undefined.ld: $(CONFIG)/undefined_funcs_auto$(2).txt $(CONFIG)/undefined_syms_auto$(2).txt
 	@mkdir -p $$(@D)
 	cat $$^ > $$@
@@ -84,10 +90,9 @@ setup:
 
 $(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o: SDATA_G := 4
 
-# The palette lookup routine matches with optimization in each X/ program.
-CLUT_UNITS := game/clut gamevs/clut loader/clut movie/clut stop/clut tittle/clut missel/clut
-CLUT_OBJECTS := $(CLUT_UNITS:%=$(BUILD)/src/%.c.o)
-$(CLUT_OBJECTS): CC1FLAGS += -O2
+O2_UNITS := shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos
+O2_OBJECTS := $(O2_UNITS:%=$(BUILD)/src/%.c.o)
+$(O2_OBJECTS): CC1FLAGS += -O2
 
 # Run splat serially because it writes shared include files.
 split:
