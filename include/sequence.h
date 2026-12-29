@@ -10,7 +10,7 @@ typedef struct {
     unsigned char pan[16];
     unsigned char loopPending, loopCount, rpnCount, nrpnCount, playing;
     unsigned char program[16];
-    unsigned char pad3C[8];
+    short fadeAmount, fadeValue, fadeStep, tempoStep;
     short field44, field46, resolution;
     short bank;
     short volume[16];
@@ -18,7 +18,7 @@ typedef struct {
     unsigned int initialDelta;
     unsigned int total, initialTempo, delta;
     unsigned int tempo, flags;
-    unsigned char pad94[20];
+    unsigned int field94, fadeTicks, field9C, tempoTicks, targetTempo;
 } SoundTrack;
 
 typedef struct {

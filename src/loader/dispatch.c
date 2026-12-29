@@ -38,7 +38,7 @@ void stopSoundTick(void);
 void closeSoundDriver(void);
 void func_8002B5E0(u32);
 void func_800383FC(void);
-void func_8002B6A8(int);
+int ResetGraph(int);
 void StopCallback(void);
 
 void initLoaderDisplay(void) {
@@ -124,6 +124,6 @@ int main(void) {
     func_8002B5E0(0xf2000001);
     CdSync(0, 0);
     func_800383FC();
-    func_8002B6A8(3);
+    ResetGraph(3);
     StopCallback();
 }

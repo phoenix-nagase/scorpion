@@ -8,7 +8,7 @@ The strict matches include 82 shared C functions covering CD, callback
 and interrupt handling.
 
 CdSearchFile now matches at `0x800170E0` in boot and `0x80035E28` in LOADER.
-Next, examine the path table and directory readers.
+The path table and directory readers also match in both programs.
 The 2,736-byte function at `0x80017F3C` has a strict twin at `0x80036C84`.
 Verify both links before propagating C. The unoptimized boot dispatcher
 and the shared library code can have different compilation settings.

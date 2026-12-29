@@ -179,3 +179,14 @@ The function count increased by two when separating BIOS stubs from
 texture uploads in LOADER and MOVIE. Four bytes of alignment per stub
 are now outside the code total. The per-object scheduling list in the
 Makefile also covers the new GAME and GAMEVS mission and effect units.
+
+### Return delay slots
+
+For the GAME and GAMEVS objects listed in `EPILOGUE_UNITS`, Make runs
+`scripts/epilogue.py` between cc1 and maspsx. This reproduces assembler
+scheduling of a short stack restore into the return delay slot. At the
+end of a direct global initializer, a store independent of the stack
+can also fill the delay after the return address load. Run
+`python3 scripts/test_epilogue.py` for the accepted and excluded forms.
+Stagecoach trycc does not apply this filter. Check the linked program
+when a probe differs only at the return.

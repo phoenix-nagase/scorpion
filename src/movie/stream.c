@@ -173,7 +173,7 @@ u32 *getMovieChunk(void) {
     return data;
 }
 
-void func_800258B0(int);
+int ResetGraph(int);
 
 void waitMovieFrame(void) {
     volatile int timeout = 0x800000;
@@ -181,7 +181,7 @@ void waitMovieFrame(void) {
     while (!gMovieDisplay.ready) {
         if (!--timeout) {
             func_80024A18(1);
-            func_800258B0(1);
+            ResetGraph(1);
             gMovieDisplay.ready = 1;
             gMovieDisplay.output = !gMovieDisplay.output;
             gMovieDisplay.slice.x = gMovieDisplay.buffers[gMovieDisplay.output].x + gMovieOffsetX;

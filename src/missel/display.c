@@ -15,7 +15,7 @@ void initSelectionDevices(void) {
     func_80040088();
 }
 
-extern void func_800410E4(int);
+extern int ResetGraph(int);
 extern int SetGraphDebug(int);
 extern void func_80045CA4(int, int, int, int, int);
 extern void func_800483A8(int, int, int, int);
@@ -32,7 +32,7 @@ extern void func_8004BCE4(void);
 int gSelectionFrame = 0;
 
 void initSelectionDisplay(void) {
-    func_800410E4(0);
+    ResetGraph(0);
     SetGraphDebug(0);
     func_80045CA4(640, 480, 1, 1, 0);
     func_800483A8(0, 0, 0, 0);

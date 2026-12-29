@@ -87,7 +87,7 @@ HOST_CC ?= cc
 HOST_CFLAGS ?= -O2 -Wall -Wextra -Werror
 test-gameplay:
 	@mkdir -p $(BUILD)/tests
-	@set -e; for p in game gamevs resources; do \
+	@set -e; for p in game gamevs resources voice; do \
 	    $(HOST_CC) -std=c11 -Iinclude $(HOST_CFLAGS) -UNDEBUG tests/$$p.c -o $(BUILD)/tests/$$p; \
 	    $(BUILD)/tests/$$p; \
 	done
@@ -113,7 +113,13 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := game/release shared/multiply gamevs/release gamevs/controls \
+O1_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
+            game/trails game/create_glow game/timed_effect gamevs/static_trail \
+            gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
+            game/transform game/hud_sprite gamevs/transform gamevs/hud_sprite \
+            game/projectiles game/mission_setup game/markers game/labels \
+            game/reticle game/grid gamevs/labels gamevs/reticle \
+            game/release shared/multiply gamevs/release gamevs/controls \
             game/flash gamevs/glow game/speed game/order \
             game/bonus game/unlock game/threat game/count \
             gamevs/spawn game/reset \
@@ -133,7 +139,13 @@ $(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
-O2_UNITS := shared/cd_drive shared/cd_events shared/cd_retry shared/cd_sector_ready \
+O2_UNITS := shared/voice_volume shared/voice_clear shared/voice_silence shared/voice_reset \
+            shared/sound_select shared/sound_levels shared/sound_envelope shared/sequence_tick \
+            shared/spu_state shared/spu_reverb_params shared/track_delta shared/track_pause \
+            missel/demo missel/nodes missel/alloc missel/groups \
+            shared/cd_begin shared/disc_path shared/disc_entries shared/gpu_display_start \
+            shared/model_primitive shared/gpu_reset shared/model_decode \
+            shared/cd_drive shared/cd_events shared/cd_retry shared/cd_sector_ready \
             shared/cd_request shared/model_open shared/model_read shared/texture_upload \
             shared/gpu_defaults shared/rotation shared/gpu_put shared/gpu_display \
             shared/gpu_set shared/gpu_clear shared/gpu_load shared/gpu_store \
@@ -180,6 +192,15 @@ $(BUILD)/%.s.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(filter-out -march=%,$(ASFLAGS)) $(AS_ARCH) -o $@ $<
 
+EPILOGUE_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
+                  game/trails game/create_glow game/timed_effect gamevs/static_trail \
+                  gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
+                  game/transform game/hud_sprite gamevs/transform gamevs/hud_sprite \
+                  game/projectiles game/mission_setup game/markers game/labels \
+                  game/reticle game/grid gamevs/labels gamevs/reticle
+$(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/epilogue.py
+$(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): SCHEDULE_RETURN := 1
+
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c
 	@mkdir -p $(dir $@)
@@ -189,6 +210,7 @@ $(BUILD)/%.c.o: %.c
 	@if [ "$(SDATA_G)" != 0 ] && [ "$(lastword $(filter -O%,$(CC1FLAGS)))" != "-O0" ]; then \
 	    $(PYTHON) tools/ungpopt.py $(BUILD)/$*.s $(BUILD)/$*.s.tmp && \
 	    mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s; fi
+	$(if $(SCHEDULE_RETURN),$(PYTHON) scripts/epilogue.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(MASPSX) $(MASPSXFLAGS) < $(BUILD)/$*.s > $(BUILD)/$*.masm
 	$(AS) $(ASFLAGS) -o $@ $(BUILD)/$*.masm
 	$(if $(EXPORT_SYMBOL),$(OBJCOPY) --globalize-symbol=$(EXPORT_SYMBOL) $@)

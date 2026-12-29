@@ -126,8 +126,8 @@ field widths according to the GPU type.
 
 GAME and GAMEVS read texture metadata from the mode word. For indexed
 images the palette block length locates the pixel block. The other path
-leaves the palette fields untouched. Both camera initializers still
-differ by two words in the return sequence.
+leaves the palette fields untouched. Both camera initializers match with the
+return delay slot scheduling described in [the build notes](build.md).
 
 MISSEL links each 20-byte model record to a 28-byte object in the mesh
 and clears its first word. The routine that maps the mesh offsets before
@@ -180,7 +180,7 @@ The GPU driver uses a 64-entry circular queue. Each 76-byte entry holds
 a command, two arguments and space for 16 packet words. When a packet
 is copied, the entry points at its own storage. The drain routine waits
 for DMA completion before notifying the drawing callback. The display
-start calculation for the alternate GPU type remains open.
+start calculation handles both GPU types.
 
 The sound tick and sequence controls match in all seven overlays. The
 three sound bank opening wrappers also match in LOADER, GAME, GAMEVS,
@@ -228,10 +228,21 @@ The dispatch table entry at offset 0x14 receives the vertical blank
 handler installer during interrupt startup. The wrapper is now named
 VSyncCallback. The CD service routine uses a five-entry jump table and
 separate ready and sync responses. The read request keeps a destination,
-cursor, sector count, retry state, deadline and saved callbacks. The
-initial read command sequence remains in assembly.
+cursor, sector count, retry state, deadline and saved callbacks. All
+eight programs use the same initial read command sequence.
 
 The SPU transfer path selects DMA or manual writes. DMA rounds the byte
 count up to 64-byte blocks. Completion calls the registered handler or
 delivers the event used by polling. Sound bank, sequence and transfer
 code use the original data from the local disc image.
+
+The shared voice code splits 24 voices into two key masks at voice 16.
+Silencing a sequence clears its active voices and removes key-on bits
+for voices being turned off. Scaled volume uses a factor of 129. The
+reverb parameter writer uses one mask bit per register and writes all
+32 registers when the mask is zero.
+
+MISSEL's menu container allocator at 0x8002BDA0 compares the incoming
+value of s0 against -1. The C uses an empty register constraint to keep
+this behavior. The allocation searches assume a contiguous range is
+available. ResetGraph also leaves the successful return value unspecified.
