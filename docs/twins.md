@@ -4,7 +4,7 @@ LOADER is the best starting point for matching the remaining boot library
 code. Of the 123 detected boot functions, 104 have strict twins in LOADER
 covering 19,652 bytes. Five of these pairings are ambiguous. The 19 without
 a twin are the 16 boot-specific C functions, startup, InitHeap and Exec.
-The strict matches include 54 shared C functions covering CD, callback
+The strict matches include 68 shared C functions covering CD, callback
 and interrupt handling.
 
 CdSearchFile now matches at `0x800170E0` in boot and `0x80035E28` in LOADER.

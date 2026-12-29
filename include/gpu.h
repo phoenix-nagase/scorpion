@@ -12,19 +12,19 @@ typedef void (*DrawCallback)(void);
 
 typedef struct {
     u32 unknown00;
-    void (*submit)(GpuCommand, u32 *, int);
+    int (*submit)(GpuCommand, u32 *, u32);
     int (*enqueue)(GpuCommand, void *, int, u32);
     GpuCommand clear;
     void (*writeControl)(u32);
-    void (*send)(u32 *, int);
+    int (*send)(u32 *, int);
     GpuCommand draw;
     GpuCommand store;
     GpuCommand load;
     u32 unknown24;
     u32 (*readRegister)(int);
-    void (*clearReverse)(u32 *, int);
+    int (*clearReverse)(u32 *, int);
     u32 unknown30;
-    void (*reset)(int);
+    int (*reset)(int);
     u32 (*readStatus)(void);
     int (*sync)(int);
 } GpuDriver;

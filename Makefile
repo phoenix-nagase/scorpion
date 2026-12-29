@@ -67,7 +67,7 @@ $(BUILD)/$(1).elf: $$(OBJ_$(1)) $(BUILD)/$(1).undefined.ld $(CONFIG)/gp$(2).ld $
 endef
 $(foreach p,$(PROGRAMS),$(eval $(call program_rules,$(p),$(if $(filter main,$(p)),,.$(p)))))
 
-.PHONY: all setup split build verify clean distclean diff progress report
+.PHONY: all setup split build verify clean distclean diff progress report test-gameplay
 .DEFAULT_GOAL := all
 
 # make 3.81 compares timestamps to the second: before a verified build,
@@ -82,6 +82,15 @@ endif
 endif
 
 all: verify
+
+HOST_CC ?= cc
+HOST_CFLAGS ?= -O2 -Wall -Wextra -Werror
+test-gameplay:
+	@mkdir -p $(BUILD)/tests
+	@set -e; for p in game gamevs; do \
+	    $(HOST_CC) -std=c11 -Iinclude $(HOST_CFLAGS) -UNDEBUG tests/$$p.c -o $(BUILD)/tests/$$p; \
+	    $(BUILD)/tests/$$p; \
+	done
 
 setup:
 	@test -n "$(DISC)" || { echo "usage: make setup DISC=/path/to/disc.bin"; exit 1; }
@@ -104,15 +113,24 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := tittle/menu_draw tittle/rows tittle/campaign gamevs/players \
+O1_UNITS := game/view game/gun gamevs/view gamevs/gun \
+            game/controls game/target game/drift gamevs/drift \
+            gamevs/flash gamevs/order \
+            tittle/menu_draw tittle/rows tittle/campaign gamevs/players \
             gamevs/tint gamevs/sprite_index \
             game/damping gamevs/damping tittle/script tittle/animation shared/disc_ready \
             shared/hud shared/sound_slots game/motion gamevs/motion tittle/save shared/pad \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
+$(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
+$(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
-O2_UNITS := shared/gpu_draw shared/gpu_encoders missel/vectors missel/object \
+O2_UNITS := shared/cd_wait shared/cd_mix shared/cd_check shared/cd_dma \
+            shared/dma_init shared/vblank shared/vsync shared/gpu_otc \
+            shared/gpu_driver shared/sound_tick shared/sound_open shared/sound_program \
+            shared/sequence_tone shared/sequence_control shared/sequence_delta game/wait \
+            shared/gpu_draw shared/gpu_encoders missel/vectors missel/object \
             missel/background \
             shared/cd_init shared/disc_sector shared/disc_name shared/stream_ring \
             shared/stream_mode shared/stream_range shared/gpu_page shared/gpu_debug \

@@ -26,7 +26,7 @@ extern void func_80040EF8(int);
 extern void func_8004B5CC(int, int, SelectionOT *);
 extern void func_800460F4(int, int, int, SelectionOT *);
 extern void func_8004A114(SelectionOT *);
-extern void func_80060584(int);
+extern int VSync(int);
 extern void func_8004BCE4(void);
 
 int gSelectionFrame = 0;
@@ -51,10 +51,10 @@ void initSelectionDisplay(void) {
     func_800460F4(1, 1, 1, &gSelectionSmallTable[1]);
     func_8004A114(&gSelectionSmallTable[0]);
     DrawSync(0);
-    func_80060584(0);
+    VSync(0);
     func_8004BCE4();
     func_8004A114(&gSelectionSmallTable[1]);
     DrawSync(0);
-    func_80060584(0);
+    VSync(0);
     func_8004BCE4();
 }

@@ -144,3 +144,16 @@ this override local to the object and leave the compiler target alone.
 Stagecoach trycc uses -march=r3000 for this path, so verify with the
 Makefile until the probe accepts a per-unit assembler architecture.
 The gas probe also raised ValueError on unsplit camera routines.
+
+### Flight compiler settings
+
+GAME controller input, both drift routines and GAMEVS flash and ordering
+match with -O1 -G0 and -fschedule-insns2. The Makefile applies the extra
+pass to those objects only. The Stagecoach trycc command has no direct
+switch for this individual scheduling pass. Use the per-object build when
+checking it. Plain -O1 can produce the same operations in a different order.
+
+The CD wait functions use empty compiler barriers after acknowledging
+the interrupt status. They keep the result copy out of an earlier branch
+delay slot. The GPU byte fill and send loops retain a stack slot to match
+their original frames.

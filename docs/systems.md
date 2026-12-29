@@ -133,3 +133,48 @@ MISSEL links each 20-byte model record to a 28-byte object in the mesh
 and clears its first word. The routine that maps the mesh offsets before
 linking remains in assembly. GAMEVS range culling and option tinting
 also remain open.
+
+## Flight controls, targets and effects
+
+GAME reads the controller at 0x80031BF0. For a digital pad (0x41) or
+neGcon (0x23), it inverts the two button bytes, then keeps the newly
+pressed bits with `(current ^ previous) & current`. In neGcon mode a
+value above 184 in byte 7 also sets bit 2. A mismatched pad clears the
+button word. The GAMEVS reader still differs in store order.
+
+The GAME view toggle alternates between two states. GAMEVS adds a search
+for active objects other than type 2, scanning through slot 64 inclusive.
+The GAME targeting routine instead checks slots 1 through 63. Target zero
+takes two assignments from active objects other than type 2 to saturate.
+Other targets take one assignment from a different object.
+
+Both gun routines start a four-tick burst. Its field moves from offset
+0x12C to 0x13C in GAMEVS. Both effect pools use a 0xA4-byte record.
+The drift update advances the animation every other tick and adds the
+velocity on each update. GAME takes its initial scale from the timer.
+GAMEVS starts at frame 9 and grows the horizontal scale by 256 per tick.
+The flash update fades each channel from 48 to zero in twelve steps.
+
+Run `make test-gameplay` for synthetic host checks of input transitions,
+target selection, waits, firing, ordering and effects. These checks use
+no disc data. Use `make report` to check the linked PS-X images separately.
+Velocity calculation remains open because the compiler replaces division
+by 360 with multiplication. Object release still differs in register use.
+
+## Timing and shared drivers
+
+VSync with a negative mode reads the vertical blank count. Mode 1 reads
+the elapsed timer value. Other modes wait for the target count and then
+the next blank. The callback installer only defines its previous-handler
+result when vertical blank handling is enabled.
+
+The GPU driver uses a 64-entry circular queue. Each 76-byte entry holds
+a command, two arguments and space for 16 packet words. When a packet
+is copied, the entry points at its own storage. The drain routine waits
+for DMA completion before notifying the drawing callback. Display start
+calculation and forward ordering-table clearing remain open.
+
+The sound tick and sequence controls match in all seven overlays. The
+three sound bank opening wrappers also match in LOADER, GAME, GAMEVS,
+TITTLE and MISSEL. Keep these wrappers separate from the tick routines
+because their placement varies by program.

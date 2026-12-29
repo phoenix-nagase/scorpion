@@ -1,6 +1,6 @@
 #include "cd.h"
 
-extern void cdSetMix(u8 *mix);
+extern int cdSetMix(u8 *mix);
 extern int cdFetchSector(void *destination, int words);
 extern DmaCallback cdSetInterrupt(int channel, DmaCallback callback);
 extern int cdWaitDma(int mode);
