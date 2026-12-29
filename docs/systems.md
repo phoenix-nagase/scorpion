@@ -267,4 +267,15 @@ The sequence table initializes 168-byte track records. Note events scale
 velocity by channel volume, and a zero velocity stops the note. Pitch
 lookup uses 16 steps per semitone. The SPU allocator merges adjacent free
 blocks, sorts by masked address and folds trailing free space into the
-last block. The allocator entry points and both track fades remain open.
+last block. The allocator entry points remain open.
+
+The two track fades, tempo adjustment and tone envelope encoder match
+across seven sound libraries. Even ticks that skip a volume change refresh
+the two cached channel levels. The stereo note helper maps equal levels to
+pan 64, uses the louder channel for volume and scales the quieter channel
+relative to it.
+
+The triangle batch functions share C and jump tables across GAME,
+GAMEVS, STOP, MISSEL and TITTLE. The two grid initializers use a register
+constraint to preserve the incoming saved register value. Its meaning
+at the call sites still needs investigation.

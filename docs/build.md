@@ -138,21 +138,21 @@ The overall cleared range in STOP still needs independent confirmation.
 
 ### Division and compiler probes
 
-MISSEL vectors and the shared two-argument arctangent match at -O2 -G0
+MISSEL vectors, the two-argument arctangent, stereo note helper and
+view matrix routines match at -O2 -G0
 with ASPSX 2.09 and --expand-div.
 The assembler needs -march=mips2 for the original division traps. Keep
 this override local to these objects and leave the compiler target alone.
-Stagecoach trycc uses -march=r3000 for this path, so verify with the
-Makefile until the probe accepts a per-unit assembler architecture.
-The gas probe also raised ValueError on unsplit camera routines.
+For the same settings in Stagecoach trycc, use
+`--march mips2 --expand-div --aspsx-version 2.09`. For unsplit
+routines, the direct gas probe uses project defaults.
 
 ### Flight compiler settings
 
 Both controller readers, object release, Q12 multiplication, both drift
 routines and GAMEVS flash and ordering match with -O1 -G0 and -fschedule-insns2. The Makefile applies the extra
-pass to those objects only. The Stagecoach trycc command has no direct
-switch for this individual scheduling pass. Use the per-object build when
-checking it. Plain -O1 can produce the same operations in a different order.
+pass to those objects only. Use `--cc1-flag=-fschedule-insns2` with trycc or asmdiff.
+Plain -O1 can produce the same operations in a different order.
 
 The empty assembly statements in object release and GAMEVS controls
 preserve store order during scheduling. The shared Q12 multiply inserts
@@ -191,3 +191,40 @@ can also fill the delay after the return address load. Run
 `python3 scripts/test_epilogue.py` for the accepted and excluded forms.
 Stagecoach trycc does not apply this filter. Check the linked program
 when a probe differs only at the return.
+
+### Shared jump tails and frame setup
+
+The two track fades and tempo adjustment use expanded division.
+For these objects `scripts/tails.py` shares identical store-and-jump
+sequences on adjacent paths. Two paths that mask the same argument
+in the delay slot of a jump to the same label can share that jump.
+The earlier path uses its final add in the new jump's delay slot.
+
+For the object drop routines and several projectile helpers, `scripts/prologue.py` orders the
+independent stack saves by descending offset. When a conditional
+branch follows the saves, it places an argument
+copy in the conditional branch delay slot. The branch reads the result
+of a global load. Its source is independent of the copy.
+
+These steps run on compiler output before maspsx. Run
+`scripts/test_tails.py` and `scripts/test_prologue.py` with the project
+Python, then verify the final linked programs. Standalone probes omit
+both steps.
+
+The voice attribute writer also uses expanded division. When a halfword
+load precedes a jump to a register-only address addition, the jump can
+execute the addition in its delay slot and continue at the store.
+The register loaded must be independent of the addition. The fallthrough
+path still executes the original addition.
+
+### GP-relative externs
+
+The triangle batches, buffer clear and MISSEL score and card menus use small
+globals whose storage already belongs to a different unit. For the
+symbols in each object's GP_EXTERNS list, Stagecoach checks the compiler's
+extern sizes against the small-data threshold after maspsx, then emits
+GP-relative loads and stores. For example, probe GAME with
+
+```sh
+.venv/bin/python tools/trycc.py -p game -O2 -G8 --gp-extern gGsPacket src/shared/gs_triangles.c 0x8005AC90 1752 --section-base .rodata=0x80023F30
+```

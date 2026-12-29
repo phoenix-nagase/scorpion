@@ -1,7 +1,7 @@
 #include "menu_script.h"
 
 extern int *gMenuResources[];
-extern void func_8002940C(int *);
+extern int uploadMenuTim(int *);
 extern int gMenuLevel;
 
 int menuSetValue(MenuObject *item, int value) {
@@ -21,7 +21,7 @@ int menuWait(MenuObject *item, int ticks) {
 }
 
 int menuRunResource(MenuObject *item, int index) {
-    func_8002940C(gMenuResources[index]);
+    uploadMenuTim(gMenuResources[index]);
     ADVANCE();
     return 1;
 }

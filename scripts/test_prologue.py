@@ -1,0 +1,41 @@
+import unittest
+
+from prologue import prepare
+
+
+class PrologueTest(unittest.TestCase):
+    head = "\t.fmask\t0x00000000,0\n\tlw\t$2,flag\n\tsubu\t$sp,$sp,32\n"
+    save0 = "\tsw\t$16,16($sp)\n"
+    save1 = "\tsw\t$17,20($sp)\n"
+    ra = "\tsw\t$31,24($sp)\n"
+    copy = "\tmove\t$17,$4\n"
+    branch = "\t.set\tnoreorder\n\t.set\tnomacro\n\tblez\t$2,$L8\n"
+    tail = "\t.set\tmacro\n\t.set\treorder\n"
+    source = head + save1 + copy + ra + branch + save0 + tail
+
+    def test_move_to_slot(self):
+        expected = self.head + self.ra + self.save1 + self.save0 + self.branch + self.copy + self.tail
+        self.assertEqual(prepare(self.source), expected)
+        self.assertEqual(prepare(expected), expected)
+
+    def test_straight_saves(self):
+        head = self.head.replace("\tlw\t$2,flag\n", "")
+        source = head + self.save1 + self.copy + self.ra
+        self.assertEqual(prepare(source), head + self.ra + self.save1 + self.copy)
+        for old, new in (("24(", "20("), ("24(", "32("), ("24(", "23("),
+                         ("$17,$4", "$17,$31"), ("$17,$4", "$16,$4"),
+                         (self.ra, "$L8:\n" + self.ra)):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
+    def test_reject(self):
+        for old, new in (("20(", "24("), ("20(", "22("), ("20(", "32("),
+                         ("32\n", "32768\n"), ("blez", "blezl"), ("$2,$L", "$17,$L"),
+                         ("$17,$4", "$16,$4"), ("$16,", "$17,"), ("$sp)", "$4)"),
+                         (self.ra, "$L9:\n" + self.ra), (self.ra, self.copy)):
+            changed = self.source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -103,8 +103,8 @@ $(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
 # The vector and arctangent divisions use trap instructions. Only the assembler
 # needs MIPS II here. Keep cc1 on the R3000 target.
-$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
-$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
+$(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src/shared/stereo_note.c.o $(BUILD)/src/shared/gs_view.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
 
 # maspsx makes these uninitialized variables local. Export them for the
 # assembly objects that still reference them.
@@ -113,7 +113,14 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
+O1_UNITS := game/drop_special game/drop_timed game/init_grid gamevs/init_grid \
+            game/restore_mission game/launch_projectile gamevs/launch_projectile game/burst_attack \
+            game/bomb_attack game/check_health game/timed_attack game/falling_object \
+            game/trail_object game/rotating_object tittle/scoreboard tittle/confirm \
+            tittle/scoremenu shared/menu_tim shared/menu_update tittle/resources \
+            tittle/screen_init tittle/characters tittle/character_init tittle/font_init \
+            tittle/score_entries tittle/score_file \
+            game/camera gamevs/camera game/object_flash game/create_flash \
             game/trails game/create_glow game/timed_effect gamevs/static_trail \
             gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
             game/play_cues gamevs/play_cues game/effect_link game/cue_timer \
@@ -148,7 +155,7 @@ O1_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
+SCHEDULED_UNITS := game/drop_special game/drop_timed game/init_grid gamevs/init_grid game/restore_mission game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/view_sound game/relocate_textures gamevs/relocate_textures game/spawn \
                    game/draw_text gamevs/draw_text game/save_mission game/release \
                    gamevs/release gamevs/controls shared/multiply game/flash \
                    gamevs/glow game/speed game/order game/bonus \
@@ -158,7 +165,15 @@ $(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
-O2_UNITS := shared/voice_volume shared/voice_clear shared/voice_silence shared/voice_reset \
+O2_UNITS := shared/fade_in shared/fade_out shared/tempo_step shared/encode_envelope \
+            shared/stop_voice shared/stereo_note shared/voice_attributes shared/track_event \
+            missel/scoreboard missel/scoremenu missel/score_entries missel/score_file \
+            shared/rotation_lookup shared/rotation_zyx shared/rotation_axes shared/gs_apply_rotation \
+            shared/gs_apply_rotation_std shared/gs_ot_work shared/gs_sort_box shared/gs_init_node \
+            shared/gs_node_stack shared/gs_reset shared/gs_color_transform shared/gs_sort_line \
+            shared/gs_compose shared/gs_triangles shared/gs_link_model shared/gs_buffer_setup \
+            shared/gs_clear shared/gs_view shared/gs_prepare_view \
+            shared/voice_volume shared/voice_clear shared/voice_silence shared/voice_reset \
             shared/sound_select shared/sound_levels shared/sound_envelope shared/sequence_tick \
             shared/spu_state shared/spu_reverb_params shared/track_delta shared/track_pause \
             shared/sequence_table shared/spu_init shared/spu_coalesce shared/sequence_note \
@@ -219,7 +234,7 @@ $(BUILD)/%.s.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(filter-out -march=%,$(ASFLAGS)) $(AS_ARCH) -o $@ $<
 
-EPILOGUE_UNITS := game/camera gamevs/camera game/object_flash game/create_flash \
+EPILOGUE_UNITS := game/drop_special game/drop_timed game/init_grid gamevs/init_grid game/launch_projectile gamevs/launch_projectile game/burst_attack game/bomb_attack game/timed_attack game/falling_object game/trail_object game/rotating_object game/camera gamevs/camera game/object_flash game/create_flash \
                   game/trails game/create_glow game/timed_effect gamevs/static_trail \
                   gamevs/object_flash gamevs/create_flash gamevs/trails gamevs/create_glow \
                   game/play_cues gamevs/play_cues game/effect_link game/view_sound \
@@ -236,6 +251,34 @@ EPILOGUE_UNITS := game/camera gamevs/camera game/object_flash game/create_flash 
 $(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/epilogue.py
 $(EPILOGUE_UNITS:%=$(BUILD)/src/%.c.o): SCHEDULE_RETURN := 1
 
+TAIL_UNITS := shared/fade_in shared/fade_out shared/tempo_step shared/voice_attributes
+$(TAIL_UNITS:%=$(BUILD)/src/%.c.o): scripts/tails.py
+$(TAIL_UNITS:%=$(BUILD)/src/%.c.o): SHARE_TAIL := 1
+$(TAIL_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
+
+PROLOGUE_UNITS := game/drop_special game/drop_timed game/burst_attack game/bomb_attack game/falling_object game/rotating_object
+$(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
+$(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
+
+$(BUILD)/src/missel/scoremenu.c.o: tools/gpextern.py
+$(BUILD)/src/missel/scoremenu.c.o: SDATA_G := 4
+$(BUILD)/src/missel/scoremenu.c.o: GP_EXTERNS := gScoreConfirmationChoice gScoreConfirmation gScoreSlot gScoreCount gScoreSaveState
+
+$(BUILD)/src/missel/score_file.c.o: tools/gpextern.py
+$(BUILD)/src/missel/score_file.c.o: SDATA_G := 4
+$(BUILD)/src/missel/score_file.c.o: GP_EXTERNS := gScoreWaitState gScoreWaitFrames gScoreFileState gScoreCount gScoreSlot gScoreRunDelay
+
+$(BUILD)/src/shared/gs_triangles.c.o: tools/gpextern.py
+$(BUILD)/src/shared/gs_triangles.c.o: SDATA_G := 8
+$(BUILD)/src/shared/gs_triangles.c.o: GP_EXTERNS := gGsPacket
+
+$(BUILD)/src/shared/gs_clear.c.o: tools/gpextern.py
+$(BUILD)/src/shared/gs_clear.c.o: SDATA_G := 8
+$(BUILD)/src/shared/gs_clear.c.o: GP_EXTERNS := gGsBufferIndex
+
+EXPAND_UNITS := game/bomb_attack game/trail_object game/rotating_object
+$(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
+
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c
 	@mkdir -p $(dir $@)
@@ -246,7 +289,10 @@ $(BUILD)/%.c.o: %.c
 	    $(PYTHON) tools/ungpopt.py $(BUILD)/$*.s $(BUILD)/$*.s.tmp && \
 	    mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s; fi
 	$(if $(SCHEDULE_RETURN),$(PYTHON) scripts/epilogue.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
+	$(if $(SHARE_TAIL),$(PYTHON) scripts/tails.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
+	$(if $(SHARE_PROLOGUE),$(PYTHON) scripts/prologue.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(MASPSX) $(MASPSXFLAGS) < $(BUILD)/$*.s > $(BUILD)/$*.masm
+	$(if $(GP_EXTERNS),$(PYTHON) tools/gpextern.py -G$(SDATA_G) $(GP_EXTERNS) < $(BUILD)/$*.masm > $(BUILD)/$*.gp && mv $(BUILD)/$*.gp $(BUILD)/$*.masm)
 	$(AS) $(ASFLAGS) -o $@ $(BUILD)/$*.masm
 	$(if $(EXPORT_SYMBOL),$(OBJCOPY) --globalize-symbol=$(EXPORT_SYMBOL) $@)
 

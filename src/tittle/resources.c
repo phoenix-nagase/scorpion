@@ -1,0 +1,32 @@
+extern int *gMenuResources[];
+extern int gTitleTexture0[];
+extern int gTitleTexture1[];
+extern int gTitleTexture2[];
+extern int gTitleTexture3[];
+extern int gTitleTexture4[];
+extern int gTitleTexture5[];
+extern int gTitleTexture6[];
+extern int gTitleTexture7[];
+extern int gTitleTexture8[];
+extern int gTitleTexture9[];
+extern int gTitleTexture10[];
+extern int gTitleTexture11[];
+extern int gTitleTexture13[];
+extern int gTitleTexture12[];
+
+void initMenuResources(void) {
+    gMenuResources[0] = gTitleTexture0;
+    gMenuResources[1] = gTitleTexture1;
+    gMenuResources[2] = gTitleTexture2;
+    gMenuResources[3] = gTitleTexture3;
+    gMenuResources[4] = gTitleTexture4;
+    gMenuResources[5] = gTitleTexture5;
+    gMenuResources[6] = gTitleTexture6;
+    gMenuResources[7] = gTitleTexture7;
+    gMenuResources[8] = gTitleTexture8;
+    gMenuResources[9] = gTitleTexture9;
+    gMenuResources[10] = gTitleTexture10;
+    gMenuResources[11] = gTitleTexture11;
+    gMenuResources[13] = gTitleTexture13;
+    gMenuResources[12] = gTitleTexture12;
+}

@@ -204,12 +204,12 @@ typedef struct {
     MenuCoordinate *coord;
 } MenuModelPart;
 
-extern void func_800461EC(int, MenuCoordinate *);
+extern void gsInitCoordinate(int, MenuCoordinate *);
 
 void bindMenuModel(MenuModelPart *part, MenuCoordinate *obj, MenuCoordinate *coord) {
     part->object = obj;
     obj->parent = coord;
-    func_800461EC(0, coord);
+    gsInitCoordinate(0, coord);
     part->coord = coord;
 }
 
