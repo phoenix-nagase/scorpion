@@ -32,11 +32,12 @@ references before assigning any further storage to STOP.
 
 - Stagecoach's extraction hook normalizes the standalone disc files into
   the lower-case image and executable pairs that its verifier expects.
-  The Makefile requires all pairs because the verifier can skip programs
-  absent from both the manifest and the extraction directory.
-- Stagecoach's `mkexe.py` lacks BSS options. The secondary executable
-  wrapper calls `psxexe.build` with `entry`, `bss` and `end` from
-  `stagecoach.toml`. No header bytes are copied from the input.
+  Both verification targets pass `--require-all` so a missing extraction
+  fails the build even if the manifest omits the program.
+- The secondary executable wrapper reads `entry`, `bss` and `end` from
+  `stagecoach.toml` and passes the header fields to Stagecoach's `mkexe.py`.
+  The BSS size is the difference between the configured end and start.
+  STOP omits both BSS options to preserve its zero fields.
 - Splat decodes some division overflow guards as `tge`. GNU as rejects
   those under R3000. Only the generated assembly for secondary programs
   uses MIPS II mode. C and boot assembly retain the R3000 target.
@@ -70,14 +71,18 @@ expansion in main that differed with 2.34. The seven GetClut copies
 also match in 2.21 mode. These are verified build settings, though
 other compiler and assembler versions may also match.
 
-Stagecoach limitations encountered during boot matching
+### Boot matching notes
 
 - `ungpopt.py` assumes deferred function bodies. GCC 2.6.3 at -O0 leaves
   them in place and can emit a trailing common. The Makefile skips
   the reordering pass at -O0 to avoid rejecting this output.
-- `trycc.py` cannot resolve the queue's section-relative .sbss relocation
-  in isolation. Check `gReadUnknown` at `0x8001BDE0` in the final ELF and
-  run the full verifier. The startup code saves its return address in
-  the preceding word.
+- The linked `.sbss` input section of `disc_queue.c.o` starts at
+  `0x8001BDE0`, just after the startup code's saved return address.
+  Confirm this address in `build/usa/main.map` after any layout change.
+  Pass it to the probe to resolve the local relocation as well.
 - Splat merged a BIOS stub with the next routine. Pinning the function
   at `0x80014C90` separates the two. Recompute twins after boundary edits.
+
+```sh
+.venv/bin/python tools/trycc.py -p main src/disc_queue.c 0x80014060 0x8E8 --section-base .sbss=0x8001BDE0
+```

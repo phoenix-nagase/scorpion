@@ -121,25 +121,23 @@ $(BUILD)/%.text: $(BUILD)/%.elf
 	$(OBJCOPY) -O binary $< $@
 	$(PYTHON) tools/padimage.py $@
 
-$(BUILD)/$(VERSION): $(BUILD)/main.text $(CONFIG)/region.mk
+$(BUILD)/$(VERSION): $(BUILD)/main.text tools/mkexe.py tools/psxexe.py $(CONFIG)/region.mk
 	$(PYTHON) tools/mkexe.py $< $@ --entry $(ENTRY) --addr $(LOAD_ADDR) \
 	          --sp $(SP_ADDR) --region $(REGION_TAG)
 
-$(BUILD)/%.exe: $(BUILD)/%.text scripts/wrap.py stagecoach.toml $(CONFIG)/region.mk
+$(BUILD)/%.exe: $(BUILD)/%.text scripts/wrap.py tools/mkexe.py tools/psxexe.py stagecoach.toml $(CONFIG)/region.mk
 	$(PYTHON) scripts/wrap.py $< $@ $(REGION_TAG) $(SP_ADDR)
 
 build: $(EXES)
 
-# Stagecoach skips optional unextracted programs. All eight are required here.
-REFERENCES := $(addprefix disc/$(REGION)/,$(addsuffix .text,$(PROGRAMS)) $(addsuffix .exe,$(SECONDARY)) $(VERSION))
-verify: build $(REFERENCES)
-	@$(PYTHON) tools/verify.py $(REGION)
+verify: build
+	@$(PYTHON) tools/verify.py $(REGION) --require-all
 
 progress:
 	@$(PYTHON) tools/progress.py $(REGION)
 
-diff: build $(REFERENCES)
-	@$(PYTHON) tools/verify.py $(REGION) --verbose
+diff: build
+	@$(PYTHON) tools/verify.py $(REGION) --require-all --verbose
 
 clean:
 	rm -rf build
