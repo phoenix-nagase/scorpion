@@ -1,0 +1,71 @@
+#include "gpu.h"
+
+extern void initTitleScreen(void), func_80035A44(int), updateTitlePad(void);
+extern void runTitleFrame(void), updateMenuPlaylist(void), stopSoundVoice(short);
+extern void stopSequence(short), func_8004E7E4(int), setMasterVolume(int, int);
+extern void func_8004A3D0(short, int, int), func_8004FAE0(short), SsVabClose(short);
+extern void stopSoundTick(void), closeSoundDriver(void), func_80035A10(void);
+extern void func_800464E4(void), StopCallback(void);
+extern int VSync(int), MoveImage(GpuRect *, int, int), ResetGraph(int);
+extern int gTitleRenderState, gTitleCdActive, gTitleFrame, *gSharedState;
+extern volatile u8 gScorePadType, gTitlePadType2;
+extern short gTitleSequence, gTitleBankId;
+extern u32 gTitleClearRow[];
+
+void main(void) {
+    int i;
+    GpuRect row;
+    initTitleScreen();
+    func_80035A44(0xF2000001);
+loop: /* FAKE(goto): preserve the loop entry state test */
+    {
+        if (gTitleRenderState) goto done;
+        updateTitlePad();
+        runTitleFrame();
+        if (gTitleRenderState) goto done;
+        if (gTitleCdActive) updateMenuPlaylist();
+        gTitleFrame++;
+        goto loop;
+    }
+done:
+    switch (gScorePadType) {
+    case 0x23:
+        gSharedState[3] = 1;
+        break;
+    case 0x41:
+        gSharedState[3] = 0;
+        break;
+    }
+    switch (gTitlePadType2) {
+    case 0x23:
+        gSharedState[4] = 1;
+        break;
+    case 0x41:
+        gSharedState[4] = 0;
+        break;
+    }
+    for (i = 0; i < 24; i++) stopSoundVoice(i);
+    stopSequence(gTitleSequence);
+    func_8004E7E4(1);
+    setMasterVolume(0, 0);
+    func_8004A3D0(gTitleSequence, 0, 0);
+    VSync(3);
+    row.x = 0;
+    row.y = 0;
+    row.w = 640;
+    row.h = 1;
+    LoadImage(&row, gTitleClearRow);
+    for (i = 1; i < 480; i++) {
+        MoveImage(&row, 0, i);
+        DrawSync(0);
+    }
+    stopSequence(gTitleSequence);
+    func_8004FAE0(gTitleSequence);
+    SsVabClose(gTitleBankId);
+    stopSoundTick();
+    closeSoundDriver();
+    func_80035A10();
+    func_800464E4();
+    ResetGraph(3);
+    StopCallback();
+}

@@ -81,7 +81,7 @@ segments:
       - [0x5E28, c, shared/stream_clear]
       - [0x5E68, c, shared/stream_get]
       - [0x5F1C, c, shared/stream_range]
-      - [0x5F3C, asm, after_stream_range]
+      - [0x5F3C, c, shared/stream_ready]
       - [0x69EC, c, shared/stream_transfer]
       - [0x6B9C, c, shared/stream_copy]
       - [0x6BF4, asm, after_stream_copy]

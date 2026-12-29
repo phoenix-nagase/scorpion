@@ -5,7 +5,7 @@ typedef union { SaveBlock block; unsigned words[1019]; } ScoreFile;
 extern ScoreFile gScoreFile, gScoreFileCheck;
 extern SaveSlot gScoreSaveSlot;
 extern int gScoreRunDelay;
-extern void func_80026F84(void);
+extern void applySelectionOptions(void);
 extern volatile u16 gScorePortPressed[];
 extern CampaignState *gSelectionState;
 extern int gScoreWaitState, gScoreWaitFrames, gScoreFileState, gScoreCount, gScoreSlot;
@@ -146,7 +146,7 @@ int updateScoreFile(int writing) {
                 }
                 readSaveSlot(&gScoreFile.block, &gScoreSaveSlot, gScoreSlot);
                 restoreCampaign(&gScoreSaveSlot);
-                func_80026F84();
+                applySelectionOptions();
                 gScoreFileState++;
             }
             break;

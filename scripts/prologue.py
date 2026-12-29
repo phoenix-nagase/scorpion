@@ -13,7 +13,7 @@ ENTRY = re.compile(
     r"(?P<copy>\tmove\t\$(?P<dest>1[6-9]|2[0-3]),\$[4-7]\n)"
     rf"(?P<after>(?:{SAVE})*)"
     r"(?P<branch>\t\.set\tnoreorder\n\t\.set\tnomacro\n"
-    r"\tb(?:lez|gez|gtz|ltz)\t\$(?P=tmp),\$L\d+\n)"
+    r"\t(?:b(?:lez|gez|gtz|ltz)\t\$(?P=tmp),|b(?:eq|ne)\t\$(?P=tmp),\$0,)\$L\d+\n)"
     rf"(?P<slot>{SAVE})(?=\t\.set\tmacro\n\t\.set\treorder\n)"
 )
 

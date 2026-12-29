@@ -248,3 +248,8 @@ At 0x80041160 in LOADER, resetting SPU DMA starts a new routine after the
 BIOS event stub. The seven copies each have four bytes of alignment
 between these functions. Splitting them removes 28 padding bytes from
 the detected code size.
+
+The sound tick mode table ends at the sequencer control table in each
+sound library. The TITTLE mode table splits the preceding raw section.
+The memory card prompts still occupy 0x364 through 0x3D7 in the image.
+Their section now starts at 0x308. The asset count is unchanged.

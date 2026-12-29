@@ -33,6 +33,16 @@ class PrologueTest(unittest.TestCase):
             changed = source.replace(old, new)
             self.assertEqual(prepare(changed), changed)
 
+    def test_zero_branch(self):
+        expected = self.head + self.ra + self.save1 + self.save0 + self.branch + self.copy + self.tail
+        for branch in ("beq", "bne"):
+            pattern = branch + "\t$2,$0,"
+            source = self.source.replace("blez\t$2,", pattern)
+            self.assertEqual(prepare(source), expected.replace("blez\t$2,", pattern))
+            for wrong in ("beql\t$2,$0,", "beq\t$2,$17,", "beq\t$3,$0,", "beq\t$17,$0,"):
+                changed = source.replace(pattern, wrong)
+                self.assertEqual(prepare(changed), changed)
+
     def test_reject(self):
         for old, new in (("20(", "24("), ("20(", "22("), ("20(", "32("),
                          ("32\n", "32768\n"), ("blez", "blezl"), ("$2,$L", "$17,$L"),

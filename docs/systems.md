@@ -286,3 +286,9 @@ that range is undefined. The STOP menu also has its own script dispatcher.
 
 The shared sound code includes voice initialization, priority selection,
 noise playback, pitch bend, track volume and sequencer metadata handling.
+
+The stream-ready callback is shared by the executable and all overlays.
+The SPU controller dispatches IRQ, transfer, noise, pitch modulation,
+reverb and key commands across seven overlays. Its temporary register
+constraints preserve the 16-bit hardware accesses. Voice release and
+pitch changes check channel ownership before applying updates.

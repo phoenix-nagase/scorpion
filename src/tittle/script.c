@@ -252,27 +252,27 @@ int menuMoveFromPad(MenuObject *item, int players) {
     return 2;
 }
 
-extern int D_80142C30, D_80142DF0, D_80142DF8, D_80142E00, D_80142E08, D_80142E10;
+extern int gTitleCounter, gTitleStat0, gTitleStat1, gTitleStat2, gTitleStat3, gTitleStat4;
 
 int menuSetChannel(MenuObject *item, int channel, int value) {
     switch (channel) {
     case 0:
-        D_80142C30 = value;
+        gTitleCounter = value;
         break;
     case 1:
-        D_80142DF0 = value;
+        gTitleStat0 = value;
         break;
     case 2:
-        D_80142DF8 = value;
+        gTitleStat1 = value;
         break;
     case 3:
-        D_80142E00 = value;
+        gTitleStat2 = value;
         break;
     case 4:
-        D_80142E08 = value;
+        gTitleStat3 = value;
         break;
     case 5:
-        D_80142E10 = value;
+        gTitleStat4 = value;
         break;
     default:
         gMenuScriptError = 3;
