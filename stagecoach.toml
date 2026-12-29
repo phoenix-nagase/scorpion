@@ -1,0 +1,21 @@
+[game]
+name = "Air Combat"
+
+[disc]
+volume_id = "AIRCOMBAT"
+files = []
+
+[build]
+compiler = "gcc-2.6.3-psx"
+cc1_flags = ["-O0"]
+maspsx_flags = ["--aspsx-version=2.34"]
+
+[programs.main]
+load = 0x80012000
+gp = 0x8001BDC0
+end = 0x80022474
+text = [0x800139A8, 0x80019950]
+
+[[releases]]
+tag = "usa"
+boot = "SLUS_000.01"

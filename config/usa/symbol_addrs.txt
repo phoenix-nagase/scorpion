@@ -1,0 +1,7 @@
+_start = 0x800139B0; // type:func
+resetFrameCount = 0x80013A6C; // type:func
+waitFrame = 0x80013A94; // type:func
+func_80013AE4 = 0x80013AE4; // type:func
+main = 0x80013B04; // type:func
+VSync = 0x8001975C; // type:func
+gFrameCount = 0x8001BDE8;
