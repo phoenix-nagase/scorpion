@@ -8,7 +8,8 @@ extern void func_80040F2C(int), stopPadState(void), StopCallback(void);
 extern int gsActiveBuffer(void), func_80040EC0(int), VSync(int), ResetGraph(int);
 extern void *func_8004A0F4(void);
 extern void *gSelectionWorkAreas[];
-extern int gSelectionFrameFlag, gSelectionFrame, gSelectionDone, gSelectionDrawStart, gSelectionDrawEnd;
+int gSelectionFrameFlag, gSelectionDone, gSelectionDrawStart, gSelectionDrawEnd;
+extern int gSelectionFrame;
 typedef struct {
     int flip, input, update, render, draw, unused;
     void *start, *end;

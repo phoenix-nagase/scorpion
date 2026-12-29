@@ -1,4 +1,6 @@
 #include "gs_display.h"
+
+u16 gGsBufferIndex, gGsUseDrawOffset;
 void gsSetGeometryScreen(int);
 void gsSetupEnvironments(u16, u16, u16, u16, u16);
 void gsInitDimensions(u16, u16);
@@ -67,8 +69,10 @@ typedef struct {
 extern GsAxisMatrix gGsIdentityMatrix, gGsInitialView, gGsLightTransform, gGsColorTransform;
 extern unsigned gGsScreenWidth, gGsScreenHeight;
 extern u8 gGsClearPackets[];
-extern s16 gGsClipBaseX, gGsClipX1, gGsClipBaseY, gGsClipY1, gGsCenter, gGsCenterY;
-extern s16 gGsClipX, gGsClipY, gGsClipWidth, gGsClipHeight;
+s16 gGsClipBaseX, gGsClipBaseY, gGsCenter;
+extern s16 gGsClipX1, gGsClipY1, gGsCenterY;
+s16 gGsClipX;
+extern s16 gGsClipY, gGsClipWidth, gGsClipHeight;
 void SetBlockFill(void *);
 
 void gsInitDimensions(u16 w, u16 h) {

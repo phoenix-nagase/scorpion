@@ -1,7 +1,10 @@
 #include "gs_display.h"
+
+u16 gGsBufferIndex, gGsUseDrawOffset;
 extern u16 gGsBufferX[], gGsBufferY[];
-extern s16 gGsClipX, gGsClipY, gGsClipWidth, gGsClipHeight, gGsCenter, gGsCenterY;
-extern s16 gGsOffsetX, gGsOffsetY;
+s16 gGsCenter;
+extern s16 gGsClipX, gGsClipY, gGsClipWidth, gGsClipHeight, gGsCenterY;
+s16 gGsOffsetX, gGsOffsetY;
 void gsUpdateDrawEnv(void);
 void gsUpdateDrawOffset(void);
 void gsSetGeometryOffset(int, int);

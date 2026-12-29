@@ -11,7 +11,7 @@ extern OfferItems gSelectionOfferItems, gSelectionOfferAnchorA, gSelectionOfferA
 extern PriceBody gSelectionOfferBody;
 extern PricePart gSelectionOfferTitle, gSelectionPriceOther, gSelectionOfferGrade, gSelectionPriceDigits, gSelectionPriceUnit, gSelectionOfferAltTitle, gSelectionOfferAltLabel;
 extern PricePart *gSelectionOfferPlanes[], *gSelectionOfferGrades[], *gSelectionOfferNames[];
-extern short gSelectionOfferId, gSelectionOfferAltId;
+short gSelectionOfferId, gSelectionOfferAltId;
 extern SelectionTask *createMenuSpriteGroup(short, PriceBody *, unsigned, PricePart *);
 
 #define PLACE(arr, i, source, positions) \

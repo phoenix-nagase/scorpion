@@ -1,7 +1,7 @@
 #include "sprite.h"
 
 extern int gLoaderFrameCount;
-extern int gLoaderExiting;
+int gLoaderExiting;
 
 void spinLoaderSprite(LoaderSprite *s, int slot) {
     switch (s->actor.tasks[2 + slot]) {

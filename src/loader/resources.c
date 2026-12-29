@@ -8,9 +8,9 @@ typedef struct {
 } LoaderResourceState;
 
 extern LoaderResourceState *gLoaderState;
-extern int gLoaderBankStep;
-extern unsigned gLoaderBusy, gLoaderFilesRead, gLoaderStep, gLoaderBatchSize;
-extern s16 *gLoaderBatch, *gLoaderRequests, *gLoaderAppend;
+int gLoaderBankStep;
+unsigned gLoaderBusy, gLoaderFilesRead, gLoaderStep, gLoaderBatchSize;
+s16 *gLoaderBatch, *gLoaderRequests, *gLoaderAppend;
 extern char gLoaderBankError[], gLoaderSampleError[];
 
 void loadLoaderImages(u32 **, u16);

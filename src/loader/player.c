@@ -1,13 +1,13 @@
 #include "sprite.h"
 
 extern int gLoaderFrameCount;
-extern int gLoaderExiting;
+int gLoaderExiting;
 
 extern u8 gFlightButtonSeparator[], gFlightReady[], gFlightStart[];
 extern u16 gLoaderPressed;
 extern struct { u16 buttons; } gLoaderHeld;
-extern int gPlayerFlying, gTargetActive;
-extern s16 gTargetX, gTargetY, gPlayerX, gPlayerY;
+int gPlayerFlying, gTargetActive;
+s16 gTargetX, gTargetY, gPlayerX, gPlayerY;
 extern u8 gFlightMode0Label0[];
 extern u8 gFlightMode0Label1[];
 extern u8 gFlightMode0Label2[];

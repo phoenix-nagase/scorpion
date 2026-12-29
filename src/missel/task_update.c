@@ -33,7 +33,7 @@ void updateSelectionGroup(unsigned index, SelectionGroup *groups) {
     case 0x1000003: UPDATE_GROUP(52, func_8002A728); break;
     }
 }
-extern volatile int gSelectionTaskCount;
+volatile int gSelectionTaskCount;
 extern SelectionTask *gSelectionTaskList[];
 
 void updateSelectionTask(SelectionTask *task) {

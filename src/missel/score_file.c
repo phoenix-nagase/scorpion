@@ -4,11 +4,11 @@
 typedef union { SaveBlock block; unsigned words[1019]; } ScoreFile;
 extern ScoreFile gScoreFile, gScoreFileCheck;
 extern SaveSlot gScoreSaveSlot;
-extern int gScoreRunDelay;
+int gScoreRunDelay;
 extern void applySelectionOptions(void);
 extern volatile u16 gScorePortPressed[];
 extern CampaignState *gSelectionState;
-extern int gScoreWaitState, gScoreWaitFrames, gScoreFileState, gScoreCount, gScoreSlot;
+int gScoreWaitState, gScoreWaitFrames, gScoreFileState, gScoreCount, gScoreSlot;
 extern const char gScoreAccessLabel[], gScoreFileError[], gScoreCardLabel3[], gScoreCardLabel4[];
 extern const char gScoreCardError[], gScoreCardLabel17[], gScoreCardLabel18[], gScoreCardPrompt[], gScoreChangedText[];
 extern const char gScoreWriteError[], gScorePadHint4[];

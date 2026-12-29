@@ -1,7 +1,7 @@
 #include "campaign.h"
 
 extern volatile CampaignState *gSelectionState;
-extern int gSelectionNewWingmen, gSelectionNewAircraft;
+int gSelectionNewWingmen, gSelectionNewAircraft;
 
 void resetSelectionCampaign(void) {
     gSelectionState->progress[1] = 0;

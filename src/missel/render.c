@@ -1,6 +1,7 @@
 #include "selection_view.h"
 
-extern int gSelectionTimeCount, gSelectionOffset[];
+int gSelectionTimeCount;
+extern int gSelectionOffset[];
 extern unsigned char gSelectionBackdrop[];
 extern int ResetGraph(int);
 extern void gsSortClear(unsigned char, unsigned char, unsigned char, SelectionOT *);

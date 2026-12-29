@@ -1,6 +1,7 @@
 #include "selection_view.h"
 
-extern int gSelectionCurrentView, gSelectionPadLock, gSelectionPaused, gSelectionUpdateTime;
+int gSelectionPaused;
+extern int gSelectionCurrentView, gSelectionPadLock, gSelectionUpdateTime;
 extern volatile unsigned short gSelectionPadHeld[], gScorePortPressed[];
 extern void gsClearOT(int, int, SelectionOT *), setupSelectionView(int), GsSetView2(int *);
 extern void GsSetProjection(int), stepSelectionMenu(void), func_8002D0E4(void), func_8002D118(void);

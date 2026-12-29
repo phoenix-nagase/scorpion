@@ -1,7 +1,8 @@
 #include "campaign.h"
 
 extern volatile CampaignState *gSelectionState;
-extern int gSelectionNewAircraft, gSelectionNewWingmen, gSelectionMono;
+int gSelectionNewAircraft, gSelectionNewWingmen;
+extern int gSelectionMono;
 extern void func_80061124(void), func_80061138(void);
 
 void applySelectionOptions(void) {

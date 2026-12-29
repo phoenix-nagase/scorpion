@@ -7,11 +7,11 @@ typedef struct {
     int extra;
 } SelectionItem;
 
-extern volatile int gSelectionObjectCount;
+volatile int gSelectionObjectCount;
 extern SelectionItem *gSelectionItemList[];
 extern void *gMissionWords[][5];
 extern int gSelectionFrame;
-extern void *gSelectionModelScratch;
+void *gSelectionModelScratch;
 extern void func_8004A138(void *, TaskMatrix *, TaskMatrix *);
 extern void gsSetTransform(TaskMatrix *), gsTransformLight(TaskMatrix *);
 extern void gsSortLinkedObject(void *, void *, int, void *);

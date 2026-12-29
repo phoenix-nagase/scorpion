@@ -12,7 +12,8 @@ typedef struct {
 } LoaderStageState;
 
 extern LoaderStageState *gLoaderState;
-extern int gLoaderFilesChosen, gLoaderBusy;
+int gLoaderFilesChosen;
+extern int gLoaderBusy;
 void queueLoaderFiles(int, int, int, int, int);
 
 void chooseLoaderFiles(void) {

@@ -2,7 +2,8 @@
 #include "scene.h"
 
 extern int gSelectionFrame, gSelectionPaused;
-extern u32 *gSelectionLabelBuffer, gSelectionLabelPixels[];
+u32 *gSelectionLabelBuffer;
+extern u32 gSelectionLabelPixels[];
 extern TitleSprite gSelectionLabelSprites[];
 typedef struct { u16 count; TitleSprite glyphs[40]; } SelectionLabels;
 extern SelectionLabels gSelectionLabels;

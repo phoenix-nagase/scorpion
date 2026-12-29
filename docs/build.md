@@ -79,12 +79,12 @@ other compiler and assembler versions may also match.
 - The linked `.sbss` input section of `disc_queue.c.o` starts at
   `0x8001BDE0`, just after the startup code's saved return address.
   Confirm this address in `build/usa/main.map` after any layout change.
-  Pass it to the probe to resolve the local relocation as well.
+  The build exports `gReadUnknown` so probes can resolve it from the ELF.
 - Splat merged a BIOS stub with the next routine. Pinning the function
   at `0x80014C90` separates the two. Recompute twins after boundary edits.
 
 ```sh
-.venv/bin/python tools/trycc.py -p main src/disc_queue.c 0x80014060 0x8E8 --section-base .sbss=0x8001BDE0
+.venv/bin/python tools/trycc.py -p main src/disc_queue.c 0x80014060 0x8E8
 ```
 
 ## Shared C units
@@ -217,18 +217,27 @@ execute the addition in its delay slot and continue at the store.
 The register loaded must be independent of the addition. The fallthrough
 path still executes the original addition.
 
-### GP-relative externs
+### Shared small globals
 
-The triangle batches, buffer clear and MISSEL score and card menus use small
-globals whose storage already belongs to a different unit. For the
-symbols in each object's GP_EXTERNS list, Stagecoach checks the compiler's
-extern sizes against the small-data threshold after maspsx, then emits
-GP-relative loads and stores. For example, probe GAME with
+Use a tentative definition for a small common in a unit that addresses
+it through GP. The build and Stagecoach probes use `--use-comm-section`
+with four-byte maximum alignment. The linker resolves the common at the
+split data symbol. Keep an extern declaration for absolute accesses.
+For example, this probe resolves all 78 relocated words after a build.
 
 ```sh
-.venv/bin/python tools/trycc.py -p game -O2 -G8 --gp-extern gGsPacket src/shared/gs_triangles.c 0x8005AC90 1752 --section-base .rodata=0x80023F30
+.venv/bin/python tools/trycc.py -p game -O2 -G8 src/shared/gs_triangles.c 0x8005AC90 1752 --section-base .rodata=0x80023F30
 ```
 
+The four units listed in `LOCAL_BSS` supply storage in their own sections.
+Their build omits the common flag. Verify the linked addresses after
+changing those sections.
+
+Two MISSEL objects still need `GP_EXTERNS`. ASPSX 2.21 mode uses absolute
+addressing for offsets into common structures. This affects the +2 and
++4 stores in `task_transform` and the +3 unaligned loads in `task_bodies`.
+Mode 2.70 changes the scheduling and immediate instructions as well.
+For the general procedure see [Stagecoach's guide](../tools/docs/agents.md#small-globals-shared-across-objects).
 
 ### Data boundaries and remaining probe gaps
 

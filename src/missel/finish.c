@@ -1,8 +1,9 @@
 typedef struct { int mode, rest[111], screen; } SelectionResult;
 extern volatile SelectionResult *gSelectionState;
-extern int gSelectionExitTimer;
+int gSelectionExitTimer;
 extern unsigned char gSelectionBackdrop[];
-extern short gSelectionNextMode, gSelectionNextScreen, gSelectionSequence;
+short gSelectionNextMode, gSelectionNextScreen;
+extern short gSelectionSequence;
 extern void stopSequence(short), stopSelectionCd(void);
 
 int finishSelection(void) {

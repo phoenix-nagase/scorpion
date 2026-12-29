@@ -1,5 +1,7 @@
 #include "actor.h"
 
+unsigned gLoaderActiveCount, gLoaderVisibleCount;
+
 void SetPolyFT4(void *);
 void SetSemiTrans(void *, int);
 void SetShadeTex(void *, int);

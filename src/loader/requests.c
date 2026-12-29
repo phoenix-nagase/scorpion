@@ -1,10 +1,13 @@
 #include "boot.h"
 
+FileEntry *gFileIndex;
+volatile u32 gRequestCount;
+
 extern u8 *gLoaderState;
-extern volatile u32 gRequestIndex;
-extern int gReadResult;
-extern u32 gReadState, gErrorCountdown, gRetryRead;
-extern unsigned gLoaderProcessIndex, gLoaderProcessState;
+volatile u32 gRequestIndex;
+int gReadResult;
+u32 gReadState, gErrorCountdown, gRetryRead;
+unsigned gLoaderProcessIndex, gLoaderProcessState;
 extern int (*gFileHandlers[])(u32);
 
 void prepareDiscQueue(void);

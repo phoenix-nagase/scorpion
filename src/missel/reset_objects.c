@@ -1,4 +1,4 @@
-extern int gSelectionTaskCount, gSelectionObjectCount;
+int gSelectionTaskCount, gSelectionObjectCount;
 extern unsigned int gMenuContainerUsed[], gSelectionCallbacks[];
 extern volatile unsigned char gMenuContainerFlags[], gMenuSpriteUsed[], gMenuLineUsed[], gMenuBoxUsed[];
 extern volatile unsigned char gMenuLineNodeUsed[], gMenuBoxNodeUsed[], gMenuSpriteNodeUsed[];

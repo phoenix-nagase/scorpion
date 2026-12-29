@@ -1,9 +1,11 @@
 #include "campaign.h"
 
 extern volatile CampaignState *gSelectionState;
-extern int gSelectionStep, gSelectionStartDelay, gSelectionPadDelay, gSelectionResetPad, gSelectionDone;
+int gSelectionStep, gSelectionStartDelay, gSelectionPadDelay, gSelectionResetPad;
+extern int gSelectionDone;
 extern volatile short gSelectionPadHeld[], gScorePortPressed[];
-extern short gSelectionNextScreen, gSelectionNextMode, gSelectionSequence, gSelectionBankId;
+short gSelectionNextScreen, gSelectionNextMode;
+extern short gSelectionSequence, gSelectionBankId;
 extern void selectionMenuHook(void), resetSelectionCampaign(void), advanceSelectionCampaign(void), applySelectionOptions(void);
 extern void resetSelectionObjects(void), func_8003F3F0(void), func_8003B800(void), func_80030EE4(void);
 extern void func_80037274(void), func_80038C80(void), initTitleGlyphs(void);

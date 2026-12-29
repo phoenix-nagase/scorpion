@@ -7,9 +7,9 @@ typedef struct {
     int extra;
 } SelectionItem;
 
-extern volatile int gSelectionObjectCount;
+volatile int gSelectionObjectCount;
 extern SelectionItem gSelectionItems[], *gSelectionItemList[];
-extern volatile int gSelectionTaskCount;
+volatile int gSelectionTaskCount;
 extern SelectionTask *gSelectionTaskList[];
 extern void sortMenuWords(SelectionItem **, int, int, int (*)(SelectionItem *, SelectionItem *));
 

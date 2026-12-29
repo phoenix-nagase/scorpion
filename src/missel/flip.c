@@ -1,6 +1,7 @@
 #include "scene.h"
 
-extern int gSelectionFrames, gSelectionTimeCount, gSelectionTimes[];
+int gSelectionFrames, gSelectionTimeCount;
+extern int gSelectionTimes[];
 extern void gsSwapBuffers(void), stopSoundCounter(int), func_8004BD9C(void *), gsDrawOT(SelectionOT *);
 extern int func_80040EC0(int);
 

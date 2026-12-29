@@ -3,16 +3,16 @@ extern int openSpuEvent(int, int, int, void (*)(void));
 extern void EnterCriticalSection(void), ExitCriticalSection(void), ChangeClearPAD(int);
 extern int cardClose(int), cardInfo(unsigned char);
 extern void cardInit(int), cardStart(void), cardSetup(void), cardSetPad(int);
-extern int gCardResult, gCardPending, gCardFile, gCardLoadResult;
-extern short gCardLoaded, gCardLoaded2;
-extern int gCardDoneEvent;
-extern int gCardErrorEvent;
-extern int gCardTimeoutEvent;
-extern int gCardChangedEvent;
-extern int gCardHwDoneEvent;
-extern int gCardHwErrorEvent;
-extern int gCardHwTimeoutEvent;
-extern int gCardHwChangedEvent;
+int gCardResult, gCardPending, gCardFile, gCardLoadResult;
+short gCardLoaded, gCardLoaded2;
+int gCardDoneEvent;
+int gCardErrorEvent;
+int gCardTimeoutEvent;
+int gCardChangedEvent;
+int gCardHwDoneEvent;
+int gCardHwErrorEvent;
+int gCardHwTimeoutEvent;
+int gCardHwChangedEvent;
 
 void cardOnDone(void) {
     gCardPending = 0;

@@ -8,7 +8,7 @@ typedef struct {
 } LoaderStage;
 
 extern LoaderStage *gLoaderState;
-extern int gLoaderAdvanced;
+int gLoaderAdvanced;
 
 extern u32 gLoaderHudTim[], gLoaderSpritesTim[], gLoaderAdvancedTim[];
 extern u8 gLoaderFrames[][112];
@@ -33,43 +33,43 @@ extern u8 gLoaderColor[3];
 int biosRandom(void);
 
 void placeLoaderBorder(LoaderSprite *, int);
-extern s16 gFlightBorderTask;
+s16 gFlightBorderTask;
 extern ActorTexture gFlightBorderTextures[];
 extern LoaderSprite gFlightBorderSprites[];
 extern ActorQuad gFlightBorderQuads[];
 
 void spinLoaderSprite(LoaderSprite *, int);
-extern s16 gFlightSpinnerTask;
+s16 gFlightSpinnerTask;
 extern ActorTexture gFlightSpinnerTextures[];
 extern LoaderSprite gFlightSpinnerSprites[];
 extern ActorQuad gFlightSpinnerQuads[];
 
 void flyLoaderPlayer(LoaderSprite *, int);
-extern s16 gFlightPlayerTask;
+s16 gFlightPlayerTask;
 extern ActorTexture gFlightPlayerTextures[];
 extern LoaderSprite gFlightPlayerSprites[];
 extern ActorQuad gFlightPlayerQuads[];
 
 void scrollLoaderSprite(LoaderSprite *, int);
-extern s16 gFlightScrollTask;
+s16 gFlightScrollTask;
 extern ActorTexture gFlightScrollTextures[];
 extern LoaderSprite gFlightScrollSprites[];
 extern ActorQuad gFlightScrollQuads[];
 
 void flyLoaderBonus(LoaderSprite *, int);
-extern s16 gFlightBonusTask;
+s16 gFlightBonusTask;
 extern ActorTexture gFlightBonusTextures[];
 extern LoaderSprite gFlightBonusSprites[];
 extern ActorQuad gFlightBonusQuads[];
 
 void flyLoaderTarget(LoaderSprite *, int);
-extern s16 gFlightTargetTask;
+s16 gFlightTargetTask;
 extern ActorTexture gFlightTargetTextures[][9];
 extern LoaderSprite gFlightTargetSprites[];
 extern ActorQuad gFlightTargetQuads[];
 
 void flyLoaderSprite(LoaderSprite *, int);
-extern s16 gFlightFlierTask;
+s16 gFlightFlierTask;
 extern ActorTexture gFlightFlierTextures[][3];
 extern LoaderSprite gFlightFlierSprites[];
 extern ActorQuad gFlightFlierQuads[];

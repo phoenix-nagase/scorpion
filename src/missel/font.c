@@ -1,15 +1,15 @@
 #include "../tittle/title_sprite.h"
 
-extern short gTitleFontPage;
-extern short gTitleFontClutX;
-extern short gTitleFontClutY;
-extern short gTitleFontWidth;
-extern short gTitleFontHeight;
-extern short gTitleFontScale;
-extern short gTitleFontU;
-extern short gTitleFontV;
-extern int gTitleFontRotation;
-extern u8 gTitleFontColor;
+short gTitleFontPage;
+short gTitleFontClutX;
+short gTitleFontClutY;
+short gTitleFontWidth;
+short gTitleFontHeight;
+short gTitleFontScale;
+short gTitleFontU;
+short gTitleFontV;
+int gTitleFontRotation;
+u8 gTitleFontColor;
 extern u16 gTitleGlyphCount;
 extern TitleSprite gTitleGlyphs[];
 

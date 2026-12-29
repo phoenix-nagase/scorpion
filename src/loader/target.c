@@ -1,10 +1,10 @@
 #include "sprite.h"
 
 extern int gLoaderFrameCount;
-extern int gLoaderExiting;
+int gLoaderExiting;
 
-extern int gLoaderSpeed, gLoaderDirection, gPlayerFlying, gLoaderScore;
-extern s16 gPlayerX, gPlayerY;
+int gLoaderSpeed, gLoaderDirection, gPlayerFlying, gLoaderScore;
+s16 gPlayerX, gPlayerY;
 int biosRandom(void);
 int ratan2(int, int);
 int abs(int);

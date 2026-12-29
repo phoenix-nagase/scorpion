@@ -1,10 +1,10 @@
 #include "sprite.h"
 
 extern int gLoaderFrameCount;
-extern int gLoaderExiting;
+int gLoaderExiting;
 
 int biosRandom(void);
-extern int gLoaderSpeed, gLoaderDirection;
+int gLoaderSpeed, gLoaderDirection;
 
 void flyLoaderSprite(LoaderSprite *s, int slot) {
     ActorTexture *textures;

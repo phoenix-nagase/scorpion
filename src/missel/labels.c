@@ -2,7 +2,8 @@
 
 typedef struct { u16 count; TitleSprite glyphs[40]; } SelectionLabels;
 extern SelectionLabels gSelectionLabels;
-extern u32 gSelectionLabelPixels[], *gSelectionLabelBuffer;
+u32 *gSelectionLabelBuffer;
+extern u32 gSelectionLabelPixels[];
 extern u16 gSelectionLabelCodes[];
 
 void initSelectionLabels(void) {

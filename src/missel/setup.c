@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern int gSelectionPadLock;
+int gSelectionPadLock;
 extern void initSelectionCharacters(void), initSelectionLabels(void), func_80029580(void), resetSelectionObjects(void);
 extern void copyMissionWords(int, int, SelectionOT **);
 

@@ -9,8 +9,9 @@ extern SelectionTask *createMenuSpriteGroup(short, void *, unsigned, MapIcon *);
 extern u8 gSelectionMapLinkStatus[], gSelectionMapSiteStatus[];
 extern u8 gSelectionMapLinkBody[], gSelectionMapSiteBody[], gSelectionMapBaseBody[], gSelectionMapMarkerBody[], gSelectionMapCursorBody[];
 extern MapIcon gSelectionMapLinkAlt[], gSelectionMapLinkIcon[], gSelectionMapSiteAlt[], gSelectionMapBaseAlt[], gSelectionMapSiteIcon[], gSelectionMapBaseIcon[], gSelectionMapMarkerIcon[], gSelectionMapCursorIcons[];
-extern short gSelectionMapLinkId, gSelectionMapSiteId, gSelectionMapBaseId, gSelectionMapMarkerId, gSelectionMapCursorId, gSelectionMapArrowId;
-extern SelectionTask *gSelectionMapCursor, *gSelectionMapArrows[];
+short gSelectionMapLinkId, gSelectionMapSiteId, gSelectionMapBaseId, gSelectionMapMarkerId, gSelectionMapCursorId, gSelectionMapArrowId;
+SelectionTask *gSelectionMapCursor;
+extern SelectionTask *gSelectionMapArrows[];
 
 #define INIT_LINK() \
     task->state[0] = gSelectionMapLinks[i].x; \

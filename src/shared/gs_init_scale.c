@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern unsigned gGsScreenWidth, gGsScreenHeight;
+unsigned gGsScreenWidth, gGsScreenHeight;
 extern s16 gGsCenter[];
-extern int gGsViewOffset, gGsFogEnabled, gGsViewScale;
+int gGsViewOffset, gGsFogEnabled, gGsViewScale;
 void gsUpdateDrawOffset(void);
 
 void gsInitViewScale(void) {

@@ -1,7 +1,7 @@
 extern void openCardEvents(void), clearCardEvents(void), clearCardHwEvents(void), disableCardEvents(void);
 extern int cardInfo(unsigned char), cardLoad(unsigned char);
 extern int waitCardEvents(void), waitCardHwEvents(void), clearMenuCardSector(unsigned char);
-extern int gCardResult, gCardLoadResult;
+int gCardResult, gCardLoadResult;
 extern short gCardLoaded[], gCardLoaded2;
 
 int loadMenuCard(unsigned char port) {
@@ -25,7 +25,7 @@ int loadMenuCard(unsigned char port) {
 }
 
 extern char gCardName[], gCardPath0[], gCardPath1[];
-extern int gCardFile;
+int gCardFile;
 extern char *cardCopy(char *, const char *), *cardAppend(char *, const char *);
 extern int cardOpen(char *, int), cardClose(int), cardSeek(int, int, int);
 extern int cardFirstFile(char *, void *), cardNextFile(void *);

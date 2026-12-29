@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *gGsPacket;
+u8 *gGsPacket;
 extern char gGsTriangleError[];
 int bootPrintf(const char *, ...);
 int gsProjectF3(int *, u8 *, void *);

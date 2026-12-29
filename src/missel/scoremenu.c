@@ -5,7 +5,7 @@ extern void playSelectionSound(int, int);
 #define SOUND(n) do { func_80068844(0); playSelectionSound((n), 0); } while (0)
 
 extern volatile u16 gScorePortPressed[];
-extern int gScoreConfirmationChoice, gScoreConfirmation;
+int gScoreConfirmationChoice, gScoreConfirmation;
 extern const char gScoreYesLabel[], gScoreNoLabel[], gScoreCursor[];
 extern void func_80028160(int, int, const char *);
 
@@ -34,7 +34,7 @@ int updateScoreConfirmation(void) {
 }
 
 extern volatile u8 gScorePadType[];
-extern int gScoreSlot, gScoreCount, gScoreSaveState;
+int gScoreSlot, gScoreCount, gScoreSaveState;
 extern const char gScoreLoadLabel[], gScoreExitLabel[], gScorePadHint2[], gScorePadHint3[], gScorePadHint4[];
 extern const char gScoreActionLabel[], gScoreSeparator[], gScoreSaveLabel[], gScoreTimeHeader[], gScorePrefix[];
 

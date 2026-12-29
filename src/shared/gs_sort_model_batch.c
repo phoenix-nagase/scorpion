@@ -1,5 +1,10 @@
 #include "gs_sort_batch.h"
 
+GsRenderer gGsRenderer;
+u32 *gGsPacket;
+int gGsRenderMode, gGsLightMode, gGsFogMode, gGsLightOff, gGsFlag7;
+int gGsFlag8, gGsSubdivision, gGsBlendMode, gGsFlag30, gGsHidden;
+
 typedef struct {
     u32 flags;
     int payload[1];

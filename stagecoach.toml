@@ -10,7 +10,7 @@ extract_hook = "scripts/extract_programs.py"
 [build]
 compiler = "gcc-2.6.3-psx"
 cc1_flags = ["-O0"]
-maspsx_flags = ["--aspsx-version=2.21"]
+maspsx_flags = ["--aspsx-version=2.21", "--use-comm-section", "--max-comm-alignment=4"]
 
 [programs.main]
 load = 0x80012000

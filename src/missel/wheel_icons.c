@@ -2,7 +2,7 @@
 
 typedef struct { short xy[8][2]; } WheelCoords;
 extern WheelCoords gSelectionWheelBase, gSelectionWheelPositions, gSelectionWheelIcons;
-extern short gSelectionWheelId, gSelectionWheelIconId;
+short gSelectionWheelId, gSelectionWheelIconId;
 extern void *gSelectionWheelSprites[];
 extern u8 gSelectionWheelBody[], gSelectionWheelMarker[], gSelectionWheelIconBody[];
 extern SelectionTask *createMenuSpriteGroup(short, void *, unsigned, void *);

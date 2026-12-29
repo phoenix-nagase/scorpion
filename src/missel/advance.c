@@ -2,7 +2,7 @@
 
 
 extern volatile CampaignState *gSelectionState;
-extern int gSelectionNewWingmen, gSelectionNewAircraft;
+int gSelectionNewWingmen, gSelectionNewAircraft;
 extern int gSelectionWingmenEasy[], gSelectionAircraftEasy[], gSelectionWingmenNormal[], gSelectionAircraftNormal[], gSelectionWingmenHard[], gSelectionAircraftHard[];
 
 void advanceSelectionCampaign(void) {

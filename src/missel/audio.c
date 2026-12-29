@@ -1,13 +1,15 @@
 #include "types.h"
 
-extern volatile int gSelectionMusicRequest, gSelectionMusicArgument, gSelectionMusicCurrent;
-extern int gSelectionMono, gSelectionMusicEnded, gSelectionMusicFlag, gSelectionMusicCommand, gSelectionMusicIndex, gSelectionMusicMode;
-extern u8 gSelectionMusicCdMode;
-extern int gSelectionMusicStep, gSelectionMusicSubstep, gSelectionMusicRetry;
-extern u8 gSelectionDiscStatus[], gSelectionDiscTrack;
-extern unsigned gSelectionTrackCount;
-extern u8 *gSelectionTrackInfo;
-extern u8 gSelectionMixLL, gSelectionMixLR, gSelectionMixRR, gSelectionMixRL, gSelectionMutedLL, gSelectionMutedLR, gSelectionMutedRR, gSelectionMutedRL;
+volatile int gSelectionMusicRequest, gSelectionMusicArgument, gSelectionMusicCurrent;
+int gSelectionMono, gSelectionMusicEnded, gSelectionMusicFlag, gSelectionMusicCommand, gSelectionMusicIndex, gSelectionMusicMode;
+u8 gSelectionMusicCdMode;
+int gSelectionMusicStep, gSelectionMusicSubstep, gSelectionMusicRetry;
+u8 gSelectionDiscTrack;
+extern u8 gSelectionDiscStatus[];
+unsigned gSelectionTrackCount;
+u8 *gSelectionTrackInfo;
+u8 gSelectionMixLL, gSelectionMutedLL;
+extern u8 gSelectionMixLR, gSelectionMixRR, gSelectionMixRL, gSelectionMutedLR, gSelectionMutedRR, gSelectionMutedRL;
 extern u16 gSelectionTracks[];
 extern u8 *gSelectionState;
 extern char gSelectionDiscError[];

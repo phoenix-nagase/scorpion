@@ -21,7 +21,7 @@ MASPSX      := $(PYTHON) $(MASPSX_DIR)/maspsx.py
 # The same options as [build] in stagecoach.toml: the tools compile a
 # candidate with those.
 SDATA_G     ?= 0
-MASPSXFLAGS = --aspsx-version=2.21 -G$(SDATA_G)
+MASPSXFLAGS = --aspsx-version=2.21 --use-comm-section --max-comm-alignment=4 -G$(SDATA_G)
 CC1FLAGS    = -quiet -O0 -G$(SDATA_G)
 CPPFLAGS    := -lang-c -undef -D__GNUC__=2 -D__GNUC_MINOR__=6 -Iinclude -Ibuild/$(REGION) $(REGION_DEF)
 # A syntax-only pass with the host compiler first: cc1 2.6.3 crashes on an
@@ -108,6 +108,7 @@ $(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src
 
 # maspsx makes these uninitialized variables local. Export them for the
 # assembly objects that still reference them.
+$(BUILD)/src/disc_queue.c.o: EXPORT_SYMBOL := gReadUnknown
 $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
@@ -327,102 +328,6 @@ PROLOGUE_UNITS := game/drop_special game/drop_timed gamevs/trail_emitter game/gu
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
 
-$(BUILD)/src/missel/scoremenu.c.o: tools/gpextern.py
-$(BUILD)/src/missel/scoremenu.c.o: SDATA_G := 4
-$(BUILD)/src/missel/scoremenu.c.o: GP_EXTERNS := gScoreConfirmationChoice gScoreConfirmation gScoreSlot gScoreCount gScoreSaveState
-
-$(BUILD)/src/missel/score_file.c.o: tools/gpextern.py
-$(BUILD)/src/missel/score_file.c.o: SDATA_G := 4
-$(BUILD)/src/missel/score_file.c.o: GP_EXTERNS := gScoreWaitState gScoreWaitFrames gScoreFileState gScoreCount gScoreSlot gScoreRunDelay
-
-$(BUILD)/src/missel/font.c.o: tools/gpextern.py
-$(BUILD)/src/missel/font.c.o: SDATA_G := 4
-$(BUILD)/src/missel/font.c.o: GP_EXTERNS := gTitleFontPage gTitleFontClutX gTitleFontClutY gTitleFontWidth gTitleFontHeight gTitleFontScale gTitleFontU gTitleFontV gTitleFontRotation gTitleFontColor
-
-$(BUILD)/src/missel/audio_options.c.o: tools/gpextern.py
-$(BUILD)/src/missel/audio_options.c.o: SDATA_G := 4
-$(BUILD)/src/missel/audio_options.c.o: GP_EXTERNS := gSelectionNewAircraft gSelectionNewWingmen
-
-$(BUILD)/src/missel/finish.c.o: tools/gpextern.py
-$(BUILD)/src/missel/finish.c.o: SDATA_G := 4
-$(BUILD)/src/missel/finish.c.o: GP_EXTERNS := gSelectionExitTimer gSelectionNextMode gSelectionNextScreen
-
-$(BUILD)/src/missel/reset_campaign.c.o: tools/gpextern.py
-$(BUILD)/src/missel/reset_campaign.c.o: SDATA_G := 4
-$(BUILD)/src/missel/reset_campaign.c.o: GP_EXTERNS := gSelectionNewAircraft gSelectionNewWingmen
-
-$(BUILD)/src/missel/advance.c.o: tools/gpextern.py
-$(BUILD)/src/missel/advance.c.o: SDATA_G := 4
-$(BUILD)/src/missel/advance.c.o: GP_EXTERNS := gSelectionNewAircraft gSelectionNewWingmen
-
-$(BUILD)/src/missel/step.c.o: tools/gpextern.py
-$(BUILD)/src/missel/step.c.o: SDATA_G := 4
-$(BUILD)/src/missel/step.c.o: GP_EXTERNS := gSelectionNextMode gSelectionNextScreen gSelectionPadDelay gSelectionResetPad gSelectionStartDelay gSelectionStep
-
-$(BUILD)/src/missel/update.c.o: tools/gpextern.py
-$(BUILD)/src/missel/update.c.o: SDATA_G := 4
-$(BUILD)/src/missel/update.c.o: GP_EXTERNS := gSelectionPaused
-
-$(BUILD)/src/missel/flip.c.o: tools/gpextern.py
-$(BUILD)/src/missel/flip.c.o: SDATA_G := 4
-$(BUILD)/src/missel/flip.c.o: GP_EXTERNS := gSelectionFrames gSelectionTimeCount
-
-$(BUILD)/src/missel/render.c.o: tools/gpextern.py
-$(BUILD)/src/missel/render.c.o: SDATA_G := 4
-$(BUILD)/src/missel/render.c.o: GP_EXTERNS := gSelectionTimeCount
-
-$(BUILD)/src/missel/main.c.o: tools/gpextern.py
-$(BUILD)/src/missel/main.c.o: SDATA_G := 4
-$(BUILD)/src/missel/main.c.o: GP_EXTERNS := gSelectionDone gSelectionDrawEnd gSelectionDrawStart gSelectionFrameFlag
-
-$(BUILD)/src/missel/setup.c.o: tools/gpextern.py
-$(BUILD)/src/missel/setup.c.o: SDATA_G := 4
-$(BUILD)/src/missel/setup.c.o: GP_EXTERNS := gSelectionPadLock
-
-$(BUILD)/src/missel/labels.c.o: tools/gpextern.py
-$(BUILD)/src/missel/labels.c.o: SDATA_G := 4
-$(BUILD)/src/missel/labels.c.o: GP_EXTERNS := gSelectionLabelBuffer
-
-$(BUILD)/src/missel/draw_labels.c.o: tools/gpextern.py
-$(BUILD)/src/missel/draw_labels.c.o: SDATA_G := 4
-$(BUILD)/src/missel/draw_labels.c.o: GP_EXTERNS := gSelectionLabelBuffer
-
-$(BUILD)/src/missel/reset_objects.c.o: tools/gpextern.py
-$(BUILD)/src/missel/reset_objects.c.o: SDATA_G := 4
-$(BUILD)/src/missel/reset_objects.c.o: GP_EXTERNS := gSelectionObjectCount gSelectionTaskCount
-
-$(BUILD)/src/shared/card_save.c.o: tools/gpextern.py
-$(BUILD)/src/shared/card_save.c.o: SDATA_G := 8
-$(BUILD)/src/shared/card_save.c.o: GP_EXTERNS := gSaveCardPort
-
-$(BUILD)/src/shared/card_events.c.o: tools/gpextern.py
-$(BUILD)/src/shared/card_events.c.o: SDATA_G := 8
-$(BUILD)/src/shared/card_events.c.o: GP_EXTERNS := gCardLoaded gCardLoaded2 gCardLoadResult gCardFile gCardResult gCardPending gCardDoneEvent gCardErrorEvent gCardTimeoutEvent gCardChangedEvent gCardHwDoneEvent gCardHwErrorEvent gCardHwTimeoutEvent gCardHwChangedEvent
-
-$(BUILD)/src/shared/card_files.c.o: tools/gpextern.py
-$(BUILD)/src/shared/card_files.c.o: SDATA_G := 8
-$(BUILD)/src/shared/card_files.c.o: GP_EXTERNS := gCardLoadResult gCardFile gCardResult
-
-$(BUILD)/src/missel/glyph_upload.c.o: tools/gpextern.py
-$(BUILD)/src/missel/glyph_upload.c.o: SDATA_G := 4
-$(BUILD)/src/missel/glyph_upload.c.o: GP_EXTERNS := gSelectionLabelBuffer
-
-$(BUILD)/src/missel/audio.c.o: tools/gpextern.py
-$(BUILD)/src/missel/audio.c.o: SDATA_G := 4
-$(BUILD)/src/missel/audio.c.o: GP_EXTERNS := gSelectionDiscTrack gSelectionMixLL gSelectionMono gSelectionMusicArgument gSelectionMusicCdMode gSelectionMusicCommand gSelectionMusicCurrent gSelectionMusicEnded gSelectionMusicFlag gSelectionMusicIndex gSelectionMusicMode gSelectionMusicRequest gSelectionMusicRetry gSelectionMusicStep gSelectionMusicSubstep gSelectionMutedLL gSelectionTrackCount gSelectionTrackInfo
-
-$(BUILD)/src/missel/task_sort.c.o: tools/gpextern.py
-$(BUILD)/src/missel/task_sort.c.o: SDATA_G := 4
-$(BUILD)/src/missel/task_sort.c.o: GP_EXTERNS := gSelectionTaskCount
-
-$(BUILD)/src/missel/task_update.c.o: tools/gpextern.py
-$(BUILD)/src/missel/task_update.c.o: SDATA_G := 4
-$(BUILD)/src/missel/task_update.c.o: GP_EXTERNS := gSelectionTaskCount
-
-$(BUILD)/src/missel/task_queue.c.o: tools/gpextern.py
-$(BUILD)/src/missel/task_queue.c.o: SDATA_G := 4
-$(BUILD)/src/missel/task_queue.c.o: GP_EXTERNS := gSelectionObjectCount gSelectionTaskCount
-
 $(BUILD)/src/missel/task_transform.c.o: tools/gpextern.py
 $(BUILD)/src/missel/task_transform.c.o: SDATA_G := 8
 $(BUILD)/src/missel/task_transform.c.o: GP_EXTERNS := gSelectionProjectionInput gSelectionProjectionAngles
@@ -431,112 +336,34 @@ $(BUILD)/src/missel/task_bodies.c.o: tools/gpextern.py
 $(BUILD)/src/missel/task_bodies.c.o: SDATA_G := 4
 $(BUILD)/src/missel/task_bodies.c.o: GP_EXTERNS := gSelectionZeroPoint
 
-$(BUILD)/src/missel/task_draw.c.o: tools/gpextern.py
-$(BUILD)/src/missel/task_draw.c.o: SDATA_G := 4
-$(BUILD)/src/missel/task_draw.c.o: GP_EXTERNS := gSelectionObjectCount gSelectionModelScratch
-
-$(BUILD)/src/missel/map_icons.c.o: tools/gpextern.py
-$(BUILD)/src/missel/map_icons.c.o: SDATA_G := 4
-$(BUILD)/src/missel/map_icons.c.o: GP_EXTERNS := gSelectionMapArrowId gSelectionMapBaseId gSelectionMapCursor gSelectionMapCursorId gSelectionMapLinkId gSelectionMapMarkerId gSelectionMapSiteId
-
-$(BUILD)/src/missel/offer_panel.c.o: tools/gpextern.py
-$(BUILD)/src/missel/offer_panel.c.o: SDATA_G := 4
-$(BUILD)/src/missel/offer_panel.c.o: GP_EXTERNS := gSelectionOfferAltId gSelectionOfferId
-
-$(BUILD)/src/missel/wheel_icons.c.o: tools/gpextern.py
-$(BUILD)/src/missel/wheel_icons.c.o: SDATA_G := 4
-$(BUILD)/src/missel/wheel_icons.c.o: GP_EXTERNS := gSelectionWheelIconId gSelectionWheelId
-
-$(BUILD)/src/shared/gs_triangles.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_triangles.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_triangles.c.o: GP_EXTERNS := gGsPacket
-
-$(BUILD)/src/shared/gs_clear.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_clear.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_clear.c.o: GP_EXTERNS := gGsBufferIndex
-
-$(BUILD)/src/shared/gs_init_scale.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_init_scale.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_init_scale.c.o: GP_EXTERNS := gGsScreenWidth gGsScreenHeight gGsViewOffset gGsFogEnabled gGsViewScale
-
-$(BUILD)/src/shared/gs_set_scale.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_set_scale.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_set_scale.c.o: GP_EXTERNS := gGsViewScale
-
-$(BUILD)/src/shared/gs_set_offset.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_set_offset.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_set_offset.c.o: GP_EXTERNS := gGsViewOffset
-
-$(BUILD)/src/shared/gs_active_buffer.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_active_buffer.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_active_buffer.c.o: GP_EXTERNS := gGsBufferIndex
-
-$(BUILD)/src/shared/gs_init_graph.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_init_graph.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_init_graph.c.o: GP_EXTERNS := gGsBufferIndex gGsUseDrawOffset gGsClipBaseX gGsClipBaseY gGsCenter gGsClipX
-
-$(BUILD)/src/shared/gs_draw_offset.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_draw_offset.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_draw_offset.c.o: GP_EXTERNS := gGsBufferIndex gGsCenter gGsUseDrawOffset gGsOffsetX gGsOffsetY
-
-$(BUILD)/src/shared/gs_swap.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_swap.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_swap.c.o: GP_EXTERNS := gGsBufferIndex
-
-$(BUILD)/src/shared/gs_sort_model_batch.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_sort_model_batch.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_sort_model_batch.c.o: GP_EXTERNS := gGsRenderMode gGsLightMode gGsFogMode gGsLightOff gGsFlag7 gGsFlag8 gGsSubdivision gGsBlendMode gGsFlag30 gGsHidden gGsRenderer gGsPacket
-
-$(BUILD)/src/shared/gs_sort_node_batch.c.o: tools/gpextern.py
-$(BUILD)/src/shared/gs_sort_node_batch.c.o: SDATA_G := 8
-$(BUILD)/src/shared/gs_sort_node_batch.c.o: GP_EXTERNS := gGsRenderMode gGsLightMode gGsFogMode gGsLightOff gGsFlag7 gGsFlag8 gGsSubdivision gGsBlendMode gGsFlag30 gGsHidden gGsRenderer gGsPacket
-
-$(BUILD)/src/loader/actor_tasks.c.o: tools/gpextern.py
-$(BUILD)/src/loader/actor_tasks.c.o: SDATA_G := 8
-$(BUILD)/src/loader/actor_tasks.c.o: GP_EXTERNS := gLoaderActiveCount gLoaderVisibleCount
-
-$(BUILD)/src/loader/actor.c.o: tools/gpextern.py
-$(BUILD)/src/loader/actor.c.o: SDATA_G := 8
-$(BUILD)/src/loader/actor.c.o: GP_EXTERNS := gLoaderActiveCount gLoaderVisibleCount
-
-$(BUILD)/src/loader/requests.c.o: tools/gpextern.py
-$(BUILD)/src/loader/requests.c.o: SDATA_G := 8
-$(BUILD)/src/loader/requests.c.o: GP_EXTERNS := gErrorCountdown gFileIndex gLoaderProcessIndex gLoaderProcessState gReadResult gReadState gRequestCount gRequestIndex gRetryRead
-
-$(BUILD)/src/loader/resources.c.o: tools/gpextern.py
-$(BUILD)/src/loader/resources.c.o: SDATA_G := 8
-$(BUILD)/src/loader/resources.c.o: GP_EXTERNS := gLoaderBankStep gLoaderBusy gLoaderFilesRead gLoaderStep gLoaderBatchSize gLoaderBatch gLoaderRequests gLoaderAppend
-
-$(BUILD)/src/loader/choose_files.c.o: tools/gpextern.py
-$(BUILD)/src/loader/choose_files.c.o: SDATA_G := 8
-$(BUILD)/src/loader/choose_files.c.o: GP_EXTERNS := gLoaderFilesChosen
-
-$(BUILD)/src/loader/fly.c.o: tools/gpextern.py
-$(BUILD)/src/loader/fly.c.o: SDATA_G := 8
-$(BUILD)/src/loader/fly.c.o: GP_EXTERNS := gLoaderDirection gLoaderExiting gLoaderSpeed
-
-$(BUILD)/src/loader/scroll.c.o: tools/gpextern.py
-$(BUILD)/src/loader/scroll.c.o: SDATA_G := 8
-$(BUILD)/src/loader/scroll.c.o: GP_EXTERNS := gLoaderExiting
-
-$(BUILD)/src/loader/player.c.o: tools/gpextern.py
-$(BUILD)/src/loader/player.c.o: SDATA_G := 8
-$(BUILD)/src/loader/player.c.o: GP_EXTERNS := gLoaderExiting gPlayerFlying gPlayerX gPlayerY gTargetActive gTargetX gTargetY
-
-$(BUILD)/src/loader/target.c.o: tools/gpextern.py
-$(BUILD)/src/loader/target.c.o: SDATA_G := 8
-$(BUILD)/src/loader/target.c.o: GP_EXTERNS := gLoaderDirection gLoaderExiting gLoaderScore gLoaderSpeed gPlayerFlying gPlayerX gPlayerY
-
-$(BUILD)/src/loader/bonus.c.o: tools/gpextern.py
-$(BUILD)/src/loader/bonus.c.o: SDATA_G := 8
-$(BUILD)/src/loader/bonus.c.o: GP_EXTERNS := gLoaderDirection gLoaderExiting gLoaderScore gLoaderSpeed gPlayerFlying gPlayerX gPlayerY gTargetActive
-
-$(BUILD)/src/loader/flight_init.c.o: tools/gpextern.py
-$(BUILD)/src/loader/flight_init.c.o: SDATA_G := 8
-$(BUILD)/src/loader/flight_init.c.o: GP_EXTERNS := gFlightBonusTask gFlightBorderTask gFlightFlierTask gFlightPlayerTask gFlightScrollTask gFlightSpinnerTask gFlightTargetTask gLoaderAdvanced
-
 EXPAND_UNITS := stop/script shared/gs_init_graph tittle/binding_remap shared/sequence_fade gamevs/trail_emitter game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/flight_turn game/flight_hit gamevs/flight_turn gamevs/flight_hit game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control gamevs/flight_control game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/flight_crash game/stick_motion gamevs/stick_motion gamevs/flight_start game/flight_angles gamevs/flight_angles game/level_pitch game/roll_control gamevs/level_pitch gamevs/roll_control game/draw_decimal gamevs/draw_decimal game/memory_view gamevs/memory_view game/pitch_control game/manual_control gamevs/pitch_control gamevs/manual_control game/gun_burst game/launch_missile gamevs/gun_burst gamevs/launch_missile game/bearing game/warning_tiles gamevs/bearing gamevs/warning_tiles game/bomb_attack game/trail_object game/rotating_object game/compute_velocity game/terrain_bounds shared/disc_play
 $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
+
+COMMON_G4 := missel/scoremenu missel/score_file missel/font \
+             missel/audio_options missel/finish missel/reset_campaign \
+             missel/advance missel/step missel/update \
+             missel/flip missel/render missel/main \
+             missel/setup missel/labels missel/draw_labels \
+             missel/reset_objects missel/glyph_upload missel/audio \
+             missel/task_sort missel/task_update missel/task_queue \
+             missel/task_draw missel/map_icons missel/offer_panel \
+             missel/wheel_icons
+$(COMMON_G4:%=$(BUILD)/src/%.c.o): SDATA_G := 4
+
+COMMON_G8 := shared/card_save shared/card_events shared/card_files \
+             shared/gs_triangles shared/gs_clear shared/gs_init_scale \
+             shared/gs_set_scale shared/gs_set_offset shared/gs_active_buffer \
+             shared/gs_init_graph shared/gs_draw_offset shared/gs_swap \
+             shared/gs_sort_model_batch shared/gs_sort_node_batch loader/actor_tasks \
+             loader/actor loader/requests loader/resources \
+             loader/choose_files loader/fly loader/scroll \
+             loader/player loader/target loader/bonus \
+             loader/flight_init
+$(COMMON_G8:%=$(BUILD)/src/%.c.o): SDATA_G := 8
+
+# These objects own storage at fixed offsets in their local BSS.
+LOCAL_BSS := disc_queue loader/dispatch shared/disc_directory shared/disc_search
+$(LOCAL_BSS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS = --aspsx-version=2.21 -G$(SDATA_G)
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c

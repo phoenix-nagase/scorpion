@@ -1,4 +1,9 @@
 #include "gs_sort_batch.h"
+
+GsRenderer gGsRenderer;
+u32 *gGsPacket;
+int gGsRenderMode, gGsLightMode, gGsFogMode, gGsLightOff, gGsFlag7;
+int gGsFlag8, gGsSubdivision, gGsBlendMode, gGsFlag30, gGsHidden;
 extern int gGsObjectView[];
 void gsLoadRotation(void *);
 void SetTransMatrix(void *);

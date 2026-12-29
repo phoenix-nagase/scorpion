@@ -6,7 +6,7 @@ typedef struct {
     s16 x, y, w, h;
 } ClearPacket;
 
-extern u16 gGsBufferIndex;
+u16 gGsBufferIndex;
 extern s16 gGsScreenHeight, gGsScreenWidth;
 extern s16 gGsBufferX[], gGsBufferY[];
 extern ClearPacket gGsClearPackets[];

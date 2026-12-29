@@ -1,4 +1,6 @@
 #include "gs_display.h"
+
+u16 gGsBufferIndex;
 extern s16 gGsBufferX[], gGsBufferY[];
 extern s16 gGsClipX, gGsClipY, gGsClipWidth, gGsClipHeight, gGsCenter, gGsCenterY;
 extern s16 gGsOffsetX, gGsOffsetY;

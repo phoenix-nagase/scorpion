@@ -1,7 +1,7 @@
 #include "selection_task.h"
 
 extern SelectionTask *gSelectionTaskList[];
-extern volatile int gSelectionTaskCount;
+volatile int gSelectionTaskCount;
 extern void (*gSelectionCallbacks[])(SelectionTask *, int);
 extern void sortMenuWords(SelectionTask **, int, int, int (*)(SelectionTask *, SelectionTask *));
 

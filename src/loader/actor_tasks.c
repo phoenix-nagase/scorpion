@@ -1,5 +1,7 @@
 #include "actor.h"
 
+unsigned gLoaderActiveCount, gLoaderVisibleCount;
+
 void runLoaderTasks(int slot) {
     unsigned i;
     LoaderActor *actor;

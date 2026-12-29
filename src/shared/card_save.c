@@ -2,7 +2,7 @@ typedef unsigned char CardPort;
 typedef struct { char name[24]; int size; char rest[12]; } CardEntry;
 typedef int (*CardTransfer)(CardPort, char *, int, int, void *);
 
-extern CardPort gSaveCardPort;
+CardPort gSaveCardPort;
 extern char gSaveCardPattern[], gSaveCardPath[];
 extern unsigned gSaveCardTitle[];
 extern unsigned gSaveCardPalette[], gSaveCardImageA[], gSaveCardImageB[], gSaveCardImageC[];
