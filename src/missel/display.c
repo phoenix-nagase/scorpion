@@ -20,7 +20,7 @@ extern int SetGraphDebug(int);
 extern void func_80045CA4(int, int, int, int, int);
 extern void gsDefineBuffers(int, int, int, int);
 extern short gSelectionDisplayMode;
-extern void func_80047588(void);
+extern void gsInitViewScale(void);
 extern void func_80040E24(int, int, int);
 extern void func_80040EF8(int);
 extern void gsClearOT(int, int, SelectionOT *);
@@ -37,7 +37,7 @@ void initSelectionDisplay(void) {
     func_80045CA4(640, 480, 1, 1, 0);
     gsDefineBuffers(0, 0, 0, 0);
     gSelectionDisplayMode = 2;
-    func_80047588();
+    gsInitViewScale();
     func_80040E24(0xF2000001, 2400, 8192);
     func_80040EF8(0xF2000001);
     gSelectionFrame = 0;

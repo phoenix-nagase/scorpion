@@ -1,0 +1,94 @@
+#include "../tittle/title_sprite.h"
+
+extern short gTitleFontPage;
+extern short gTitleFontClutX;
+extern short gTitleFontClutY;
+extern short gTitleFontWidth;
+extern short gTitleFontHeight;
+extern short gTitleFontScale;
+extern short gTitleFontU;
+extern short gTitleFontV;
+extern int gTitleFontRotation;
+extern u8 gTitleFontColor;
+extern u16 gTitleGlyphCount;
+extern TitleSprite gTitleGlyphs[];
+
+void func_8003F638(int page, short u, short v, short w, short h, short cx, short cy, short scale, int rotation, u8 color) {
+    gTitleFontPage = page;
+    gTitleFontClutX = cx;
+    gTitleFontClutY = cy;
+    gTitleFontWidth = w;
+    gTitleFontHeight = h;
+    gTitleFontScale = scale;
+    gTitleFontU = u;
+    gTitleFontV = v;
+    gTitleFontRotation = rotation;
+    gTitleFontColor = color;
+}
+
+u16 func_8003F680(short x, short y, const char *text) {
+    u16 index = gTitleGlyphCount;
+    u16 count = 0;
+    int c;
+
+    while ((c = (u8)*text++)) {
+        c -= 32;
+        if (c & 0xff) {
+            gTitleGlyphs[index].tpage = gTitleFontPage;
+            gTitleGlyphs[index].w = gTitleFontWidth;
+            gTitleGlyphs[index].h = gTitleFontHeight;
+            gTitleGlyphs[index].u = ((u8)c * gTitleFontWidth) % 256 + gTitleFontU;
+            gTitleGlyphs[index].v = (((u8)c * gTitleFontWidth + gTitleFontU) / 256) * gTitleFontHeight + gTitleFontV;
+            gTitleGlyphs[index].cx = gTitleFontClutX;
+            gTitleGlyphs[index].cy = gTitleFontClutY;
+            gTitleGlyphs[index].scaleX = gTitleFontScale;
+            gTitleGlyphs[index].scaleY = gTitleFontScale;
+            gTitleGlyphs[index].rotation = gTitleFontRotation;
+            gTitleGlyphs[index].r = gTitleFontColor;
+            gTitleGlyphs[index].g = gTitleFontColor;
+            gTitleGlyphs[index].b = gTitleFontColor;
+            gTitleGlyphs[index].x = x;
+            gTitleGlyphs[index].y = y;
+            index++;
+            count++;
+        }
+        x += gTitleFontWidth * gTitleFontScale / 4096;
+        if (index >= 256) {
+            return 0;
+        }
+    }
+    gTitleGlyphCount = index;
+    return count;
+}
+
+short func_8003F8B0(int x, int y, int value, u16 digits, u16 flags) {
+    char buffer[10];
+    char *p;
+    int original;
+    u16 i;
+    if (digits > 9) {
+        return -1;
+    }
+    buffer[9] = 0;
+    buffer[8] = '0';
+    p = &buffer[9];
+    original = value;
+    value = original < 0 ? -original : original;
+    for (i = 0; i < digits; i++) {
+        p--;
+        if (value != 0) {
+            *p = value % 10 + '0';
+            value /= 10;
+        } else if (i != 0) {
+            if (flags & 4) {
+                p++;
+                break;
+            }
+            *p = flags & 1 ? '0' : ' ';
+        }
+    }
+    if (flags & 2) {
+        *--p = original < 0 ? '-' : '+';
+    }
+    return func_8003F680((short)x, (short)y, p);
+}

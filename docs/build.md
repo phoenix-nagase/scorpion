@@ -139,7 +139,7 @@ The overall cleared range in STOP still needs independent confirmation.
 ### Division and compiler probes
 
 MISSEL vectors, the two-argument arctangent, stereo note helper and
-view matrix routines match at -O2 -G0
+view matrix, lighting and track metadata routines match at -O2 -G0
 with ASPSX 2.09 and --expand-div.
 The assembler needs -march=mips2 for the original division traps. Keep
 this override local to these objects and leave the compiler target alone.
@@ -228,3 +228,23 @@ GP-relative loads and stores. For example, probe GAME with
 ```sh
 .venv/bin/python tools/trycc.py -p game -O2 -G8 --gp-extern gGsPacket src/shared/gs_triangles.c 0x8005AC90 1752 --section-base .rodata=0x80023F30
 ```
+
+
+### Data boundaries and remaining probe gaps
+
+Compare section lengths as well as instructions when moving read-only
+data into C. The MISSEL hex alphabet occupies 16 bytes at offset 0x60.
+GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
+an explicit array bound. The byte initializer preserves the exact size.
+The next three reviewed text ranges now live in `missel/data/70.rodata`.
+Their offsets and the total size excluded from the data metric are unchanged.
+
+A useful probe extension would check the size of each supplied section
+against the split it replaces. Other open cases include scheduling
+unaligned loads in the TITTLE hex renderer and reproducing the register
+allocation of the larger graphics dispatchers.
+
+At 0x80041160 in LOADER, resetting SPU DMA starts a new routine after the
+BIOS event stub. The seven copies each have four bytes of alignment
+between these functions. Splitting them removes 28 padding bytes from
+the detected code size.

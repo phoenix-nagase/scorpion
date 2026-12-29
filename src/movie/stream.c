@@ -42,7 +42,7 @@ void setMovieRects(int x0, int y0, int x1, int y1) {
 }
 
 void setSoundMix(unsigned char, unsigned char, unsigned char);
-void func_8002DA50(int, int, int);
+void setInputVolume(unsigned char, short, short);
 void func_80024A18(int);
 void func_80024BA0(DmaCallback);
 void uploadMovieSlice(void);
@@ -59,7 +59,7 @@ void initMovieStream(int frame) {
     gMovieOffsetX = 0;
     gMovieFrame = 0;
     setSoundMix(0, 0, 1);
-    func_8002DA50(0, 127, 127);
+    setInputVolume(0, 127, 127);
     func_80024A18(0);
     func_80024BA0(uploadMovieSlice);
     setStreamRing((RingEntry *)gMovieRing, 32);

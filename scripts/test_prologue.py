@@ -22,6 +22,11 @@ class PrologueTest(unittest.TestCase):
         head = self.head.replace("\tlw\t$2,flag\n", "")
         source = head + self.save1 + self.copy + self.ra
         self.assertEqual(prepare(source), head + self.ra + self.save1 + self.copy)
+        move = self.copy.replace("$17", "$16")
+        source2 = head + self.save0 + move + self.ra + self.save1
+        self.assertEqual(prepare(source2), head + self.ra + self.save1 + self.save0 + move)
+        for extra in (self.save0, self.save1, self.ra):
+            self.assertEqual(prepare(source2 + extra), source2 + extra)
         for old, new in (("24(", "20("), ("24(", "32("), ("24(", "23("),
                          ("$17,$4", "$17,$31"), ("$17,$4", "$16,$4"),
                          (self.ra, "$L8:\n" + self.ra)):

@@ -1,21 +1,21 @@
 {
 "measures": {
-"total_code": 1533864,
-"matched_code": 647556,
+"total_code": 1533836,
+"matched_code": 702704,
 "total_data": 3450272,
-"matched_data": 51600,
-"total_functions": 5641,
-"matched_functions": 2902,
-"complete_code": 647556,
-"complete_data": 51600,
-"total_units": 1289,
-"complete_units": 1222,
-"fuzzy_match_percent": 42.2173021858522,
-"matched_code_percent": 42.2173021858522,
-"matched_data_percent": 1.4955342651246046,
-"matched_functions_percent": 51.44477929445134,
-"complete_code_percent": 42.2173021858522,
-"complete_data_percent": 1.4955342651246046
+"matched_data": 55676,
+"total_functions": 5648,
+"matched_functions": 3078,
+"complete_code": 702704,
+"complete_data": 55676,
+"total_units": 1420,
+"complete_units": 1345,
+"fuzzy_match_percent": 45.81350287775225,
+"matched_code_percent": 45.81350287775225,
+"matched_data_percent": 1.6136698787805714,
+"matched_functions_percent": 54.4971671388102,
+"complete_code_percent": 45.81350287775225,
+"complete_data_percent": 1.6136698787805714
 },
 "units": [
 {
@@ -2228,6 +2228,46 @@
 }
 },
 {
+"name": "main/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147584492
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "main",
+"progress_categories": [
+"main"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "main/vblank",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -2343,13 +2383,13 @@
 "name": "main/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 3592,
+"total_code": 3160,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 22,
+"total_functions": 21,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -2455,14 +2495,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147581756
-}
-},
-{
-"name": "func_800189EC",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147584492
 }
 },
 {
@@ -6898,6 +6930,46 @@
 }
 },
 {
+"name": "loader/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147746300
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/sequence_hold.c"
+}
+},
+{
 "name": "loader/sequence_mode",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -8266,6 +8338,46 @@
 }
 },
 {
+"name": "loader/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147718728
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "loader/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -8407,6 +8519,46 @@
 "loader"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "loader/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147750240
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -8599,6 +8751,46 @@
 "loader"
 ],
 "source_path": "src/shared/spu_transfer.c"
+}
+},
+{
+"name": "loader/spu_transfer_mode",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSpuTransferMode",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147765652
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/spu_transfer_mode.c"
 }
 },
 {
@@ -9122,6 +9314,46 @@
 }
 },
 {
+"name": "loader/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147710772
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "loader/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -9210,6 +9442,98 @@
 }
 },
 {
+"name": "loader/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742004
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "loader/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147737676
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "loader/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -9287,6 +9611,46 @@
 "loader"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "loader/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743188
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -9813,13 +10177,13 @@
 "name": "loader/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 69004,
+"total_code": 65356,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 269,
+"total_functions": 262,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -11464,14 +11828,6 @@
 }
 },
 {
-"name": "func_80037734",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147710772
-}
-},
-{
 "name": "EnterCriticalSection",
 "size": 16,
 "fuzzy_match_percent": 0.0,
@@ -11656,14 +12012,6 @@
 }
 },
 {
-"name": "func_80039648",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147718728
-}
-},
-{
 "name": "func_800397B4",
 "size": 40,
 "fuzzy_match_percent": 0.0,
@@ -11840,43 +12188,11 @@
 }
 },
 {
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147737676
-}
-},
-{
-"name": "func_8003EB5C",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147740508
-}
-},
-{
-"name": "func_8003F134",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742004
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743188
-}
-},
-{
-"name": "func_800401FC",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147746300
 }
 },
 {
@@ -11905,7 +12221,7 @@
 },
 {
 "name": "openSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147750224
@@ -11973,14 +12289,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147765636
-}
-},
-{
-"name": "setSpuTransferMode",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147765652
 }
 }
 ],
@@ -12111,7 +12419,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1536,
+"total_data": 836,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -12127,7 +12435,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1536,
+"size": 836,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"auto_generated": true
+}
+},
+{
+"name": "loader/data/FB0.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -15535,6 +15880,46 @@
 }
 },
 {
+"name": "movie/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147698096
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/sequence_hold.c"
+}
+},
+{
 "name": "movie/sequence_mode",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -16799,6 +17184,46 @@
 }
 },
 {
+"name": "movie/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147670608
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "movie/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -16940,6 +17365,46 @@
 "movie"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "movie/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147701800
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -17607,6 +18072,46 @@
 }
 },
 {
+"name": "movie/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147655360
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "movie/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -17695,6 +18200,98 @@
 }
 },
 {
+"name": "movie/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147693800
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "movie/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147689472
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "movie/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -17772,6 +18369,46 @@
 "movie"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "movie/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147694984
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -18234,13 +18871,13 @@
 "name": "movie/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 33696,
+"total_code": 30132,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 97,
+"total_functions": 91,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -18581,14 +19218,6 @@
 }
 },
 {
-"name": "func_80029EC0",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147655360
-}
-},
-{
 "name": "EnterCriticalSection",
 "size": 16,
 "fuzzy_match_percent": 0.0,
@@ -18722,14 +19351,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147669568
-}
-},
-{
-"name": "func_8002DA50",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147670608
 }
 },
 {
@@ -18893,43 +19514,11 @@
 }
 },
 {
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147689472
-}
-},
-{
-"name": "func_80032F10",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147692304
-}
-},
-{
-"name": "func_800334E8",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147693800
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147694984
-}
-},
-{
-"name": "func_800345B0",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147698096
 }
 },
 {
@@ -18958,7 +19547,7 @@
 },
 {
 "name": "openSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147701784
@@ -19156,7 +19745,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 948,
+"total_data": 248,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -19172,7 +19761,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 948,
+"size": 248,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"auto_generated": true
+}
+},
+{
+"name": "movie/data/8EC.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -19346,6 +19972,46 @@
 "game"
 ],
 "source_path": "src/game/aim_ring.c"
+}
+},
+{
+"name": "game/attack",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 132,
+"matched_code": 132,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 132,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateAttack",
+"size": 132,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147777352
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/attack.c"
 }
 },
 {
@@ -19546,6 +20212,46 @@
 "game"
 ],
 "source_path": "src/game/check_health.c"
+}
+},
+{
+"name": "game/compute_velocity",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 352,
+"matched_code": 352,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 352,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "computeVelocity",
+"size": 352,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684968
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/compute_velocity.c"
 }
 },
 {
@@ -19850,6 +20556,62 @@
 "game"
 ],
 "source_path": "src/game/damping.c"
+}
+},
+{
+"name": "game/distances",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 692,
+"matched_code": 692,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 3,
+"matched_functions": 3,
+"matched_functions_percent": 100.0,
+"complete_code": 692,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "opponentDistance",
+"size": 244,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147724076
+}
+},
+{
+"name": "horizontalDistance",
+"size": 204,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147724320
+}
+},
+{
+"name": "pointDistance",
+"size": 244,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147724524
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/distances.c"
 }
 },
 {
@@ -20546,6 +21308,46 @@
 "game"
 ],
 "source_path": "src/game/launch_projectile.c"
+}
+},
+{
+"name": "game/linked_effect",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 124,
+"matched_code": 124,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 124,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateLinkedEffect",
+"size": 124,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147761672
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/linked_effect.c"
 }
 },
 {
@@ -21349,6 +22151,46 @@
 }
 },
 {
+"name": "game/reset_attack_timer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetAttackTimer",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764268
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/reset_attack_timer.c"
+}
+},
+{
 "name": "game/resource_sum",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -21522,6 +22364,46 @@
 "game"
 ],
 "source_path": "src/game/rotating_object.c"
+}
+},
+{
+"name": "game/sample_height",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 436,
+"matched_code": 436,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 436,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "sampleTerrainHeight",
+"size": 436,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147678992
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/sample_height.c"
 }
 },
 {
@@ -21770,6 +22652,54 @@
 "game"
 ],
 "source_path": "src/game/target.c"
+}
+},
+{
+"name": "game/terrain_bounds",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1860,
+"matched_code": 1860,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 1860,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "checkOpenBounds",
+"size": 804,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147679428
+}
+},
+{
+"name": "checkClosedBounds",
+"size": 1056,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147680232
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/terrain_bounds.c"
 }
 },
 {
@@ -22181,6 +23111,54 @@
 }
 },
 {
+"name": "game/turret",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "aimTurret",
+"size": 444,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147765872
+}
+},
+{
+"name": "updateTurret",
+"size": 388,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147766316
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/turret.c"
+}
+},
+{
 "name": "game/unlock",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -22218,6 +23196,86 @@
 "game"
 ],
 "source_path": "src/game/unlock.c"
+}
+},
+{
+"name": "game/update_projectile",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 324,
+"matched_code": 324,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 324,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateProjectile",
+"size": 324,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147782100
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/update_projectile.c"
+}
+},
+{
+"name": "game/update_shadow",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 416,
+"matched_code": 416,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 416,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateShadow",
+"size": 416,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147784776
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/update_shadow.c"
 }
 },
 {
@@ -25345,6 +26403,46 @@
 }
 },
 {
+"name": "game/gs_active_buffer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsActiveBuffer",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147871400
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_active_buffer.c"
+}
+},
+{
 "name": "game/gs_apply_rotation",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -26609,6 +27707,86 @@
 }
 },
 {
+"name": "game/gs_init_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsInitViewScale",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147859052
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_init_scale.c"
+}
+},
+{
+"name": "game/gs_light",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1232,
+"matched_code": 1232,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1232,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSetParallelLight",
+"size": 1232,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147871580
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_light.c"
+}
+},
+{
 "name": "game/gs_link_model",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -26646,6 +27824,46 @@
 "game"
 ],
 "source_path": "src/shared/gs_link_model.c"
+}
+},
+{
+"name": "game/gs_link_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsLinkObject",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147853988
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_link_object.c"
 }
 },
 {
@@ -26846,6 +28064,262 @@
 "game"
 ],
 "source_path": "src/shared/gs_reset.c"
+}
+},
+{
+"name": "game/gs_screen_transform",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 600,
+"matched_code": 600,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 600,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsGetScreenTransform",
+"size": 600,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857828
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_screen_transform.c"
+}
+},
+{
+"name": "game/gs_set_offset",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setViewOffset",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147866524
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_set_offset.c"
+}
+},
+{
+"name": "game/gs_set_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setViewScale",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857588
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_set_scale.c"
+}
+},
+{
+"name": "game/gs_set_view2",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 284,
+"matched_code": 284,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 284,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "GsSetView2",
+"size": 284,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147873312
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_set_view2.c"
+}
+},
+{
+"name": "game/gs_single",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 64,
+"matched_code": 64,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 8,
+"matched_functions": 8,
+"matched_functions_percent": 100.0,
+"complete_code": 64,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSingleF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857256
+}
+},
+{
+"name": "gsSingleFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857264
+}
+},
+{
+"name": "gsSingleG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857272
+}
+},
+{
+"name": "gsSingleGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857280
+}
+},
+{
+"name": "gsSingleFogF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857288
+}
+},
+{
+"name": "gsSingleFogFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857296
+}
+},
+{
+"name": "gsSingleFogG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857304
+}
+},
+{
+"name": "gsSingleFogGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147857312
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_single.c"
 }
 },
 {
@@ -27106,6 +28580,46 @@
 "game"
 ],
 "source_path": "src/shared/gs_view.c"
+}
+},
+{
+"name": "game/gs_world_transform",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsGetWorldTransform",
+"size": 584,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147858428
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gs_world_transform.c"
 }
 },
 {
@@ -27698,6 +29212,46 @@
 "game"
 ],
 "source_path": "src/shared/sequence_delta.c"
+}
+},
+{
+"name": "game/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147992008
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/sequence_hold.c"
 }
 },
 {
@@ -29117,6 +30671,46 @@
 }
 },
 {
+"name": "game/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147979696
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "game/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -29258,6 +30852,46 @@
 "game"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "game/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147996220
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -29450,6 +31084,46 @@
 "game"
 ],
 "source_path": "src/shared/spu_transfer.c"
+}
+},
+{
+"name": "game/spu_transfer_mode",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSpuTransferMode",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2148011376
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/spu_transfer_mode.c"
 }
 },
 {
@@ -29973,6 +31647,46 @@
 }
 },
 {
+"name": "game/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147956612
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "game/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -30053,6 +31767,98 @@
 }
 },
 {
+"name": "game/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147987712
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "game/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147983384
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "game/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -30130,6 +31936,46 @@
 "game"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "game/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147988896
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -30656,13 +32502,13 @@
 "name": "game/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 263664,
+"total_code": 251916,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 607,
+"total_functions": 569,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -31139,35 +32985,11 @@
 }
 },
 {
-"name": "func_8002FA90",
+"name": "getTerrainHeight",
 "size": 128,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147678864
-}
-},
-{
-"name": "func_8002FB10",
-"size": 436,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147678992
-}
-},
-{
-"name": "func_8002FCC4",
-"size": 804,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147679428
-}
-},
-{
-"name": "func_8002FFE8",
-"size": 1056,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147680232
 }
 },
 {
@@ -31200,14 +33022,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147683316
-}
-},
-{
-"name": "func_80031268",
-"size": 352,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684968
 }
 },
 {
@@ -31600,30 +33414,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147723708
-}
-},
-{
-"name": "opponentDistance",
-"size": 244,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147724076
-}
-},
-{
-"name": "func_8003AC20",
-"size": 204,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147724320
-}
-},
-{
-"name": "func_8003ACEC",
-"size": 244,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147724524
 }
 },
 {
@@ -32251,14 +34041,6 @@
 }
 },
 {
-"name": "func_80043E08",
-"size": 124,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147761672
-}
-},
-{
 "name": "func_80043E84",
 "size": 532,
 "fuzzy_match_percent": 0.0,
@@ -32267,7 +34049,7 @@
 }
 },
 {
-"name": "func_80044098",
+"name": "initLinkedEffect",
 "size": 1132,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -32275,19 +34057,11 @@
 }
 },
 {
-"name": "func_80044504",
+"name": "moveLinkedEffect",
 "size": 600,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147763460
-}
-},
-{
-"name": "func_8004482C",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764268
 }
 },
 {
@@ -32307,23 +34081,7 @@
 }
 },
 {
-"name": "func_80044E70",
-"size": 444,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147765872
-}
-},
-{
-"name": "func_8004502C",
-"size": 388,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147766316
-}
-},
-{
-"name": "func_80045744",
+"name": "getTurretAngles",
 "size": 764,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -32379,15 +34137,7 @@
 }
 },
 {
-"name": "func_80047B48",
-"size": 132,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147777352
-}
-},
-{
-"name": "func_80047BCC",
+"name": "updateAttackDamage",
 "size": 900,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -32419,27 +34169,11 @@
 }
 },
 {
-"name": "func_80048DD4",
-"size": 324,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147782100
-}
-},
-{
-"name": "func_80048F18",
+"name": "checkProjectileHit",
 "size": 1216,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147782424
-}
-},
-{
-"name": "func_80049848",
-"size": 416,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147784776
 }
 },
 {
@@ -33099,14 +34833,6 @@
 }
 },
 {
-"name": "func_8005A6A4",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147853988
-}
-},
-{
 "name": "func_8005A6BC",
 "size": 620,
 "fuzzy_match_percent": 0.0,
@@ -33120,70 +34846,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147854844
-}
-},
-{
-"name": "gsSingleF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857256
-}
-},
-{
-"name": "gsSingleFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857264
-}
-},
-{
-"name": "gsSingleG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857272
-}
-},
-{
-"name": "gsSingleGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857280
-}
-},
-{
-"name": "gsSingleFogF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857288
-}
-},
-{
-"name": "gsSingleFogFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857296
-}
-},
-{
-"name": "gsSingleFogG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857304
-}
-},
-{
-"name": "gsSingleFogGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857312
 }
 },
 {
@@ -33203,43 +34865,11 @@
 }
 },
 {
-"name": "setViewScale",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857588
-}
-},
-{
-"name": "func_8005B5A4",
-"size": 600,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857828
-}
-},
-{
-"name": "func_8005B7FC",
-"size": 584,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147858428
-}
-},
-{
 "name": "func_8005BA44",
 "size": 40,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147859012
-}
-},
-{
-"name": "func_8005BA6C",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147859052
 }
 },
 {
@@ -33267,14 +34897,6 @@
 }
 },
 {
-"name": "setViewOffset",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147866524
-}
-},
-{
 "name": "gsAxisRotation",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -33291,27 +34913,11 @@
 }
 },
 {
-"name": "func_8005EAA8",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147871400
-}
-},
-{
 "name": "gsUpdateDrawOffset",
 "size": 168,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147871412
-}
-},
-{
-"name": "func_8005EB5C",
-"size": 1232,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147871580
 }
 },
 {
@@ -33328,14 +34934,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147873180
-}
-},
-{
-"name": "GsSetView2",
-"size": 284,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147873312
 }
 },
 {
@@ -34091,7 +35689,7 @@
 }
 },
 {
-"name": "func_80068A20",
+"name": "gsTransposeMatrix",
 "size": 80,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -34539,7 +36137,7 @@
 }
 },
 {
-"name": "func_8006CB90",
+"name": "RotTrans",
 "size": 40,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -35011,14 +36609,6 @@
 }
 },
 {
-"name": "func_80073784",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147956612
-}
-},
-{
 "name": "biosHookEntryInterrupt",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -35371,51 +36961,11 @@
 }
 },
 {
-"name": "func_800791B0",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147979696
-}
-},
-{
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147983384
-}
-},
-{
-"name": "func_8007AB28",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147986216
-}
-},
-{
-"name": "func_8007B100",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147987712
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147988896
-}
-},
-{
-"name": "func_8007C1C8",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147992008
 }
 },
 {
@@ -35452,7 +37002,7 @@
 },
 {
 "name": "openSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147996204
@@ -35512,14 +37062,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2148011152
-}
-},
-{
-"name": "setSpuTransferMode",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2148011376
 }
 },
 {
@@ -35658,7 +37200,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1020,
+"total_data": 320,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -35674,7 +37216,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1020,
+"size": 320,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"auto_generated": true
+}
+},
+{
+"name": "game/data/1920.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -36304,6 +37883,46 @@
 }
 },
 {
+"name": "gamevs/horizontal_distance",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 204,
+"matched_code": 204,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 204,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "horizontalDistance",
+"size": 204,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147734880
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/horizontal_distance.c"
+}
+},
+{
 "name": "gamevs/hud_sprite",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -36760,6 +38379,46 @@
 }
 },
 {
+"name": "gamevs/opponent_distance",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 240,
+"matched_code": 240,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 240,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "opponentDistance",
+"size": 240,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147706696
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/opponent_distance.c"
+}
+},
+{
 "name": "gamevs/order",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -37104,6 +38763,46 @@
 }
 },
 {
+"name": "gamevs/sample_height",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 436,
+"matched_code": 436,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 436,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "getTerrainHeight",
+"size": 436,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147696612
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/sample_height.c"
+}
+},
+{
 "name": "gamevs/spawn",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -37408,6 +39107,46 @@
 }
 },
 {
+"name": "gamevs/trail_emitter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 372,
+"matched_code": 372,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 372,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateTrailEmitter",
+"size": 372,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147709012
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/trail_emitter.c"
+}
+},
+{
 "name": "gamevs/trails",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -37493,6 +39232,46 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/transform.c"
+}
+},
+{
+"name": "gamevs/update_shadow",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 416,
+"matched_code": 416,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 416,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateShadow",
+"size": 416,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147708596
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/update_shadow.c"
 }
 },
 {
@@ -40532,6 +42311,46 @@
 }
 },
 {
+"name": "gamevs/gs_active_buffer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsActiveBuffer",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147778204
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_active_buffer.c"
+}
+},
+{
 "name": "gamevs/gs_apply_rotation",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -41796,6 +43615,86 @@
 }
 },
 {
+"name": "gamevs/gs_init_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsInitViewScale",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147765856
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_init_scale.c"
+}
+},
+{
+"name": "gamevs/gs_light",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1232,
+"matched_code": 1232,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1232,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSetParallelLight",
+"size": 1232,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147778384
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_light.c"
+}
+},
+{
 "name": "gamevs/gs_link_model",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -41833,6 +43732,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/gs_link_model.c"
+}
+},
+{
+"name": "gamevs/gs_link_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsLinkObject",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147760792
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_link_object.c"
 }
 },
 {
@@ -42033,6 +43972,262 @@
 "gamevs"
 ],
 "source_path": "src/shared/gs_reset.c"
+}
+},
+{
+"name": "gamevs/gs_screen_transform",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 600,
+"matched_code": 600,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 600,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsGetScreenTransform",
+"size": 600,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764632
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_screen_transform.c"
+}
+},
+{
+"name": "gamevs/gs_set_offset",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setViewOffset",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147773328
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_set_offset.c"
+}
+},
+{
+"name": "gamevs/gs_set_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setViewScale",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764392
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_set_scale.c"
+}
+},
+{
+"name": "gamevs/gs_set_view2",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 284,
+"matched_code": 284,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 284,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "GsSetView2",
+"size": 284,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147780116
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_set_view2.c"
+}
+},
+{
+"name": "gamevs/gs_single",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 64,
+"matched_code": 64,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 8,
+"matched_functions": 8,
+"matched_functions_percent": 100.0,
+"complete_code": 64,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSingleF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764060
+}
+},
+{
+"name": "gsSingleFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764068
+}
+},
+{
+"name": "gsSingleG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764076
+}
+},
+{
+"name": "gsSingleGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764084
+}
+},
+{
+"name": "gsSingleFogF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764092
+}
+},
+{
+"name": "gsSingleFogFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764100
+}
+},
+{
+"name": "gsSingleFogG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764108
+}
+},
+{
+"name": "gsSingleFogGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147764116
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_single.c"
 }
 },
 {
@@ -42293,6 +44488,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/gs_view.c"
+}
+},
+{
+"name": "gamevs/gs_world_transform",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsGetWorldTransform",
+"size": 584,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147765232
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gs_world_transform.c"
 }
 },
 {
@@ -42885,6 +45120,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/sequence_delta.c"
+}
+},
+{
+"name": "gamevs/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147898812
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/sequence_hold.c"
 }
 },
 {
@@ -44304,6 +46579,46 @@
 }
 },
 {
+"name": "gamevs/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147886500
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "gamevs/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -44445,6 +46760,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "gamevs/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147903024
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -44637,6 +46992,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/spu_transfer.c"
+}
+},
+{
+"name": "gamevs/spu_transfer_mode",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSpuTransferMode",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147918180
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/spu_transfer_mode.c"
 }
 },
 {
@@ -45160,6 +47555,46 @@
 }
 },
 {
+"name": "gamevs/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147863416
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "gamevs/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -45240,6 +47675,98 @@
 }
 },
 {
+"name": "gamevs/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147894516
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "gamevs/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147890188
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "gamevs/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -45317,6 +47844,46 @@
 "gamevs"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "gamevs/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147895700
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -45843,13 +48410,13 @@
 "name": "gamevs/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 181656,
+"total_code": 173432,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 477,
+"total_functions": 448,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -46526,14 +49093,6 @@
 }
 },
 {
-"name": "func_80033FE4",
-"size": 436,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147696612
-}
-},
-{
 "name": "func_80034198",
 "size": 1240,
 "fuzzy_match_percent": 0.0,
@@ -46662,14 +49221,6 @@
 }
 },
 {
-"name": "func_80036748",
-"size": 240,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147706696
-}
-},
-{
 "name": "func_80036838",
 "size": 8,
 "fuzzy_match_percent": 0.0,
@@ -46691,22 +49242,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147707292
-}
-},
-{
-"name": "func_80036EB4",
-"size": 416,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147708596
-}
-},
-{
-"name": "func_80037054",
-"size": 372,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147709012
 }
 },
 {
@@ -46915,14 +49450,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147734536
-}
-},
-{
-"name": "func_8003D560",
-"size": 204,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147734880
 }
 },
 {
@@ -47246,14 +49773,6 @@
 }
 },
 {
-"name": "func_80043A98",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147760792
-}
-},
-{
 "name": "func_80043AB0",
 "size": 620,
 "fuzzy_match_percent": 0.0,
@@ -47267,70 +49786,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147761648
-}
-},
-{
-"name": "gsSingleF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764060
-}
-},
-{
-"name": "gsSingleFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764068
-}
-},
-{
-"name": "gsSingleG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764076
-}
-},
-{
-"name": "gsSingleGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764084
-}
-},
-{
-"name": "gsSingleFogF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764092
-}
-},
-{
-"name": "gsSingleFogFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764100
-}
-},
-{
-"name": "gsSingleFogG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764108
-}
-},
-{
-"name": "gsSingleFogGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764116
 }
 },
 {
@@ -47350,43 +49805,11 @@
 }
 },
 {
-"name": "setViewScale",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764392
-}
-},
-{
-"name": "func_80044998",
-"size": 600,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147764632
-}
-},
-{
-"name": "func_80044BF0",
-"size": 584,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147765232
-}
-},
-{
 "name": "func_80044E38",
 "size": 40,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147765816
-}
-},
-{
-"name": "func_80044E60",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147765856
 }
 },
 {
@@ -47414,14 +49837,6 @@
 }
 },
 {
-"name": "setViewOffset",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147773328
-}
-},
-{
 "name": "gsAxisRotation",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -47438,27 +49853,11 @@
 }
 },
 {
-"name": "func_80047E9C",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147778204
-}
-},
-{
 "name": "gsUpdateDrawOffset",
 "size": 168,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147778216
-}
-},
-{
-"name": "func_80047F50",
-"size": 1232,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147778384
 }
 },
 {
@@ -47475,14 +49874,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147779984
-}
-},
-{
-"name": "GsSetView2",
-"size": 284,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147780116
 }
 },
 {
@@ -48238,7 +50629,7 @@
 }
 },
 {
-"name": "func_80051E14",
+"name": "gsTransposeMatrix",
 "size": 80,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -49158,14 +51549,6 @@
 }
 },
 {
-"name": "func_8005CB78",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147863416
-}
-},
-{
 "name": "biosHookEntryInterrupt",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -49518,51 +51901,11 @@
 }
 },
 {
-"name": "func_800625A4",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147886500
-}
-},
-{
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147890188
-}
-},
-{
-"name": "func_80063F1C",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147893020
-}
-},
-{
-"name": "func_800644F4",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147894516
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147895700
-}
-},
-{
-"name": "func_800655BC",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147898812
 }
 },
 {
@@ -49599,7 +51942,7 @@
 },
 {
 "name": "openSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147903008
@@ -49662,14 +52005,6 @@
 }
 },
 {
-"name": "setSpuTransferMode",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147918180
-}
-},
-{
 "name": "testSpuEvent",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -49711,6 +52046,43 @@
 {
 "name": ".rodata",
 "size": 2444,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"auto_generated": true
+}
+},
+{
+"name": "gamevs/data/137C.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -49916,7 +52288,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1020,
+"total_data": 320,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -49932,7 +52304,7 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1020,
+"size": 320,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -52767,6 +55139,46 @@
 }
 },
 {
+"name": "stop/gs_active_buffer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsActiveBuffer",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147672884
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gs_active_buffer.c"
+}
+},
+{
 "name": "stop/gs_apply_rotation_std",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -52999,6 +55411,46 @@
 }
 },
 {
+"name": "stop/gs_light",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1232,
+"matched_code": 1232,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1232,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSetParallelLight",
+"size": 1232,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147673064
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gs_light.c"
+}
+},
+{
 "name": "stop/gs_link_model",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -53036,6 +55488,46 @@
 "stop"
 ],
 "source_path": "src/shared/gs_link_model.c"
+}
+},
+{
+"name": "stop/gs_link_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsLinkObject",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147662904
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gs_link_object.c"
 }
 },
 {
@@ -53236,6 +55728,102 @@
 "stop"
 ],
 "source_path": "src/shared/gs_reset.c"
+}
+},
+{
+"name": "stop/gs_single",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 64,
+"matched_code": 64,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 8,
+"matched_functions": 8,
+"matched_functions_percent": 100.0,
+"complete_code": 64,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSingleF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666172
+}
+},
+{
+"name": "gsSingleFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666180
+}
+},
+{
+"name": "gsSingleG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666188
+}
+},
+{
+"name": "gsSingleGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666196
+}
+},
+{
+"name": "gsSingleFogF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666204
+}
+},
+{
+"name": "gsSingleFogFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666212
+}
+},
+{
+"name": "gsSingleFogG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666220
+}
+},
+{
+"name": "gsSingleFogGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147666228
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gs_single.c"
 }
 },
 {
@@ -54216,6 +56804,46 @@
 "stop"
 ],
 "source_path": "src/shared/sequence_delta.c"
+}
+},
+{
+"name": "stop/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743400
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/sequence_hold.c"
 }
 },
 {
@@ -55483,6 +58111,46 @@
 }
 },
 {
+"name": "stop/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147715872
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "stop/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -55624,6 +58292,46 @@
 "stop"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "stop/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147747072
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -56291,6 +58999,46 @@
 }
 },
 {
+"name": "stop/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147709324
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "stop/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -56379,6 +59127,98 @@
 }
 },
 {
+"name": "stop/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147739104
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "stop/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147734776
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "stop/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -56456,6 +59296,46 @@
 "stop"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "stop/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147740288
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -56918,13 +59798,13 @@
 "name": "stop/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 66992,
+"total_code": 62096,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 309,
+"total_functions": 292,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -57561,14 +60441,6 @@
 }
 },
 {
-"name": "func_8002BC38",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147662904
-}
-},
-{
 "name": "func_8002BC50",
 "size": 620,
 "fuzzy_match_percent": 0.0,
@@ -57582,70 +60454,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147663760
-}
-},
-{
-"name": "gsSingleF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666172
-}
-},
-{
-"name": "gsSingleFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666180
-}
-},
-{
-"name": "gsSingleG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666188
-}
-},
-{
-"name": "gsSingleGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666196
-}
-},
-{
-"name": "gsSingleFogF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666204
-}
-},
-{
-"name": "gsSingleFogFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666212
-}
-},
-{
-"name": "gsSingleFogG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666220
-}
-},
-{
-"name": "gsSingleFogGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147666228
 }
 },
 {
@@ -57705,27 +60513,11 @@
 }
 },
 {
-"name": "func_8002E334",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147672884
-}
-},
-{
 "name": "gsUpdateDrawOffset",
 "size": 168,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147672896
-}
-},
-{
-"name": "func_8002E3E8",
-"size": 1232,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147673064
 }
 },
 {
@@ -58937,14 +61729,6 @@
 }
 },
 {
-"name": "func_8003718C",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147709324
-}
-},
-{
 "name": "biosHookEntryInterrupt",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -59110,14 +61894,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147715768
-}
-},
-{
-"name": "func_80038B20",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147715872
 }
 },
 {
@@ -59289,43 +62065,11 @@
 }
 },
 {
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147734776
-}
-},
-{
-"name": "func_8003E008",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147737608
-}
-},
-{
-"name": "func_8003E5E0",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147739104
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147740288
-}
-},
-{
-"name": "func_8003F6A8",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743400
 }
 },
 {
@@ -59338,7 +62082,7 @@
 },
 {
 "name": "closeSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147747056
@@ -59573,7 +62317,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1020,
+"total_data": 320,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -59589,7 +62333,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1020,
+"size": 320,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"auto_generated": true
+}
+},
+{
+"name": "stop/data/E70.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -60180,6 +62961,102 @@
 "missel"
 ],
 "source_path": "src/missel/display.c"
+}
+},
+{
+"name": "missel/font",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 936,
+"matched_code": 936,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 3,
+"matched_functions": 3,
+"matched_functions_percent": 100.0,
+"complete_code": 936,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8003F638",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743288
+}
+},
+{
+"name": "func_8003F680",
+"size": 560,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743360
+}
+},
+{
+"name": "func_8003F8B0",
+"size": 304,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743920
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/font.c"
+}
+},
+{
+"name": "missel/font_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 96,
+"matched_code": 96,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 96,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initTitleGlyphs",
+"size": 96,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743192
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/font_init.c"
 }
 },
 {
@@ -60984,6 +63861,76 @@
 "missel"
 ],
 "source_path": "src/missel/selection.c"
+}
+},
+{
+"name": "missel/text",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1688,
+"matched_code": 1688,
+"matched_code_percent": 100.0,
+"total_data": 16,
+"matched_data": 16,
+"matched_data_percent": 100.0,
+"total_functions": 4,
+"matched_functions": 4,
+"matched_functions_percent": 100.0,
+"complete_code": 1688,
+"complete_code_percent": 100.0,
+"complete_data": 16,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 16,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_80028160",
+"size": 388,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147647840
+}
+},
+{
+"name": "drawMenuDecimal",
+"size": 304,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147648228
+}
+},
+{
+"name": "drawMenuHex",
+"size": 212,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147648532
+}
+},
+{
+"name": "drawMenuButton",
+"size": 784,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147648744
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/text.c"
 }
 },
 {
@@ -64039,6 +66986,46 @@
 }
 },
 {
+"name": "missel/gs_active_buffer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsActiveBuffer",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147792552
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_active_buffer.c"
+}
+},
+{
 "name": "missel/gs_apply_rotation_std",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -65303,6 +68290,86 @@
 }
 },
 {
+"name": "missel/gs_init_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsInitViewScale",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775880
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_init_scale.c"
+}
+},
+{
+"name": "missel/gs_light",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1232,
+"matched_code": 1232,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1232,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSetParallelLight",
+"size": 1232,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147792732
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_light.c"
+}
+},
+{
 "name": "missel/gs_link_model",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -65340,6 +68407,46 @@
 "missel"
 ],
 "source_path": "src/shared/gs_link_model.c"
+}
+},
+{
+"name": "missel/gs_link_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsLinkObject",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147772240
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_link_object.c"
 }
 },
 {
@@ -65589,6 +68696,142 @@
 }
 },
 {
+"name": "missel/gs_set_view2",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 284,
+"matched_code": 284,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 284,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "GsSetView2",
+"size": 284,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147794464
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_set_view2.c"
+}
+},
+{
+"name": "missel/gs_single",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 64,
+"matched_code": 64,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 8,
+"matched_functions": 8,
+"matched_functions_percent": 100.0,
+"complete_code": 64,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSingleF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775508
+}
+},
+{
+"name": "gsSingleFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775516
+}
+},
+{
+"name": "gsSingleG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775524
+}
+},
+{
+"name": "gsSingleGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775532
+}
+},
+{
+"name": "gsSingleFogF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775540
+}
+},
+{
+"name": "gsSingleFogFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775548
+}
+},
+{
+"name": "gsSingleFogG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775556
+}
+},
+{
+"name": "gsSingleFogGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147775564
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_single.c"
+}
+},
+{
 "name": "missel/gs_sort_box",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -65800,6 +69043,46 @@
 "missel"
 ],
 "source_path": "src/shared/gs_view.c"
+}
+},
+{
+"name": "missel/gs_world_transform",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsGetWorldTransform",
+"size": 584,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147794748
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gs_world_transform.c"
 }
 },
 {
@@ -66603,6 +69886,102 @@
 }
 },
 {
+"name": "missel/sequence_fade",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 496,
+"matched_code": 496,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 3,
+"matched_functions": 3,
+"matched_functions_percent": 100.0,
+"complete_code": 496,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "fadeSequence",
+"size": 128,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910340
+}
+},
+{
+"name": "fadeSequenceTrack",
+"size": 164,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910468
+}
+},
+{
+"name": "setupTrackFade",
+"size": 204,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910632
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/sequence_fade.c"
+}
+},
+{
+"name": "missel/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910036
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/sequence_hold.c"
+}
+},
+{
 "name": "missel/sequence_mode",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -66731,6 +70110,70 @@
 }
 },
 {
+"name": "missel/sequence_playback",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 548,
+"matched_code": 548,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 4,
+"matched_functions": 4,
+"matched_functions_percent": 100.0,
+"complete_code": 548,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSequencePlayback",
+"size": 56,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910836
+}
+},
+{
+"name": "setSequenceTrackPlayback",
+"size": 56,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910892
+}
+},
+{
+"name": "restartSequenceTrack",
+"size": 188,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910948
+}
+},
+{
+"name": "setTrackPlayback",
+"size": 248,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147911136
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/sequence_playback.c"
+}
+},
+{
 "name": "missel/sequence_reset",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -66824,6 +70267,46 @@
 "missel"
 ],
 "source_path": "src/shared/sequence_rewind.c"
+}
+},
+{
+"name": "missel/sequence_stop",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 16,
+"matched_code": 16,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 16,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "clearSequenceState",
+"size": 16,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147910324
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/sequence_stop.c"
 }
 },
 {
@@ -67931,6 +71414,46 @@
 }
 },
 {
+"name": "missel/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147911384
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "missel/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -68072,6 +71595,46 @@
 "missel"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "missel/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147918380
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -68264,6 +71827,46 @@
 "missel"
 ],
 "source_path": "src/shared/spu_transfer.c"
+}
+},
+{
+"name": "missel/spu_transfer_mode",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSpuTransferMode",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147933536
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/spu_transfer_mode.c"
 }
 },
 {
@@ -68787,6 +72390,46 @@
 }
 },
 {
+"name": "missel/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147874604
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "missel/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -68824,6 +72467,98 @@
 "missel"
 ],
 "source_path": "src/shared/tempo_step.c"
+}
+},
+{
+"name": "missel/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147905740
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "missel/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147901412
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/track_control.c"
 }
 },
 {
@@ -68904,6 +72639,46 @@
 "missel"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "missel/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147906924
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -69366,13 +73141,13 @@
 "name": "missel/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 176128,
+"total_code": 166416,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 582,
+"total_functions": 545,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -69566,38 +73341,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147647648
-}
-},
-{
-"name": "func_80028160",
-"size": 388,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147647840
-}
-},
-{
-"name": "func_800282E4",
-"size": 304,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147648228
-}
-},
-{
-"name": "func_80028414",
-"size": 212,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147648532
-}
-},
-{
-"name": "func_800284E8",
-"size": 784,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147648744
 }
 },
 {
@@ -70889,38 +74632,6 @@
 }
 },
 {
-"name": "func_8003F5D8",
-"size": 96,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743192
-}
-},
-{
-"name": "func_8003F638",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743288
-}
-},
-{
-"name": "func_8003F680",
-"size": 560,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743360
-}
-},
-{
-"name": "func_8003F8B0",
-"size": 304,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743920
-}
-},
-{
 "name": "func_8003F9E0",
 "size": 172,
 "fuzzy_match_percent": 0.0,
@@ -71521,14 +75232,6 @@
 }
 },
 {
-"name": "func_80046750",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147772240
-}
-},
-{
 "name": "func_80046768",
 "size": 620,
 "fuzzy_match_percent": 0.0,
@@ -71545,70 +75248,6 @@
 }
 },
 {
-"name": "gsSingleF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775508
-}
-},
-{
-"name": "gsSingleFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775516
-}
-},
-{
-"name": "gsSingleG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775524
-}
-},
-{
-"name": "gsSingleGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775532
-}
-},
-{
-"name": "gsSingleFogF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775540
-}
-},
-{
-"name": "gsSingleFogFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775548
-}
-},
-{
-"name": "gsSingleFogG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775556
-}
-},
-{
-"name": "gsSingleFogGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775564
-}
-},
-{
 "name": "gsUpdateDrawEnv",
 "size": 148,
 "fuzzy_match_percent": 0.0,
@@ -71622,14 +75261,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147775720
-}
-},
-{
-"name": "func_80047588",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147775880
 }
 },
 {
@@ -71697,27 +75328,11 @@
 }
 },
 {
-"name": "func_8004B6A8",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147792552
-}
-},
-{
 "name": "gsUpdateDrawOffset",
 "size": 168,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147792564
-}
-},
-{
-"name": "func_8004B75C",
-"size": 1232,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147792732
 }
 },
 {
@@ -71734,22 +75349,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147794332
-}
-},
-{
-"name": "func_8004BE20",
-"size": 284,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147794464
-}
-},
-{
-"name": "func_8004BF3C",
-"size": 584,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147794748
 }
 },
 {
@@ -72497,7 +76096,7 @@
 }
 },
 {
-"name": "func_80054E60",
+"name": "gsTransposeMatrix",
 "size": 80,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -73409,14 +77008,6 @@
 }
 },
 {
-"name": "func_8005F72C",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147874604
-}
-},
-{
 "name": "biosHookEntryInterrupt",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -73825,115 +77416,11 @@
 }
 },
 {
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147901412
-}
-},
-{
-"name": "func_80066AF4",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147904244
-}
-},
-{
-"name": "func_800670CC",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147905740
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147906924
-}
-},
-{
-"name": "func_80068194",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910036
-}
-},
-{
-"name": "func_800682B4",
-"size": 16,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910324
-}
-},
-{
-"name": "func_800682C4",
-"size": 128,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910340
-}
-},
-{
-"name": "func_80068344",
-"size": 164,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910468
-}
-},
-{
-"name": "func_800683E8",
-"size": 204,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910632
-}
-},
-{
-"name": "func_800684B4",
-"size": 56,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910836
-}
-},
-{
-"name": "func_800684EC",
-"size": 56,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910892
-}
-},
-{
-"name": "func_80068524",
-"size": 188,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147910948
-}
-},
-{
-"name": "func_800685E0",
-"size": 248,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147911136
-}
-},
-{
-"name": "func_800686D8",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147911384
 }
 },
 {
@@ -73970,7 +77457,7 @@
 },
 {
 "name": "closeSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147918364
@@ -74031,14 +77518,6 @@
 "metadata": {
 "virtual_address": 2147933312
 }
-},
-{
-"name": "setSpuTransferMode",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147933536
-}
 }
 ],
 "metadata": {
@@ -74057,7 +77536,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 7184,
+"total_data": 96,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -74073,7 +77552,7 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 7184,
+"size": 96,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -74205,7 +77684,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1116,
+"total_data": 416,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -74221,7 +77700,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1116,
+"size": 416,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"auto_generated": true
+}
+},
+{
+"name": "missel/data/2B7C.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -74296,6 +77812,43 @@
 {
 "name": ".bss",
 "size": 276112,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"auto_generated": true
+}
+},
+{
+"name": "missel/data/70.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 7072,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 7072,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -77281,6 +80834,46 @@
 }
 },
 {
+"name": "tittle/gs_active_buffer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 12,
+"matched_code": 12,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 12,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsActiveBuffer",
+"size": 12,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147731940
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gs_active_buffer.c"
+}
+},
+{
 "name": "tittle/gs_apply_rotation_std",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -77513,6 +81106,46 @@
 }
 },
 {
+"name": "tittle/gs_light",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1232,
+"matched_code": 1232,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1232,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSetParallelLight",
+"size": 1232,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147732120
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gs_light.c"
+}
+},
+{
 "name": "tittle/gs_link_model",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -77550,6 +81183,46 @@
 "tittle"
 ],
 "source_path": "src/shared/gs_link_model.c"
+}
+},
+{
+"name": "tittle/gs_link_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 24,
+"matched_code": 24,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 24,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsLinkObject",
+"size": 24,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147721960
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gs_link_object.c"
 }
 },
 {
@@ -77750,6 +81423,102 @@
 "tittle"
 ],
 "source_path": "src/shared/gs_reset.c"
+}
+},
+{
+"name": "tittle/gs_single",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 64,
+"matched_code": 64,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 8,
+"matched_functions": 8,
+"matched_functions_percent": 100.0,
+"complete_code": 64,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gsSingleF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725228
+}
+},
+{
+"name": "gsSingleFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725236
+}
+},
+{
+"name": "gsSingleG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725244
+}
+},
+{
+"name": "gsSingleGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725252
+}
+},
+{
+"name": "gsSingleFogF3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725260
+}
+},
+{
+"name": "gsSingleFogFT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725268
+}
+},
+{
+"name": "gsSingleFogG3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725276
+}
+},
+{
+"name": "gsSingleFogGT3",
+"size": 8,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725284
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gs_single.c"
 }
 },
 {
@@ -78813,6 +82582,46 @@
 }
 },
 {
+"name": "tittle/sequence_hold",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 20,
+"matched_code": 20,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 20,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "enableSequenceHold",
+"size": 20,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147803940
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/sequence_hold.c"
+}
+},
+{
 "name": "tittle/sequence_mode",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -78941,6 +82750,70 @@
 }
 },
 {
+"name": "tittle/sequence_playback",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 548,
+"matched_code": 548,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 4,
+"matched_functions": 4,
+"matched_functions_percent": 100.0,
+"complete_code": 548,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSequencePlayback",
+"size": 56,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804244
+}
+},
+{
+"name": "setSequenceTrackPlayback",
+"size": 56,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804300
+}
+},
+{
+"name": "restartSequenceTrack",
+"size": 188,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804356
+}
+},
+{
+"name": "setTrackPlayback",
+"size": 248,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804544
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/sequence_playback.c"
+}
+},
+{
 "name": "tittle/sequence_reset",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -79034,6 +82907,46 @@
 "tittle"
 ],
 "source_path": "src/shared/sequence_rewind.c"
+}
+},
+{
+"name": "tittle/sequence_stop",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 16,
+"matched_code": 16,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 16,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "clearSequenceState",
+"size": 16,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804228
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/sequence_stop.c"
 }
 },
 {
@@ -80141,6 +84054,46 @@
 }
 },
 {
+"name": "tittle/spu_input_volume",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setInputVolume",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147804792
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/spu_input_volume.c"
+}
+},
+{
 "name": "tittle/spu_manual",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -80282,6 +84235,46 @@
 "tittle"
 ],
 "source_path": "src/shared/spu_registers.c"
+}
+},
+{
+"name": "tittle/spu_reset_dma",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 144,
+"matched_code": 144,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 144,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "resetSpuDma",
+"size": 144,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147811560
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/spu_reset_dma.c"
 }
 },
 {
@@ -80474,6 +84467,46 @@
 "tittle"
 ],
 "source_path": "src/shared/spu_transfer.c"
+}
+},
+{
+"name": "tittle/spu_transfer_mode",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "setSpuTransferMode",
+"size": 84,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147826956
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/spu_transfer_mode.c"
 }
 },
 {
@@ -80997,6 +85030,46 @@
 }
 },
 {
+"name": "tittle/stream_transfer",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 432,
+"matched_code": 432,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 432,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runStreamDma",
+"size": 432,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147768380
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/stream_transfer.c"
+}
+},
+{
 "name": "tittle/tempo_step",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -81085,6 +85158,98 @@
 }
 },
 {
+"name": "tittle/tone_parameter",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1016,
+"matched_code": 1016,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1016,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "applyToneParameter",
+"size": 1016,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147799644
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/tone_parameter.c"
+}
+},
+{
+"name": "tittle/track_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 752,
+"matched_code": 752,
+"matched_code_percent": 100.0,
+"total_data": 488,
+"matched_data": 488,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 752,
+"complete_code_percent": 100.0,
+"complete_data": 488,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 488,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "handleSequenceControl",
+"size": 752,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147795316
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/track_control.c"
+}
+},
+{
 "name": "tittle/track_delta",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -81162,6 +85327,46 @@
 "tittle"
 ],
 "source_path": "src/shared/track_event.c"
+}
+},
+{
+"name": "tittle/track_meta",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "handleSequenceMeta",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147800828
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/track_meta.c"
 }
 },
 {
@@ -81794,6 +85999,366 @@
 "tittle"
 ],
 "source_path": "src/tittle/animation.c"
+}
+},
+{
+"name": "tittle/binding_defaults",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 564,
+"matched_code": 564,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 564,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_80024E3C",
+"size": 564,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147634748
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_defaults.c"
+}
+},
+{
+"name": "tittle/binding_icons",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 580,
+"matched_code": 580,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 580,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawTitleBindings",
+"size": 580,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147668956
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_icons.c"
+}
+},
+{
+"name": "tittle/binding_icons_alt",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 404,
+"matched_code": 404,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 404,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawTitleBindingsAlt",
+"size": 404,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147674132
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_icons_alt.c"
+}
+},
+{
+"name": "tittle/binding_remap",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 932,
+"matched_code": 932,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 932,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "remapTitleBinding",
+"size": 932,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147664816
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_remap.c"
+}
+},
+{
+"name": "tittle/binding_remap_alt",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 884,
+"matched_code": 884,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 884,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "remapTitleBindingAlt",
+"size": 884,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147670060
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_remap_alt.c"
+}
+},
+{
+"name": "tittle/binding_swap",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 428,
+"matched_code": 428,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 428,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002D680",
+"size": 428,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147669632
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/binding_swap.c"
+}
+},
+{
+"name": "tittle/bindings",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1088,
+"matched_code": 1088,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1088,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateTitleBindings",
+"size": 1088,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147665748
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/bindings.c"
+}
+},
+{
+"name": "tittle/bindings_alt",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1032,
+"matched_code": 1032,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1032,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateTitleBindingsAlt",
+"size": 1032,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147671952
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/bindings_alt.c"
+}
+},
+{
+"name": "tittle/buttons",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 784,
+"matched_code": 784,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 784,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawMenuButton",
+"size": 784,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147692472
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/buttons.c"
 }
 },
 {
@@ -83481,6 +88046,54 @@
 }
 },
 {
+"name": "tittle/text",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 712,
+"matched_code": 712,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 712,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_80032BF8",
+"size": 408,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147691512
+}
+},
+{
+"name": "drawMenuDecimal",
+"size": 304,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147691920
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/tittle/text.c"
+}
+},
+{
 "name": "tittle/title_object",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -83564,13 +88177,13 @@
 "name": "tittle/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 91576,
+"total_code": 78624,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 376,
+"total_functions": 342,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -83636,14 +88249,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147634560
-}
-},
-{
-"name": "func_80024E3C",
-"size": 564,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147634748
 }
 },
 {
@@ -83743,62 +88348,6 @@
 }
 },
 {
-"name": "func_8002C3B0",
-"size": 932,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147664816
-}
-},
-{
-"name": "func_8002C754",
-"size": 1088,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147665748
-}
-},
-{
-"name": "func_8002D3DC",
-"size": 580,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147668956
-}
-},
-{
-"name": "func_8002D680",
-"size": 428,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147669632
-}
-},
-{
-"name": "func_8002D82C",
-"size": 884,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147670060
-}
-},
-{
-"name": "func_8002DF90",
-"size": 1032,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147671952
-}
-},
-{
-"name": "func_8002E814",
-"size": 404,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147674132
-}
-},
-{
 "name": "func_8002EA08",
 "size": 208,
 "fuzzy_match_percent": 0.0,
@@ -83895,35 +88444,11 @@
 }
 },
 {
-"name": "func_80032BF8",
-"size": 408,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147691512
-}
-},
-{
-"name": "func_80032D90",
-"size": 304,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147691920
-}
-},
-{
 "name": "func_80032EC0",
 "size": 248,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147692224
-}
-},
-{
-"name": "func_80032FB8",
-"size": 784,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147692472
 }
 },
 {
@@ -84615,14 +89140,6 @@
 }
 },
 {
-"name": "func_8003A2E8",
-"size": 24,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147721960
-}
-},
-{
 "name": "func_8003A300",
 "size": 620,
 "fuzzy_match_percent": 0.0,
@@ -84636,70 +89153,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147722816
-}
-},
-{
-"name": "gsSingleF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725228
-}
-},
-{
-"name": "gsSingleFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725236
-}
-},
-{
-"name": "gsSingleG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725244
-}
-},
-{
-"name": "gsSingleGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725252
-}
-},
-{
-"name": "gsSingleFogF3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725260
-}
-},
-{
-"name": "gsSingleFogFT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725268
-}
-},
-{
-"name": "gsSingleFogG3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725276
-}
-},
-{
-"name": "gsSingleFogGT3",
-"size": 8,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725284
 }
 },
 {
@@ -84759,27 +89212,11 @@
 }
 },
 {
-"name": "func_8003C9E4",
-"size": 12,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147731940
-}
-},
-{
 "name": "gsUpdateDrawOffset",
 "size": 168,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147731952
-}
-},
-{
-"name": "func_8003CA98",
-"size": 1232,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147732120
 }
 },
 {
@@ -85991,14 +90428,6 @@
 }
 },
 {
-"name": "func_8004583C",
-"size": 432,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147768380
-}
-},
-{
 "name": "biosHookEntryInterrupt",
 "size": 12,
 "fuzzy_match_percent": 0.0,
@@ -86399,91 +90828,11 @@
 }
 },
 {
-"name": "handleSequenceControl",
-"size": 752,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147795316
-}
-},
-{
-"name": "func_8004CC84",
+"name": "applySequenceParameter",
 "size": 1496,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147798148
-}
-},
-{
-"name": "func_8004D25C",
-"size": 1016,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147799644
-}
-},
-{
-"name": "handleSequenceMeta",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147800828
-}
-},
-{
-"name": "func_8004E324",
-"size": 20,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147803940
-}
-},
-{
-"name": "func_8004E444",
-"size": 16,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804228
-}
-},
-{
-"name": "func_8004E454",
-"size": 56,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804244
-}
-},
-{
-"name": "func_8004E48C",
-"size": 56,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804300
-}
-},
-{
-"name": "func_8004E4C4",
-"size": 188,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804356
-}
-},
-{
-"name": "func_8004E580",
-"size": 248,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804544
-}
-},
-{
-"name": "func_8004E678",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147804792
 }
 },
 {
@@ -86520,7 +90869,7 @@
 },
 {
 "name": "closeSpuEvent",
-"size": 160,
+"size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147811544
@@ -86581,14 +90930,6 @@
 "metadata": {
 "virtual_address": 2147826492
 }
-},
-{
-"name": "setSpuTransferMode",
-"size": 84,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147826956
-}
 }
 ],
 "metadata": {
@@ -86624,6 +90965,43 @@
 {
 "name": ".rodata",
 "size": 680,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"auto_generated": true
+}
+},
+{
+"name": "tittle/data/1154.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 120,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 120,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -86829,7 +91207,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 1116,
+"total_data": 416,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -86845,7 +91223,7 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 1116,
+"size": 416,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -86941,20 +91319,20 @@
 "name": "main",
 "measures": {
 "total_code": 24428,
-"matched_code": 20836,
+"matched_code": 21268,
 "total_data": 42188,
 "matched_data": 11416,
 "total_functions": 123,
-"matched_functions": 101,
-"complete_code": 20836,
+"matched_functions": 102,
+"complete_code": 21268,
 "complete_data": 11416,
-"total_units": 54,
-"complete_units": 46,
-"fuzzy_match_percent": 85.29556246929752,
-"matched_code_percent": 85.29556246929752,
+"total_units": 55,
+"complete_units": 47,
+"fuzzy_match_percent": 87.0640248894711,
+"matched_code_percent": 87.0640248894711,
 "matched_data_percent": 27.059827439082202,
-"matched_functions_percent": 82.11382113821138,
-"complete_code_percent": 85.29556246929752,
+"matched_functions_percent": 82.92682926829268,
+"complete_code_percent": 87.0640248894711,
 "complete_data_percent": 27.059827439082202
 }
 },
@@ -86962,154 +91340,154 @@
 "id": "loader",
 "name": "loader",
 "measures": {
-"total_code": 134652,
-"matched_code": 65648,
+"total_code": 134648,
+"matched_code": 69292,
 "total_data": 177240,
-"matched_data": 11404,
-"total_functions": 588,
-"matched_functions": 319,
-"complete_code": 65648,
-"complete_data": 11404,
-"total_units": 146,
-"complete_units": 138,
-"fuzzy_match_percent": 48.75382467397439,
-"matched_code_percent": 48.75382467397439,
-"matched_data_percent": 6.43421349582487,
-"matched_functions_percent": 54.25170068027211,
-"complete_code_percent": 48.75382467397439,
-"complete_data_percent": 6.43421349582487
+"matched_data": 11984,
+"total_functions": 589,
+"matched_functions": 327,
+"complete_code": 69292,
+"complete_data": 11984,
+"total_units": 155,
+"complete_units": 146,
+"fuzzy_match_percent": 51.46158873507219,
+"matched_code_percent": 51.46158873507219,
+"matched_data_percent": 6.7614533965244865,
+"matched_functions_percent": 55.51782682512734,
+"complete_code_percent": 51.46158873507219,
+"complete_data_percent": 6.7614533965244865
 }
 },
 {
 "id": "movie",
 "name": "movie",
 "measures": {
-"total_code": 87712,
-"matched_code": 54016,
+"total_code": 87708,
+"matched_code": 57576,
 "total_data": 510604,
-"matched_data": 4260,
-"total_functions": 382,
-"matched_functions": 285,
-"complete_code": 54016,
-"complete_data": 4260,
-"total_units": 122,
-"complete_units": 115,
-"fuzzy_match_percent": 61.583363735862825,
-"matched_code_percent": 61.583363735862825,
-"matched_data_percent": 0.8343060375555225,
-"matched_functions_percent": 74.60732984293193,
-"complete_code_percent": 61.583363735862825,
-"complete_data_percent": 0.8343060375555225
+"matched_data": 4840,
+"total_functions": 383,
+"matched_functions": 292,
+"complete_code": 57576,
+"complete_data": 4840,
+"total_units": 130,
+"complete_units": 122,
+"fuzzy_match_percent": 65.64509508824736,
+"matched_code_percent": 65.64509508824736,
+"matched_data_percent": 0.9478970004151945,
+"matched_functions_percent": 76.2402088772846,
+"complete_code_percent": 65.64509508824736,
+"complete_data_percent": 0.9478970004151945
 }
 },
 {
 "id": "game",
 "name": "game",
 "measures": {
-"total_code": 378152,
-"matched_code": 114488,
+"total_code": 378148,
+"matched_code": 126232,
 "total_data": 502360,
-"matched_data": 4932,
-"total_functions": 1104,
-"matched_functions": 497,
-"complete_code": 114488,
-"complete_data": 4932,
-"total_units": 239,
-"complete_units": 231,
-"fuzzy_match_percent": 30.27565634982758,
-"matched_code_percent": 30.27565634982758,
-"matched_data_percent": 0.9817660641770841,
-"matched_functions_percent": 45.018115942028984,
-"complete_code_percent": 30.27565634982758,
-"complete_data_percent": 0.9817660641770841
+"matched_data": 5512,
+"total_functions": 1105,
+"matched_functions": 536,
+"complete_code": 126232,
+"complete_data": 5512,
+"total_units": 268,
+"complete_units": 259,
+"fuzzy_match_percent": 33.38163893502015,
+"matched_code_percent": 33.38163893502015,
+"matched_data_percent": 1.097221116330918,
+"matched_functions_percent": 48.50678733031674,
+"complete_code_percent": 33.38163893502015,
+"complete_data_percent": 1.097221116330918
 }
 },
 {
 "id": "gamevs",
 "name": "gamevs",
 "measures": {
-"total_code": 286400,
-"matched_code": 104744,
+"total_code": 286396,
+"matched_code": 112964,
 "total_data": 516608,
-"matched_data": 4932,
-"total_functions": 929,
-"matched_functions": 452,
-"complete_code": 104744,
-"complete_data": 4932,
-"total_units": 208,
-"complete_units": 200,
-"fuzzy_match_percent": 36.572625698324025,
-"matched_code_percent": 36.572625698324025,
-"matched_data_percent": 0.9546890485629336,
-"matched_functions_percent": 48.65446716899892,
-"complete_code_percent": 36.572625698324025,
-"complete_data_percent": 0.9546890485629336
+"matched_data": 5512,
+"total_functions": 930,
+"matched_functions": 482,
+"complete_code": 112964,
+"complete_data": 5512,
+"total_units": 232,
+"complete_units": 223,
+"fuzzy_match_percent": 39.4432883140826,
+"matched_code_percent": 39.4432883140826,
+"matched_data_percent": 1.0669598612487612,
+"matched_functions_percent": 51.82795698924731,
+"complete_code_percent": 39.4432883140826,
+"complete_data_percent": 1.0669598612487612
 }
 },
 {
 "id": "stop",
 "name": "stop",
 "measures": {
-"total_code": 131536,
-"matched_code": 64544,
+"total_code": 131532,
+"matched_code": 69436,
 "total_data": 302516,
-"matched_data": 4748,
-"total_functions": 633,
-"matched_functions": 324,
-"complete_code": 64544,
-"complete_data": 4748,
-"total_units": 143,
-"complete_units": 136,
-"fuzzy_match_percent": 49.0694562705267,
-"matched_code_percent": 49.0694562705267,
-"matched_data_percent": 1.5695037617845007,
-"matched_functions_percent": 51.18483412322275,
-"complete_code_percent": 49.0694562705267,
-"complete_data_percent": 1.5695037617845007
+"matched_data": 5328,
+"total_functions": 634,
+"matched_functions": 342,
+"complete_code": 69436,
+"complete_data": 5328,
+"total_units": 155,
+"complete_units": 147,
+"fuzzy_match_percent": 52.7901955417693,
+"matched_code_percent": 52.7901955417693,
+"matched_data_percent": 1.7612291581271735,
+"matched_functions_percent": 53.943217665615144,
+"complete_code_percent": 52.7901955417693,
+"complete_data_percent": 1.7612291581271735
 }
 },
 {
 "id": "missel",
 "name": "missel",
 "measures": {
-"total_code": 295512,
-"matched_code": 119384,
+"total_code": 295508,
+"matched_code": 129092,
 "total_data": 401904,
-"matched_data": 5040,
-"total_functions": 1076,
-"matched_functions": 494,
-"complete_code": 119384,
-"complete_data": 5040,
-"total_units": 190,
-"complete_units": 179,
-"fuzzy_match_percent": 40.39903624895097,
-"matched_code_percent": 40.39903624895097,
-"matched_data_percent": 1.254030813328556,
-"matched_functions_percent": 45.910780669144984,
-"complete_code_percent": 40.39903624895097,
-"complete_data_percent": 1.254030813328556
+"matched_data": 5636,
+"total_functions": 1077,
+"matched_functions": 532,
+"complete_code": 129092,
+"complete_data": 5636,
+"total_units": 213,
+"complete_units": 200,
+"fuzzy_match_percent": 43.68477333946966,
+"matched_code_percent": 43.68477333946966,
+"matched_data_percent": 1.402324933317409,
+"matched_functions_percent": 49.396471680594246,
+"complete_code_percent": 43.68477333946966,
+"complete_data_percent": 1.402324933317409
 }
 },
 {
 "id": "tittle",
 "name": "tittle",
 "measures": {
-"total_code": 195472,
-"matched_code": 103896,
+"total_code": 195468,
+"matched_code": 116844,
 "total_data": 996852,
-"matched_data": 4868,
-"total_functions": 806,
-"matched_functions": 430,
-"complete_code": 103896,
-"complete_data": 4868,
-"total_units": 187,
-"complete_units": 177,
-"fuzzy_match_percent": 53.15134648440697,
-"matched_code_percent": 53.15134648440697,
-"matched_data_percent": 0.48833728577562163,
-"matched_functions_percent": 53.349875930521094,
-"complete_code_percent": 53.15134648440697,
-"complete_data_percent": 0.48833728577562163
+"matched_data": 5448,
+"total_functions": 807,
+"matched_functions": 465,
+"complete_code": 116844,
+"complete_data": 5448,
+"total_units": 212,
+"complete_units": 201,
+"fuzzy_match_percent": 59.77653631284916,
+"matched_code_percent": 59.77653631284916,
+"matched_data_percent": 0.5465204463651575,
+"matched_functions_percent": 57.62081784386617,
+"complete_code_percent": 59.77653631284916,
+"complete_data_percent": 0.5465204463651575
 }
 }
 ]

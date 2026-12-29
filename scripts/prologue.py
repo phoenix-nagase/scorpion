@@ -18,24 +18,17 @@ ENTRY = re.compile(
 )
 
 
-# A straight-line frame may have the return-address save after a saved
-# register and its incoming argument copy. Move only the independent store.
+# Straight-line frames may also have a copy between register saves.
 STRAIGHT = re.compile(
     r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n"
     r"\tsubu\t\$sp,\$sp,(?P<size>\d{1,5})\n)"
-    r"(?P<body>\tsw\t\$(?P<reg>1[6-9]|2[0-3]),(?P<low>\d{1,5})\(\$sp\)\n"
-    r"\tmove\t\$(?P=reg),\$[4-7]\n)"
-    r"(?P<ra>\tsw\t\$31,(?P<high>\d{1,5})\(\$sp\)\n)"
+    rf"(?P<before>(?:{SAVE})+)"
+    r"(?P<copy>\tmove\t\$(?P<dest>1[6-9]|2[0-3]),\$[4-7]\n)"
+    rf"(?P<after>(?:{SAVE})+)"
 )
 
 
 def prepare(text):
-    def order_saves(match):
-        size, low, high = (int(match[k]) for k in ('size', 'low', 'high'))
-        if size % 8 or low % 4 or high % 4 or not low < high < size <= 32767:
-            return match[0]
-        return match['head'] + match['ra'] + match['body']
-
     def schedule(match):
         size = int(match['size'])
         if size > 32767 or size % 8:
@@ -43,6 +36,8 @@ def prepare(text):
         saves = {}
         regs = set()
         for group in ('before', 'after', 'slot'):
+            if group not in match.re.groupindex:
+                continue
             for line in match[group].splitlines(True):
                 reg, offset = re.findall(r'\d+', line)
                 offset = int(offset)
@@ -53,9 +48,9 @@ def prepare(text):
             if match['dest'] not in regs:
                 return match[0]
         ordered = ''.join(saves[k] for k in sorted(saves, reverse=True))
-        return match['head'] + ordered + match['branch'] + match['copy']
+        return match['head'] + ordered + match.groupdict().get('branch', '') + match['copy']
 
-    return ENTRY.sub(schedule, STRAIGHT.sub(order_saves, text))
+    return ENTRY.sub(schedule, STRAIGHT.sub(schedule, text))
 
 
 if __name__ == "__main__":
