@@ -3,6 +3,8 @@
 #include <stdio.h>
 
 #include "../src/game/controls.c"
+#include "../src/game/release.c"
+#include "../src/shared/multiply.c"
 #include "../src/game/view.c"
 #include "../src/game/wait.c"
 
@@ -129,6 +131,15 @@ static void test_targeting(void) {
     assert(!isTargetSaturated(1));
     objects[63].target = 1;
     assert(isTargetSaturated(1));
+    objects[63].index = 63;
+    objects[63].parent = 1;
+    objects[1].child = 63;
+    objects[1].count = 1;
+    releaseLinkedObject(&objects[63]);
+    assert(objects[1].child == -1 && !objects[1].count);
+    assert(!objects[63].active && objects[63].target == -1 && objects[63].health == -1);
+    releaseLinkedObject(&objects[63]);
+    assert(!objects[1].count);
     startGunBurst(&player);
     assert(player.burst == 4);
     e.firstFrame = 3;
@@ -208,6 +219,10 @@ static void test_mission(void) {
 }
 
 int main(void) {
+    assert(multiplyQ12(4097, 1) == 1);
+    assert(multiplyQ12(-4097, 1) == -1);
+    assert(multiplyQ12(3, -1365) == 0);
+    assert(multiplyQ12(-2048, -4096) == 2048);
     test_speed();
     test_mission();
     test_targeting();

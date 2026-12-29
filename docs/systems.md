@@ -98,10 +98,10 @@ mixing coefficients. The callback copies eight result bytes on status
 as an int. Revisit the byte-sized SDK callback prototype when matching
 the registration site.
 
-The decompressor and texture upload remain in assembly. For the fixed
-point multiply at GAME 0x800313C8, the tested assembler modes emitted
-two fewer no-ops after the product read. Check instruction scheduling
-before changing the arithmetic.
+The decompressor and texture upload remain in assembly. GAME and GAMEVS
+share a Q12 multiply that truncates toward zero. Its signed C arithmetic
+assumes the product and its magnitude fit in a 32-bit signed integer.
+The target reads only the low word of the product.
 
 ## Campaign saves and menu rendering
 
@@ -140,7 +140,10 @@ GAME reads the controller at 0x80031BF0. For a digital pad (0x41) or
 neGcon (0x23), it inverts the two button bytes, then keeps the newly
 pressed bits with `(current ^ previous) & current`. In neGcon mode a
 value above 184 in byte 7 also sets bit 2. A mismatched pad clears the
-button word. The GAMEVS reader still differs in store order.
+button word. GAMEVS packs port one in the low half and port two in
+the high half before computing new presses. When a neGcon is connected
+with neGcon mode disabled, GAMEVS writes the low byte of the address
+of `gTwistCenters` (0x84) to byte 4 of the corresponding pad buffer.
 
 The GAME view toggle alternates between two states. GAMEVS adds a search
 for active objects other than type 2, scanning through slot 64 inclusive.
@@ -160,7 +163,11 @@ speed, targeting, waits, firing, ordering, effects, campaign unlocks,
 object placement and TIM/TMD resource headers. These checks use
 no disc data. Use `make report` to check the linked PS-X images separately.
 Velocity calculation remains open because the compiler replaces division
-by 360 with multiplication. Object release still differs in register use.
+by 360 with multiplication.
+
+Both programs clear a target's child link only if it still points to the
+object being released. They decrement the active parent's nonzero count,
+clear the object's active flag and set its target and health to -1.
 
 ## Timing and shared drivers
 

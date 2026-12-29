@@ -113,7 +113,8 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := game/flash gamevs/glow game/speed game/order \
+O1_UNITS := game/release shared/multiply gamevs/release gamevs/controls \
+            game/flash gamevs/glow game/speed game/order \
             game/bonus game/unlock game/threat game/count \
             gamevs/spawn game/reset \
             game/view game/gun gamevs/view gamevs/gun \
@@ -126,7 +127,8 @@ O1_UNITS := game/flash gamevs/glow game/speed game/order \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/flash gamevs/glow game/speed game/order game/bonus game/unlock game/threat game/count gamevs/spawn game/reset
+SCHEDULED_UNITS := game/release gamevs/release gamevs/controls shared/multiply \
+                   game/flash gamevs/glow game/speed game/order game/bonus game/unlock game/threat game/count gamevs/spawn game/reset
 $(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2

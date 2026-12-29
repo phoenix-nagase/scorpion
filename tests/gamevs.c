@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include "types.h"
 
+#include "../src/gamevs/controls.c"
+#include "../src/gamevs/release.c"
 #include "../src/gamevs/view.c"
 #include "../src/gamevs/order.c"
 #include "../src/gamevs/flash.c"
@@ -17,7 +19,35 @@ int gViewMode, gTargetView, gViewedObject;
 VersusFlightObject *gFlightObjects[65];
 static VersusFlightObject objects[65];
 
+u8 gFlightPad[16] = {0, 0x41, 0xff, 0xfe};
+u8 gSecondFlightPad[16] = {0, 0x41, 0xff, 0xfd};
+u8 gTwistCenters;
+int gUseNegcon, gSecondUseNegcon, gFlightButtons, gPreviousButtons, gPressedButtons;
+
+static void test_controls(void) {
+    readFlightControls();
+    assert(gFlightButtons == 0x20001 && gPressedButtons == 0x20001);
+    readFlightControls();
+    assert(!gPressedButtons);
+    gFlightPad[1] = gSecondFlightPad[1] = 0x23;
+    u8 fallback = (u8)(unsigned long)&gTwistCenters;
+    gTwistCenters = fallback ^ 0xff;
+    gFlightPad[4] = gSecondFlightPad[4] = gTwistCenters;
+    readFlightControls();
+    assert(!gFlightButtons && !gPressedButtons);
+    assert(gFlightPad[4] == fallback && gSecondFlightPad[4] == fallback);
+    gUseNegcon = gSecondUseNegcon = 1;
+    gFlightPad[7] = 184;
+    gSecondFlightPad[7] = 185;
+    readFlightControls();
+    assert(gPressedButtons == 0x60001);
+    gFlightPad[7]++;
+    readFlightControls();
+    assert(gFlightButtons == 0x60005 && gPressedButtons == 4);
+}
+
 int main(void) {
+    test_controls();
     ViewTarget view = {{0}, 4};
     assert(offsetof(VersusFlightObject, active) == 0x30);
     for (int i = 0; i <= 64; i++) gFlightObjects[i] = &objects[i];
@@ -75,6 +105,16 @@ int main(void) {
     placeObject(2, 12, 1, 9, 0, 0, 0, &rot, &pos);
     assert(objects[2].model == 9 && objects[2].active == 12);
     assert(objects[2].position.y == -2 && objects[2].rotation.z == 6);
+    assert(offsetof(VersusFlightObject, health) == 0x44);
+    objects[4].index = 4;
+    objects[4].target = 3;
+    objects[4].parent = 5;
+    objects[4].active = 1;
+    objects[3].child = 7;
+    objects[5].count = 2;
+    releaseLinkedObject(&objects[4]);
+    assert(objects[3].child == 7 && objects[5].count == 2);
+    assert(!objects[4].active && objects[4].health == -1 && objects[4].target == -1);
     puts("GAMEVS tests passed");
     return 0;
 }

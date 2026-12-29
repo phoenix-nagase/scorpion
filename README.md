@@ -19,8 +19,8 @@ function boundaries are refined.
 | main | `SLUS_000.01` | ✅ | 98 / 123 functions, 18,852 / 24,428 bytes | 120 / 123 functions |
 | loader | `X/LOADER.EXE` | ✅ | 267 / 588 functions, 43,116 / 134,652 bytes | 307 / 588 functions |
 | movie | `X/MOVIE.EXE` | ✅ | 240 / 382 functions, 38,796 / 87,712 bytes | 272 / 382 functions |
-| game | `X/GAME.EXE` | ✅ | 281 / 1,104 functions, 44,688 / 378,152 bytes | 309 / 1,104 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 276 / 929 functions, 43,276 / 286,400 bytes | 304 / 929 functions |
+| game | `X/GAME.EXE` | ✅ | 283 / 1,104 functions, 44,884 / 378,152 bytes | 311 / 1,104 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 279 / 929 functions, 43,992 / 286,400 bytes | 307 / 929 functions |
 | stop | `X/STOP.EXE` | ✅ | 232 / 633 functions, 37,436 / 131,536 bytes | 266 / 633 functions |
 | missel | `X/MISSEL.EXE` | ✅ | 279 / 1,076 functions, 43,148 / 295,512 bytes | 319 / 1,076 functions |
 | tittle | `X/TITTLE.EXE` | ✅ | 285 / 806 functions, 46,684 / 195,472 bytes | 326 / 806 functions |

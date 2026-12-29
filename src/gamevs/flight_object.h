@@ -6,9 +6,9 @@
 typedef struct { int x, y, z; } PlacementVector;
 typedef struct {
     int type, order;
-    u8 pad08[0x1C];
+    int index, parent, child, field14, target, field1C, count;
     int model, frame, field2C, active, field34, field38, field3C;
-    u8 pad40[8];
+    int field40, health;
     PlacementVector position;
     u8 pad54[8];
     PlacementVector rotation;
