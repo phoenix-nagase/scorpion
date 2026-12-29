@@ -51,6 +51,29 @@ class PrologueTest(unittest.TestCase):
             changed = self.source.replace(old, new)
             self.assertEqual(prepare(changed), changed)
 
+    def test_private_count_spill(self):
+        head = ("\t.fmask\t0x00000000,0\n\tsubu\t$sp,$sp,64\n"
+                "\tsw\t$18,48($sp)\n\tlw\t$18,84($sp)\n"
+                "\tsw\t$16,40($sp)\n\tmove\t$16,$4\n\tsw\t$17,44($sp)\n")
+        setup = ("\taddu\t$17,$18,12\n\tsw\t$17,36($18)\n"
+                 "\t#.set\tvolatile\n\tlw\t$16,80($sp)\n\t#.set\tnovolatile\n"
+                 "\taddu\t$8,$18,24\n")
+        spill = "\tsw\t$6,32($sp)\n"
+        branch = "\t.set\tnoreorder\n\t.set\tnomacro\n\tbeq\t$6,$0,$L4\n\tnop\n"
+        source = head + setup + spill + branch
+        expected = head + spill + setup + branch
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("32(", "40("), ("32(", "30("), ("32(", "12("),
+                         ("32(", "64("), ("84(", "68("), ("80(", "32("),
+                         ("36($18)", "36($sp)"), ("36($18)", "36($19)"),
+                         ("$16,$4", "$18,$4"), ("$17,$18,12", "$18,$18,12"),
+                         ("$8,$18,24", "$6,$18,24"), ("beq", "beql"),
+                         ("$6,$0", "$7,$0"), (setup, "$L9:\n" + setup)):
+            with self.subTest(replacement=new):
+                changed = source.replace(old, new)
+                self.assertEqual(prepare(changed), changed)
+
 
 if __name__ == "__main__":
     unittest.main()

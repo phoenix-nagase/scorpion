@@ -2,7 +2,7 @@
 #include "scene.h"
 
 extern void ResetCallback(void), CdInit(void), initPadBuffers(void), gsInitGeometry(void);
-extern void func_8004A604(void), func_80034F04(void), ResetGraph(int), SetGraphDebug(int);
+extern void func_8004A604(void), initMenuCards(void), ResetGraph(int), SetGraphDebug(int);
 extern void gsInitGraph(int, int, int, int, int), gsDefineBuffers(int, int, int, int);
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
 extern int openSpuEvent(int, int, int, void *), enableSpuEvent(int);
@@ -22,7 +22,7 @@ void initTitleScreen(void) {
     initPadBuffers();
     gsInitGeometry();
     func_8004A604();
-    func_80034F04();
+    initMenuCards();
     ResetGraph(0);
     SetGraphDebug(0);
     gsInitGraph(640, 480, 1, 0, 0);

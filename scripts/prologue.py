@@ -28,6 +28,44 @@ STRAIGHT = re.compile(
 )
 
 
+# A count argument can be spilled with the frame saves, before setting
+# up pointers in a caller-owned work area. Accept only a base loaded from
+# an incoming stack argument and offsets derived from that base. Neither
+# the caller's work area nor its arguments can alias a private frame slot.
+SAVED = r"(?:1[6-9]|2[0-3]|fp)"
+OFFSET = r"(?:0|[1-9][0-9]{0,4})"
+SPILL = re.compile(
+    r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n"
+    rf"\tsubu\t\$sp,\$sp,(?P<size>{OFFSET})\n"
+    rf"\tsw\t\$(?P<base>{SAVED}),{OFFSET}\(\$sp\)\n"
+    rf"\tlw\t\$(?P=base),(?P<work>{OFFSET})\(\$sp\)\n"
+    rf"(?:\tsw\t\$(?:{SAVED}|31),{OFFSET}\(\$sp\)\n"
+    rf"|\tmove\t\${SAVED},\$(?:0|[4-7])\n)+)"
+    rf"(?P<setup>(?:\taddu\t\${SAVED},\$(?P=base),{OFFSET}\n)+"
+    rf"(?:\tsw\t\${SAVED},{OFFSET}\(\$(?P=base)\)\n)+"
+    rf"\t#\.set\tvolatile\n\tlw\t\${SAVED},(?P<arg>{OFFSET})\(\$sp\)\n"
+    rf"\t#\.set\tnovolatile\n\taddu\t\$(?:[89]|1[0-5]),\$(?P=base),{OFFSET}\n)"
+    rf"(?P<spill>\tsw\t\$(?P<count>[4-7]),(?P<slot>{OFFSET})\(\$sp\)\n)"
+    r"(?=\t\.set\tnoreorder\n\t\.set\tnomacro\n"
+    r"\tbeq\t\$(?P=count),\$0,\$L\d+\n)"
+)
+
+
+def schedule_spill(match):
+    size, work, arg, slot = (int(match[key]) for key in ('size', 'work', 'arg', 'slot'))
+    if size % 8 or not 16 <= slot < size <= 32767 or slot % 4:
+        return match[0]
+    if any(n % 4 or not size + 16 <= n <= 32767 for n in (work, arg)):
+        return match[0]
+    saves = re.findall(r"\tsw\t\$\w+,(\d+)\(\$sp\)", match['head'])
+    if any(int(n) % 4 or not slot < int(n) < size for n in saves):
+        return match[0]
+    base = match['base']
+    if f"\tmove\t${base}," in match['head'] or f"\taddu\t${base}," in match['setup']:
+        return match[0]
+    return match['head'] + match['spill'] + match['setup']
+
+
 def prepare(text):
     def schedule(match):
         size = int(match['size'])
@@ -50,6 +88,7 @@ def prepare(text):
         ordered = ''.join(saves[k] for k in sorted(saves, reverse=True))
         return match['head'] + ordered + match.groupdict().get('branch', '') + match['copy']
 
+    text = SPILL.sub(schedule_spill, text)
     return ENTRY.sub(schedule, STRAIGHT.sub(schedule, text))
 
 

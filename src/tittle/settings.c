@@ -1,15 +1,15 @@
 #include "campaign.h"
 
 extern CampaignState *gSharedState;
-extern void func_80035B88(int), func_80035B98(void), func_80035BA8(void);
+extern void cardInit(int), cardStart(void), cardSetup(void);
 
 void initTitleSettings(void) {
     int i;
     gSharedState = (CampaignState *)0x80010000;
     if (!gSharedState->unknown[2]) {
-        func_80035B88(1);
-        func_80035B98();
-        func_80035BA8();
+        cardInit(1);
+        cardStart();
+        cardSetup();
         gSharedState->unknown[2] = 1;
         gSharedState->unknown[3] = 0;
         gSharedState->unknown[4] = 0;

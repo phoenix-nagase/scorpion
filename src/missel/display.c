@@ -5,14 +5,14 @@ extern void CdInit(int); /* PROTO: this caller passes zero to the parameterless 
 extern void initPadBuffers(void);
 extern void gsInitGeometry(void);
 extern void func_800609AC(void);
-extern void func_80040088(void);
+extern void initMenuCards(void);
 
 void initSelectionDevices(void) {
     CdInit(0);
     initPadBuffers();
     gsInitGeometry();
     func_800609AC();
-    func_80040088();
+    initMenuCards();
 }
 
 extern int ResetGraph(int);

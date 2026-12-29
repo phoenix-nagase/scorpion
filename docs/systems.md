@@ -298,3 +298,9 @@ a channel. Some callers still address individual fields by their earlier
 symbol names. The sample and noise paths have distinct panning rules.
 The incoming argument in the
 cruise rule remains a candidate for call-site review.
+
+The sequence note launcher gathers tones that contain the requested key,
+then allocates a channel for each tone. The direct program entry points
+either choose a voice or use a caller-specified channel. The shared card
+code handles event state, directory access and save transfers in MISSEL
+and TITTLE.
