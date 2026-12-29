@@ -247,8 +247,10 @@ GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
 an explicit array bound. The byte initializer preserves the exact size.
 The difficulty and start prompts are in `missel/data/27C.rodata`. The
 briefings follow the map icon table. The card prompts follow the shop
-banner table in `missel/data/1A9C.rodata`. LOADER's loading text starts at 0x304 within
-the image, in `loader/data/C8.rodata`. These splits preserve all reviewed
+banner table in `missel/data/1A9C.rodata`. LOADER queues numeric resource IDs from 572 bytes of read-only tables
+and 18 bytes of small data in `loader/queue_files`. Two bytes of alignment
+padding follow the small data. The loading text starts at 0x304 within
+the image, in `loader/data/304.rodata`. These splits preserve all reviewed
 asset offsets and the size excluded from the data metric.
 
 Use `trycc.py --section-size .rodata=16` to catch the extra byte before

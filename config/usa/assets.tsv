@@ -1,5 +1,5 @@
 unit	start	end	kind
-loader/data/C8.rodata	304	358	loading screen text
+loader/data/304.rodata	304	358	loading screen text
 loader/data/21EAC.data	21F10	2C9D0	2 TIM images
 loader/data/21EAC.data	2CDE4	34984	4 TIM images
 game/data/0.rodata	48	278	mission and ending text

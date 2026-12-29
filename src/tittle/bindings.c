@@ -23,26 +23,26 @@ int updateTitleBindings(MenuObject *obj) {
         obj->unknown = gTitleBindingNav[obj->unknown].right;
     }
     if (gMenuPadPressed & 0xA000A000) {
-        func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+        playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
     } else if (gMenuPadPressed & 0x10001000) {
         if (gTitleBindingNav[obj->unknown].choice >= 0) {
-            func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+            playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
             remapTitleBinding(gTitleBindingKeys[gTitleBindingNav[obj->unknown].choice], obj->unknown, 3, 1);
         }
     } else if (gMenuPadPressed & 0x40004000) {
         if (gTitleBindingNav[obj->unknown].choice >= 0) {
-            func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+            playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
             remapTitleBinding(gTitleBindingKeys[gTitleBindingNav[obj->unknown].choice], obj->unknown, 3, -1);
         }
     }
     if (gMenuPadEvents & 0x08000800) {
-        func_8004B2A8(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
+        playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
         ADVANCE();
     } else if ((gMenuPadEvents & 0x00200020) && obj->unknown == 0) {
-        func_8004B2A8(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
+        playPackedCue(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
         ADVANCE();
     } else if (gMenuPadEvents & 0x00100010) {
-        func_8004B2A8(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
+        playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
         func_80024E3C(gTitleOptionPlayer, 1, 1);
     }
     if (obj->unknown == 0) selected = 0;

@@ -23,19 +23,19 @@ int updateTitleSelectionAlt(MenuObject *obj) {
         obj->unknown = gTitleNavigation[obj->unknown].right;
     }
     if (gMenuPadPressed & 0xA000A000) {
-        func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+        playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
     } else if ((gMenuPadPressed & 0x50005000) && gTitleNavigation[obj->unknown].choice >= 0) {
-        func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+        playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
         func_8002D680(gTitleChoiceTable[gTitleNavigation[obj->unknown].choice], obj->unknown, gTitleChoiceData, 0);
     }
     if (gMenuPadEvents & 0x08000800) {
-        func_8004B2A8(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
+        playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
         ADVANCE();
     } else if ((gMenuPadEvents & 0x00200020) && obj->unknown == 0) {
-        func_8004B2A8(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
+        playPackedCue(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
         ADVANCE();
     } else if (gMenuPadEvents & 0x01000100) {
-        func_8004B2A8(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
+        playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
         func_80024E3C(gTitleOptionPlayer, 0, 0);
     }
     switch (obj->unknown) {

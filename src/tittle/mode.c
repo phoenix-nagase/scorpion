@@ -1,7 +1,7 @@
 #include "title_nav.h"
 
 extern int gTitleModeLinks[][4];
-#define SOUND(e) func_8004B2A8(e.a, e.b, 127, 127)
+#define SOUND(e) playPackedCue(e.a, e.b, 127, 127)
 
 int selectTitleMode(MenuObject *obj) {
     int previous = obj->unknown;

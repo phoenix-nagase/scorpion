@@ -87,7 +87,7 @@ extern short SsVabOpenHead(u8 *, short), func_8004B3C8(u8 *, short);
 extern void transferSoundBank(u8 *, short);
 extern short SsVabTransCompleted(short);
 extern void SsInit(void), func_8004AD7C(void), func_8004AD90(void);
-extern void func_8004A3D0(short, int, int), setSequencePlayback(short, int, int);
+extern void setSequenceVolume(short, int, int), setSequencePlayback(short, int, int);
 
 void initTitleSequence(void) {
     setSequenceTable(gTitleSequenceTable, 1, 1);
@@ -100,6 +100,6 @@ void initTitleSequence(void) {
     if (gSharedState[7]) func_8004AD7C();
     else func_8004AD90();
     setMasterVolume(127, 127);
-    func_8004A3D0(gTitleSequence, 127, 127);
+    setSequenceVolume(gTitleSequence, 127, 127);
     setSequencePlayback(gTitleSequence, 1, 1);
 }

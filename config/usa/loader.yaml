@@ -38,8 +38,11 @@ segments:
     bss_size: 0xFADC
     subsegments:
       - [0x0, rodata]
+      - [0x30, .rodata, loader/code_actors]
+      - [0x44, rodata]
       - [0xB0, .rodata, loader/resources]
-      - [0xC8, rodata]
+      - [0xC8, .rodata, loader/queue_files]
+      - [0x304, rodata]
       - [0x35C, .rodata, loader/fly]
       - [0x388, rodata]
       - [0x38C, .rodata, loader/player]
@@ -62,7 +65,7 @@ segments:
       - [0x1BFC, c, loader/images]
       - [0x1E10, c, loader/panels]
       - [0x22D8, c, loader/landing]
-      - [0x24E0, asm, after_landing]
+      - [0x24E0, c, loader/code_actors]
       - [0x2FB0, c, loader/screens]
       - [0x32FC, asm, after_screens]
       - [0x3400, c, loader/requests]
@@ -72,7 +75,7 @@ segments:
       - [0x4480, c, loader/actor]
       - [0x49B4, asm, after_actor]
       - [0x49BC, c, loader/resources]
-      - [0x4D68, asm, after_resources]
+      - [0x4D68, c, loader/queue_files]
       - [0x5598, c, loader/choose_files]
       - [0x5698, c, loader/border]
       - [0x5774, c, loader/fly]
@@ -287,6 +290,8 @@ segments:
       - [0x3B894, data, interrupt_tail]
       - { start: 0x3C274, type: .sdata, name: loader/dispatch, linker_section_order: .data }
       - [0x3C284, data, loader_end]
+      - { start: 0x3C2D4, type: .sdata, name: loader/queue_files, linker_section_order: .data }
+      - [0x3C2E8, data, loader_data_tail]
       - { start: 0x3C3CC, type: .sbss, name: loader/dispatch, vram: 0x8005F3CC }
       - { start: 0x3C3D0, type: bss, vram: 0x8005F3D0 }
       - { start: 0x3C3D0, type: .bss, name: shared/disc_search, vram: 0x80063498 }

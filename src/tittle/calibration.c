@@ -4,7 +4,7 @@ extern int gTitleControlState;
 extern TitlePart gTitleParts1[];
 extern volatile u8 gTitlePadAxes[][4];
 #define P(n) gTitleParts1[(n)]
-#define SOUND(e) func_8004B2A8(e.a, e.b, 127, 127)
+#define SOUND(e) playPackedCue(e.a, e.b, 127, 127)
 
 int calibrateTitlePad(MenuObject *obj, int player) {
     int mask = player ? 0x10000 : 1;

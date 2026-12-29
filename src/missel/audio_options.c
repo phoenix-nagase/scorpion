@@ -32,19 +32,19 @@ void selectionMenuHook(void) {
 }
 
 extern int gSelectionSounds[][2];
-extern void func_80069A28(int, int), func_800616A4(int, int, int, int);
+extern void stopPackedCue(int, int), playPackedCue(int, int, int, int);
 
 void playSelectionSound(int index, int pan) {
-    func_80069A28(gSelectionSounds[index][0], gSelectionSounds[index][1]);
+    stopPackedCue(gSelectionSounds[index][0], gSelectionSounds[index][1]);
     switch (pan) {
     case 1:
-        func_800616A4(gSelectionSounds[index][0], gSelectionSounds[index][1], 127, 0);
+        playPackedCue(gSelectionSounds[index][0], gSelectionSounds[index][1], 127, 0);
         break;
     case 0:
-        func_800616A4(gSelectionSounds[index][0], gSelectionSounds[index][1], 127, 127);
+        playPackedCue(gSelectionSounds[index][0], gSelectionSounds[index][1], 127, 127);
         break;
     case 2:
-        func_800616A4(gSelectionSounds[index][0], gSelectionSounds[index][1], 0, 127);
+        playPackedCue(gSelectionSounds[index][0], gSelectionSounds[index][1], 0, 127);
         break;
     }
 }

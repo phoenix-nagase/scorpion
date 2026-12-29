@@ -32,17 +32,17 @@ int updateTitleOptionsAlt(MenuObject *obj, int player) {
         obj->unknown = gTitleOptionLinks[obj->unknown][3];
     }
     if (obj->unknown != old) {
-        func_8004B2A8(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
+        playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
     }
     if (gMenuPadEvents & 0x08000800) {
-        func_8004B2A8(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
+        playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
         obj->state = 1;
         ADVANCE();
         return 2;
     }
     if (gMenuPadEvents & 0x00200020) {
         if (obj->unknown >= 2) {
-            func_8004B2A8(gTitleSelectSound.a, gTitleSelectSound.b, 127, 127);
+            playPackedCue(gTitleSelectSound.a, gTitleSelectSound.b, 127, 127);
         }
         switch (obj->unknown) {
         case 2:
@@ -54,7 +54,7 @@ int updateTitleOptionsAlt(MenuObject *obj, int player) {
         case 0:
         case 1:
         default:
-            func_8004B2A8(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
+            playPackedCue(gTitleConfirmSound.a, gTitleConfirmSound.b, 127, 127);
             obj->state = 1;
             break;
         }

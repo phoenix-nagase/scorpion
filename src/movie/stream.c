@@ -43,8 +43,8 @@ void setMovieRects(int x0, int y0, int x1, int y1) {
 
 void setSoundMix(unsigned char, unsigned char, unsigned char);
 void setInputVolume(unsigned char, short, short);
-void func_80024A18(int);
-void func_80024BA0(DmaCallback);
+void DecDCTReset(int);
+void DecDCToutCallback(DmaCallback);
 void uploadMovieSlice(void);
 void startMovieStream(void);
 
@@ -60,8 +60,8 @@ void initMovieStream(int frame) {
     gMovieFrame = 0;
     setSoundMix(0, 0, 1);
     setInputVolume(0, 127, 127);
-    func_80024A18(0);
-    func_80024BA0(uploadMovieSlice);
+    DecDCTReset(0);
+    DecDCToutCallback(uploadMovieSlice);
     setStreamRing((RingEntry *)gMovieRing, 32);
     setStreamMode(1, 1, frame, 0, 0);
     startMovieStream();
@@ -70,9 +70,9 @@ void initMovieStream(int frame) {
 void stopMovieStream(void) {
     u8 mode = 0x80;
 
-    func_80024A18(0);
+    DecDCTReset(0);
     CdControlB(14, &mode, 0);
-    func_80024BA0(0);
+    DecDCToutCallback(0);
     stopStreamRing();
     CdDataSyncCallback(0);
     setDiscCallback(0);
@@ -81,7 +81,7 @@ void stopMovieStream(void) {
 
 extern int gStreamPending;
 void cdStreamReady(); /* PROTO: called directly here without the usual CD callback arguments */
-void func_80024B1C(u32 *, int);
+void DecDCTout(u32 *, int);
 
 void uploadMovieSlice(void) {
     u32 pad[2]; /* FAKE(pad): preserve the callback stack frame */
@@ -95,7 +95,7 @@ void uploadMovieSlice(void) {
     gMovieDisplay.slice.x += gMovieDisplay.slice.w;
     if (gMovieDisplay.slice.x < gMovieDisplay.buffers[gMovieDisplay.output].x +
                                 gMovieDisplay.buffers[gMovieDisplay.output].w + gMovieOffsetX) {
-        func_80024B1C(gMovieOutput, (384 * ((gMovieDisplay.slice.w - 1) / 24 + 1) *
+        DecDCTout(gMovieOutput, (384 * ((gMovieDisplay.slice.w - 1) / 24 + 1) *
                                              ((gMovieDisplay.slice.h - 1) / 16 + 1)) >> 1);
     } else {
         gMovieDisplay.ready = 1;
@@ -107,7 +107,7 @@ void uploadMovieSlice(void) {
 }
 
 u32 *getMovieChunk(void);
-void func_80024A5C(u32 *, u32 *);
+void DecDCTvlc(u32 *, u32 *);
 
 int nextMovieFrame(void) {
     int timeout = 0x800000;
@@ -125,7 +125,7 @@ int nextMovieFrame(void) {
     }
 
     gMovieDisplay.input = !gMovieDisplay.input;
-    func_80024A5C(data, gMovieInputs[gMovieDisplay.input]);
+    DecDCTvlc(data, gMovieInputs[gMovieDisplay.input]);
     releaseStreamFrame(data);
     return 0;
 }
@@ -180,7 +180,7 @@ void waitMovieFrame(void) {
 
     while (!gMovieDisplay.ready) {
         if (!--timeout) {
-            func_80024A18(1);
+            DecDCTReset(1);
             ResetGraph(1);
             gMovieDisplay.ready = 1;
             gMovieDisplay.output = !gMovieDisplay.output;

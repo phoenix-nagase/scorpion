@@ -52,6 +52,8 @@ segments:
       - [0x19A0, asm, after_counter_irq]
       - [0x19D4, c, shared/reset_counter]
       - [0x1A08, asm, after_reset_counter]
+      - [0x1A18, c, movie/dct]
+      - [0x1BC4, asm, after_dct]
       - [0x28B0, c, shared/gpu_reset]
       - [0x2A80, c, shared/gpu_reverse]
       - [0x2BF8, c, shared/gpu_queue]

@@ -8,17 +8,17 @@ extern void func_80032BF8(int, int, const char *);
 
 int updateTitleConfirmation(void) {
     if (gTitlePortPressed[0] & 0x1000) {
-        func_8004B2A8(gScoreMoveSound.a, gScoreMoveSound.b, 127, 127);
+        playPackedCue(gScoreMoveSound.a, gScoreMoveSound.b, 127, 127);
         gScoreConfirmationChoice--;
     }
     if (gTitlePortPressed[0] & 0x4000) {
-        func_8004B2A8(gScoreMoveSound.a, gScoreMoveSound.b, 127, 127);
+        playPackedCue(gScoreMoveSound.a, gScoreMoveSound.b, 127, 127);
         gScoreConfirmationChoice++;
     }
     if (gScoreConfirmationChoice < 0) gScoreConfirmationChoice = 0;
     if (gScoreConfirmationChoice > 1) gScoreConfirmationChoice = 1;
     if (gTitlePortPressed[0] & 0x820) {
-        func_8004B2A8(gScoreConfirmSound.a, gScoreConfirmSound.b, 127, 127);
+        playPackedCue(gScoreConfirmSound.a, gScoreConfirmSound.b, 127, 127);
         gScoreConfirmation = gScoreConfirmationChoice + 1;
         gScoreConfirmationChoice = 1;
         return gScoreConfirmation;

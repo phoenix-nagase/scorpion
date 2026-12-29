@@ -8,7 +8,7 @@ extern char gTitleProgressText[], gTitleStartText[], gTitleAltStartText[];
 extern TitleSound gTitleUnlockSound;
 extern short func_80032BF8(short, short, const char *);
 extern void stopSequence(short);
-#define SOUND(e) func_8004B2A8(e.a, e.b, 127, 127)
+#define SOUND(e) playPackedCue(e.a, e.b, 127, 127)
 
 int updateTitleMenu(MenuObject *obj) {
     int previous = obj->unknown;

@@ -29,8 +29,9 @@ to GAME offset 0x150. An isolated strict twin at 0x160 would suggest
 a different pairing. Leave these field names open until callers confirm
 their roles.
 
-The HUD draw loop remains in assembly because GCC replaces a division
-in the remainder calculation. The GAMEVS object search at 0x8002B920
+The mission loop handles the countdown, pause and frame updates. GAMEVS
+runs its own round loop. Its HUD number routine needs the stack argument
+scheduling described in [the build notes](build.md). The GAMEVS object search at 0x8002B920
 also remains open because the index multiplication differs.
 
 ## TITTLE and MISSEL

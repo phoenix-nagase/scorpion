@@ -13,7 +13,7 @@ extern short drawTitleNumber(int, int, int, u16, u16);
 extern void drawScoreEntry(int, int, int);
 extern void drawScoreTable(int, int);
 
-#define SOUND(s) func_8004B2A8((s).a, (s).b, 127, 127)
+#define SOUND(s) playPackedCue((s).a, (s).b, 127, 127)
 
 int updateScoreLoad(void) {
     if (gMenuPadPressed & 0x1000) {

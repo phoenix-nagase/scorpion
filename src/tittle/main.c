@@ -3,7 +3,7 @@
 extern void initTitleScreen(void), stopSoundCounter(int), updateTitlePad(void);
 extern void runTitleFrame(void), updateMenuPlaylist(void), stopSoundVoice(short);
 extern void stopSequence(short), setLoaderSpuMode(int), setMasterVolume(int, int);
-extern void func_8004A3D0(short, int, int), func_8004FAE0(short), SsVabClose(short);
+extern void setSequenceVolume(short, int, int), closeSequence(short), SsVabClose(short);
 extern void stopSoundTick(void), closeSoundDriver(void), func_80035A10(void);
 extern void stopPadState(void), StopCallback(void);
 extern int VSync(int), MoveImage(GpuRect *, int, int), ResetGraph(int);
@@ -48,7 +48,7 @@ done:
     stopSequence(gTitleSequence);
     setLoaderSpuMode(1);
     setMasterVolume(0, 0);
-    func_8004A3D0(gTitleSequence, 0, 0);
+    setSequenceVolume(gTitleSequence, 0, 0);
     VSync(3);
     row.x = 0;
     row.y = 0;
@@ -60,7 +60,7 @@ done:
         DrawSync(0);
     }
     stopSequence(gTitleSequence);
-    func_8004FAE0(gTitleSequence);
+    closeSequence(gTitleSequence);
     SsVabClose(gTitleBankId);
     stopSoundTick();
     closeSoundDriver();

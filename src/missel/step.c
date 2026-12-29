@@ -11,7 +11,7 @@ extern void resetSelectionObjects(void), registerDemoSprites(void), func_8003B80
 extern void registerShopCallbacks(void), registerHangarCallbacks(void), initTitleGlyphs(void);
 extern int func_8003CDD8(void), func_8003191C(void), func_800384C4(void), func_80039914(void);
 extern int finishSelection(void), runSelectionFiles(void);
-extern void func_80069C24(short), SsVabClose(short);
+extern void closeSequence(short), SsVabClose(short);
 
 void stepSelectionMenu(void) {
     if (gSelectionResetPad) {
@@ -62,7 +62,7 @@ void stepSelectionMenu(void) {
         gSelectionStep += finishSelection();
         break;
     case 6:
-        func_80069C24(gSelectionSequence);
+        closeSequence(gSelectionSequence);
         SsVabClose(gSelectionBankId);
         gSelectionDone = 1;
         gSelectionStep = 0;

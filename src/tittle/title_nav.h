@@ -14,7 +14,7 @@ extern int gTitleChoiceTable[];
 extern int gTitleOptionLinks[][4];
 extern int gTitleChoiceData[];
 extern int gTitleOptionPlayer;
-extern void func_8004B2A8(int, int, int, int);
+extern void playPackedCue(int, int, int, int);
 extern void func_8002D680(int, int, int *, int);
 extern void func_80024E3C(int, int, int);
 
