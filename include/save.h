@@ -1,11 +1,7 @@
 #ifndef SAVE_H
 #define SAVE_H
 
-typedef struct {
-    unsigned int payload[94];
-    unsigned char flags[18];
-    short checksum;
-} SaveSlot;
+#include "campaign.h"
 
 typedef struct {
     unsigned int header[128];

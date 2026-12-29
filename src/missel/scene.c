@@ -1,0 +1,31 @@
+#include "scene.h"
+
+extern void func_8006164C(int, int);
+extern void func_80069EFC(int, int, int);
+extern void func_800686D8(int, int, int);
+extern void func_80068844(int);
+extern void func_80026780(void);
+
+void setupSelectionScene(void) {
+    unsigned int i;
+    for (i = 0; i < 2; i++) {
+        gSelectionTableA[i].tags = gSelectionTagsA[i];
+        gSelectionTableB[i].tags = gSelectionTagsB[i];
+        gSelectionSmallTable[i].tags = gSelectionSmallTags[i];
+        gSelectionTableA[i].depth = 12;
+        gSelectionTableB[i].depth = 12;
+        gSelectionSmallTable[i].depth = 4;
+    }
+    func_8006164C(127, 127);
+    func_80069EFC(0, 0, 1);
+    func_800686D8(0, 127, 127);
+    func_80068844(0);
+    setupSelectionLights();
+    func_80026780();
+}
+
+void initSelection(void) {
+    initSelectionDevices();
+    initSelectionDisplay();
+    setupSelectionScene();
+}

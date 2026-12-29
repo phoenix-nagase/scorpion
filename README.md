@@ -16,14 +16,14 @@ function boundaries are refined.
 
 | Program | Disc file | Exact | In C | Named |
 | --- | --- | --- | --- | --- |
-| main | `SLUS_000.01` | ✅ | 51 / 122 functions, 7,596 / 24,432 bytes | 71 / 122 functions |
-| loader | `X/LOADER.EXE` | ✅ | 46 / 586 functions, 4,584 / 134,660 bytes | 59 / 586 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 45 / 381 functions, 4,800 / 87,716 bytes | 58 / 381 functions |
-| game | `X/GAME.EXE` | ✅ | 57 / 1,104 functions, 4,864 / 378,152 bytes | 62 / 1,104 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 56 / 929 functions, 4,680 / 286,400 bytes | 61 / 929 functions |
-| stop | `X/STOP.EXE` | ✅ | 36 / 633 functions, 3,056 / 131,536 bytes | 49 / 633 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 49 / 1,076 functions, 4,080 / 295,512 bytes | 68 / 1,076 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 82 / 806 functions, 9,528 / 195,472 bytes | 102 / 806 functions |
+| main | `SLUS_000.01` | ✅ | 70 / 123 functions, 10,048 / 24,428 bytes | 93 / 123 functions |
+| loader | `X/LOADER.EXE` | ✅ | 129 / 587 functions, 12,004 / 134,656 bytes | 149 / 587 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 123 / 381 functions, 11,108 / 87,716 bytes | 139 / 381 functions |
+| game | `X/GAME.EXE` | ✅ | 136 / 1,104 functions, 11,400 / 378,152 bytes | 144 / 1,104 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 139 / 929 functions, 11,616 / 286,400 bytes | 147 / 929 functions |
+| stop | `X/STOP.EXE` | ✅ | 114 / 633 functions, 9,364 / 131,536 bytes | 130 / 633 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 159 / 1,076 functions, 14,812 / 295,512 bytes | 181 / 1,076 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 166 / 806 functions, 18,684 / 195,472 bytes | 189 / 806 functions |
 
 Run `make report` to verify all eight programs and refresh both this table
 and [the US progress report](progress/SLUS_000.01.json). Commit both updates
@@ -83,7 +83,7 @@ See [build notes](docs/build.md) for memory layout and [program notes](docs/syst
 for gameplay, save data, menu and movie routines.
 
 The [twins report](docs/twins.md) compares all 28 pairs of programs.
-LOADER shares 103 strict function matches with the boot executable.
+LOADER shares 104 strict function matches with the boot executable.
 See [Stagecoach's matching guide](tools/docs/agents.md).
 
 The build files and headers are adapted from Stagecoach's stand-in

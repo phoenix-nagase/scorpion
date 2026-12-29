@@ -30,8 +30,7 @@ SYNTAX_CHECK = clang --target=mipsel-unknown-none-elf -std=gnu89 -fsyntax-only \
                -Iinclude -Ibuild/$(REGION) -D__GNUC__=2 -D__GNUC_MINOR__=6 $(REGION_DEF) -Wno-everything \
                -Werror=implicit-function-declaration -Werror=implicit-int \
                -Werror=incompatible-pointer-types -Werror=int-conversion
-# The units maspsx expands division in (--expand-div): none here.
-EXPAND_DIV :=
+
 AS          := $(CROSS)as
 LD          := $(CROSS)ld
 OBJCOPY     := $(CROSS)objcopy
@@ -90,19 +89,39 @@ setup:
 
 $(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o \
 $(BUILD)/src/loader/dispatch.c.o $(BUILD)/src/loader/number.c.o $(BUILD)/src/loader/text.c.o: SDATA_G := 4
+$(BUILD)/src/missel/menu_tasks.c.o $(BUILD)/src/missel/display.c.o: SDATA_G := 4
 $(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
-# maspsx emits the frame counter as a local .sbss symbol. Other LOADER
-# objects also reference it. Export the symbol without changing its bytes.
+# The original vector division uses trap instructions. Only the assembler
+# needs MIPS II here. Keep cc1 on the R3000 target.
+$(BUILD)/src/missel/vectors.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
+$(BUILD)/src/missel/vectors.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+
+# maspsx makes these uninitialized variables local. Export them for the
+# assembly objects that still reference them.
 $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 
-O1_UNITS := game/damping gamevs/damping tittle/script tittle/animation shared/disc_ready \
+$(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
+$(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
+
+O1_UNITS := tittle/menu_draw tittle/rows tittle/campaign gamevs/players \
+            gamevs/tint gamevs/sprite_index \
+            game/damping gamevs/damping tittle/script tittle/animation shared/disc_ready \
             shared/hud shared/sound_slots game/motion gamevs/motion tittle/save shared/pad \
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
 
-O2_UNITS := shared/callback shared/stream_copy shared/clear_interrupt shared/clear_dma shared/clear_vblank \
+O2_UNITS := shared/gpu_draw shared/gpu_encoders missel/vectors missel/object \
+            missel/background \
+            shared/cd_init shared/disc_sector shared/disc_name shared/stream_ring \
+            shared/stream_mode shared/stream_range shared/gpu_page shared/gpu_debug \
+            shared/gpu_prim shared/gpu_environments shared/gpu_queue shared/gpu_order \
+            shared/gpu_images shared/texture shared/gpu_reverse missel/widget \
+            missel/menu_tasks shared/disc_search shared/disc_directory shared/stream_dma \
+            shared/stream_release shared/stream_get shared/stream_clear missel/campaign \
+            missel/display missel/lights missel/scene \
+            shared/callback shared/stream_copy shared/clear_interrupt shared/clear_dma shared/clear_vblank \
             loader/dispatch loader/number loader/text \
             shared/save_compare missel/save missel/selection movie/stream \
             shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos

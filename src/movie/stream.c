@@ -1,3 +1,5 @@
+#include "gpu.h"
+#include "stream.h"
 #include "cd.h"
 
 int gMovieStatus = 0, gMovieFrameLimit = 0;
@@ -15,15 +17,11 @@ int gMovieWidth = 0, gMovieHeight = 0;
 int gMovieOffsetX = 0, gMovieOffsetY = 0;
 int gMovieFrame = 0;
 
-typedef struct MovieRect {
-    s16 x, y, w, h;
-} MovieRect;
-
 typedef struct MovieDisplay {
     int input;
     int output, ready;
-    MovieRect buffers[2];
-    MovieRect slice;
+    GpuRect buffers[2];
+    GpuRect slice;
 } MovieDisplay;
 
 extern MovieDisplay gMovieDisplay;
@@ -48,8 +46,6 @@ void func_8002DA50(int, int, int);
 void func_80024A18(int);
 void func_80024BA0(DmaCallback);
 void uploadMovieSlice(void);
-void func_80028FDC(u32 *, int);
-void func_80029164(int, int, int, int, int);
 void startMovieStream(void);
 
 void initMovieStream(int frame) {
@@ -66,12 +62,11 @@ void initMovieStream(int frame) {
     func_8002DA50(0, 127, 127);
     func_80024A18(0);
     func_80024BA0(uploadMovieSlice);
-    func_80028FDC(gMovieRing, 32);
-    func_80029164(1, 1, frame, 0, 0);
+    setStreamRing((RingEntry *)gMovieRing, 32);
+    setStreamMode(1, 1, frame, 0, 0);
     startMovieStream();
 }
 
-void func_80029084(void);
 
 void stopMovieStream(void) {
     u8 mode = 0x80;
@@ -79,26 +74,25 @@ void stopMovieStream(void) {
     func_80024A18(0);
     CdControlB(14, &mode, 0);
     func_80024BA0(0);
-    func_80029084();
+    stopStreamRing();
     CdDataSyncCallback(0);
     setDiscCallback(0);
     CdControlB(9, 0, 0);
 }
 
-extern int gMoviePending;
+extern int gStreamPending;
 void cdStreamReady(); /* PROTO: called directly here without the usual CD callback arguments */
-void func_80025FA0(MovieRect *, u32 *);
 void func_80024B1C(u32 *, int);
 
 void uploadMovieSlice(void) {
     u32 pad[2]; /* FAKE(pad): preserve the callback stack frame */
 
-    if (gMoviePending) {
+    if (gStreamPending) {
         cdStreamReady();
-        gMoviePending = 0;
+        gStreamPending = 0;
     }
 
-    func_80025FA0(&gMovieDisplay.slice, gMovieOutput);
+    LoadImage(&gMovieDisplay.slice, gMovieOutput);
     gMovieDisplay.slice.x += gMovieDisplay.slice.w;
     if (gMovieDisplay.slice.x < gMovieDisplay.buffers[gMovieDisplay.output].x +
                                 gMovieDisplay.buffers[gMovieDisplay.output].w + gMovieOffsetX) {
@@ -115,7 +109,6 @@ void uploadMovieSlice(void) {
 
 u32 *getMovieChunk(void);
 void func_80024A5C(u32 *, u32 *);
-void func_80029240(u32 *);
 
 int nextMovieFrame(void) {
     int timeout = 0x800000;
@@ -134,7 +127,7 @@ int nextMovieFrame(void) {
 
     gMovieDisplay.input = !gMovieDisplay.input;
     func_80024A5C(data, gMovieInputs[gMovieDisplay.input]);
-    func_80029240(data);
+    releaseStreamFrame(data);
     return 0;
 }
 
@@ -144,14 +137,13 @@ typedef struct MovieHeader {
     u32 signature[2];
 } MovieHeader;
 
-int func_8002933C(u32 **, MovieHeader **);
 
 u32 *getMovieChunk(void) {
     int timeout = 0x800000;
     u32 *data;
     MovieHeader *header;
 
-    while (func_8002933C(&data, &header)) {
+    while (getStreamFrame(&data, (RingEntry **)&header)) {
         if (!--timeout) {
             return 0;
         }

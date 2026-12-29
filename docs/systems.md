@@ -102,3 +102,34 @@ The decompressor and texture upload remain in assembly. For the fixed
 point multiply at GAME 0x800313C8, the tested assembler modes emitted
 two fewer no-ops after the product read. Check instruction scheduling
 before changing the arithmetic.
+
+## Campaign saves and menu rendering
+
+TITTLE and MISSEL copy between the live campaign and a 396-byte slot.
+The slot stores three options, a 2 × 4 × 14 binding table, progress,
+two 16-entry ID lists and a 32-entry secondary list. Flags start at
+byte 376 and the checksum occupies the last two bytes. Restore handles
+out-of-range counts and masks flags. The TITTLE copy matches at -O1
+and MISSEL at -O2. Keep the live state and serialized layout separate.
+
+TITTLE walks a circular row list and reads pairs of character bytes.
+It expands glyphs from the BIOS font, uploads each glyph into a 4 × 16
+rectangle in VRAM words and waits for drawing to finish. The scrolling
+update and controller reader still need matching.
+
+## Graphics and resources
+
+All seven overlays share GPU packet setup, queue and draw operations,
+image transfers and reverse ordering-table clearing. The coordinate
+encoders vary the field widths according to the GPU type. Forward
+ordering-table clearing still differs in instruction order.
+
+GAME and GAMEVS read texture metadata from the mode word. For indexed
+images the palette block length locates the pixel block. The other path
+leaves the palette fields untouched. Both camera initializers still
+differ by two words in the return sequence.
+
+MISSEL links each 20-byte model record to a 28-byte object in the mesh
+and clears its first word. The routine that maps the mesh offsets before
+linking remains in assembly. GAMEVS range culling and option tinting
+also remain open.

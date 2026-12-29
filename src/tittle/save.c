@@ -26,7 +26,7 @@ short saveSlotChecksum(const unsigned short *words) {
     return (short)sum;
 }
 
-extern int savePrintf(const char *, ...);
+extern int bootPrintf(const char *, ...);
 extern const char gChecksumErrorFormat[];
 
 void validateSaveSlots(SaveBlock *block) {
@@ -35,7 +35,7 @@ void validateSaveSlots(SaveBlock *block) {
 
     for (i = 0; i < 8; i++, slot++) {
         if (slot->checksum != saveSlotChecksum((const unsigned short *)slot)) {
-            savePrintf(gChecksumErrorFormat, i, slot->checksum, saveSlotChecksum((const unsigned short *)slot));
+            bootPrintf(gChecksumErrorFormat, i, slot->checksum, saveSlotChecksum((const unsigned short *)slot));
             slot->flags[0] = 0;
             slot->flags[1] = 0;
             slot->flags[2] = 0;

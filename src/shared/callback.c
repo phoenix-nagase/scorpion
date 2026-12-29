@@ -10,7 +10,7 @@ typedef struct {
 } CallbackOps;
 
 extern CallbackOps *gCallbackOps;
-extern volatile u16 gInInterrupt[];
+extern volatile u16 gInInterrupt[]; /* ALIAS: second halfword of gCallbackState */
 extern u16 gCallbackState[];
 extern volatile u16 *gInterruptMask;
 

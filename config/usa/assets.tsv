@@ -4,7 +4,7 @@ loader/data/21EAC.data	21F10	2C9D0	2 TIM images
 loader/data/21EAC.data	2CDE4	34984	4 TIM images
 game/data/0.rodata	48	278	mission and ending text
 game/data/5DF88.data	60A00	62B00	compressed TIM
-gamevs/data/4737C.data	4F5E8	4F668	aircraft labels
+gamevs/data/4EBEC.data	4F5E8	4F668	aircraft labels
 stop/data/21134.data	21134	62444	7 TIM images
 missel/data/0.rodata	20	40	menu text
 missel/data/0.rodata	2D8	30C	difficulty and start prompts

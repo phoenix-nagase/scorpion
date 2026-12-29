@@ -51,6 +51,23 @@ segments:
       - [0x32A0, c, shared/cd_stream]
       - [0x34C0, c, shared/cd_pos]
       - [0x3644, asm, after_cd]
+      - [0x4FC8, c, shared/cd_init]
+      - [0x50D0, asm, after_cd_init]
+      - [0x50E0, c, shared/disc_search]
+      - [0x53C8, c, shared/disc_name]
+      - [0x53EC, asm, after_disc_name]
+      - [0x56E0, c, shared/disc_directory]
+      - [0x578C, asm, after_disc_directory]
+      - [0x5A48, c, shared/disc_sector]
+      - [0x5AE8, asm, after_disc_sector]
+      - [0x5B08, c, shared/stream_ring]
+      - [0x5C08, c, shared/stream_dma]
+      - [0x5C90, c, shared/stream_mode]
+      - [0x5D6C, c, shared/stream_release]
+      - [0x5E28, c, shared/stream_clear]
+      - [0x5E68, c, shared/stream_get]
+      - [0x5F1C, c, shared/stream_range]
+      - [0x5F3C, asm, after_stream_range]
       - [0x6B9C, c, shared/stream_copy]
       - [0x6BF4, asm, after_stream_copy]
       - [0x6C04, c, shared/callback]
@@ -62,9 +79,14 @@ segments:
       - [0x7730, c, shared/clear_vblank]
       - [0x775C, asm, after_clear_vblank]
       - [0x7950, data]
+      - [0x8C98, .data, shared/clear_interrupt]
+      - [0x9CFC, data, interrupt_tail]
       - { start: 0x9DC0, type: .sdata, name: bootmain, linker_section_order: .data }
       - { start: 0x9DC4, type: .sdata, name: disc_queue, linker_section_order: .data }
       - { start: 0x9DDC, type: sbss, vram: 0x8001BDDC, name: crt0_save }
       - { start: 0x9DDC, type: .sbss, vram: 0x8001BDE0, name: disc_queue }
       - { start: 0x9DDC, type: bss, vram: 0x8001BDE4 }
+      - { start: 0x9DDC, type: .bss, name: shared/disc_search, vram: 0x8001FFA8 }
+      - { start: 0x9DDC, type: .bss, name: shared/disc_directory, vram: 0x800205A8 }
+      - { start: 0x9DDC, type: bss, name: disc_end, vram: 0x80021BA8 }
   - [0xA000]

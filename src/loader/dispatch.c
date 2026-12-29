@@ -1,3 +1,4 @@
+#include "gpu.h"
 #include "cd.h"
 #include "loader.h"
 
@@ -30,17 +31,12 @@ void func_80027838(void);
 void func_8002B614(u32);
 void func_8002C258(void *);
 void func_8002C100(void *);
-void func_8002BFB0(u32 *, int);
-void func_8002BAAC(int);
 int func_8002B574(u32);
-void func_8002C090(u32 *);
 void ResetCallback(void);
 void func_80026E3C(void);
-void func_8002BB08(int);
 void func_8002B2B4(void);
 void func_80027B5C(void);
 void func_800265E4(void);
-void func_8002BB80(int);
 void func_800385AC(int);
 void func_80038F2C(void);
 void func_80038FD0(void);
@@ -85,23 +81,23 @@ void beginLoaderFrame(void) {
         gLoaderActiveTables.third = gLoaderTablesB.third;
         gLoaderActiveTables.last = gLoaderTablesB.last;
     }
-    func_8002BFB0(gLoaderActiveTables.first, 2);
-    func_8002BFB0(gLoaderActiveTables.second, 8);
-    func_8002BFB0(gLoaderActiveTables.third, 8);
-    func_8002BFB0(gLoaderActiveTables.last, 2);
+    ClearOTagR(gLoaderActiveTables.first, 2);
+    ClearOTagR(gLoaderActiveTables.second, 8);
+    ClearOTagR(gLoaderActiveTables.third, 8);
+    ClearOTagR(gLoaderActiveTables.last, 2);
 }
 
 void syncLoaderFrame(void) {
-    func_8002BAAC(0);
+    DrawSyncCallback(0);
     gLoaderSyncTick = func_8002B574(0xf2000001);
 }
 
 void drawLoaderTables(void) {
     LoaderTables *tables = gLoaderTables[gLoaderFrameIndex];
-    func_8002C090(tables->first + 1);
-    func_8002C090(tables->second + 7);
-    func_8002C090(tables->third + 7);
-    func_8002C090(tables->last + 1);
+    DrawOTag(tables->first + 1);
+    DrawOTag(tables->second + 7);
+    DrawOTag(tables->third + 7);
+    DrawOTag(tables->last + 1);
 }
 
 void func_80024310(void) {
@@ -111,7 +107,7 @@ int main(void) {
     ResetCallback();
     func_80026E3C();
     initLoaderDisplay();
-    func_8002BB08(1);
+    SetDispMask(1);
     do {
         beginLoaderFrame();
         func_8002B2B4();
@@ -121,7 +117,7 @@ int main(void) {
         func_80027B5C();
         func_800265E4();
         func_80024310();
-        func_8002BB80(0);
+        DrawSync(0);
         func_800385AC(0);
         presentLoaderFrame();
         drawLoaderTables();

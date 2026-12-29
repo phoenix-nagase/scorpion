@@ -58,11 +58,11 @@ void updateDiscQueue(void);
 void readProgramHeaders(Program *programs);
 
 void ResetCallback(void);
-int CdInit(void);
+void CdInit(void);
 void StopCallback(void);
 void EnterCriticalSection(void);
 int Exec(Program *, int, char **);
-int bootPrintf(char *fmt, ...);
+int bootPrintf(const char *fmt, ...);
 void biosExit(int code);
 DiscFile *CdSearchFile(DiscFile *, char *);
 

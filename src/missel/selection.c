@@ -1,16 +1,6 @@
-typedef struct {
-    unsigned int unknown[84];
-    int count;
-    int index;
-    unsigned char ids[16];
-    int otherCount;
-    int otherIndex;
-    unsigned char otherIds[16];
-    int secondaryCount;
-    unsigned char secondaryIds[32];
-} SelectionState;
+#include "campaign.h"
 
-extern volatile SelectionState *gSelectionState;
+extern volatile CampaignState *gSelectionState;
 
 int appendSelection(unsigned char id) {
     gSelectionState->ids[gSelectionState->count++] = id;

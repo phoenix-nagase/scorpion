@@ -119,3 +119,28 @@ Makefile exports that one symbol with objcopy for the assembly callers.
 Declaring it extern instead changes the addressing sequence and adds
 eight bytes to the frame presentation routine. Check the counter's
 address in the link map when changing the toolchain.
+
+### Disc caches and interrupt storage
+
+Boot and LOADER each use 64 file records of 24 bytes followed by 128
+directory records of 44 bytes. In boot the first directory starts at
+0x800205A8. The path table reader writes its one-based ID there and its
+parent four bytes later. The search loop starts at the parent field.
+The cache ends before the word at 0x80021BA8. The size annotations in
+the symbol files keep references inside these arrays relative to their
+bases. Export both common symbols for assembly callers as for the frame
+counter. Using -fno-common here would move the zeroes to initialized data.
+
+The interrupt reset clears 0x419 words per program. The C definitions
+cover the state, handler table, flags and stack within this range.
+The second halfword of the state is also read as the in-interrupt flag.
+The overall cleared range in STOP still needs independent confirmation.
+
+### MISSEL division and compiler probes
+
+The vector unit matches at -O2 -G0 with ASPSX 2.09 and --expand-div.
+The assembler needs -march=mips2 for the original division traps. Keep
+this override local to the object and leave the compiler target alone.
+Stagecoach trycc uses -march=r3000 for this path, so verify with the
+Makefile until the probe accepts a per-unit assembler architecture.
+The gas probe also raised ValueError on unsplit camera routines.
