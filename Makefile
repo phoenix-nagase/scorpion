@@ -89,8 +89,13 @@ setup:
 	$(PYTHON) tools/extract.py "$(DISC)"
 
 $(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o: SDATA_G := 4
+$(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
-O2_UNITS := shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos
+O1_UNITS := shared/hud shared/sound_slots game/motion gamevs/motion tittle/save shared/pad game/pools gamevs/pools tittle/pair tittle/pair_alt
+O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
+$(O1_OBJECTS): CC1FLAGS += -O1
+
+O2_UNITS := shared/save_compare missel/save missel/selection movie/stream shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos
 O2_OBJECTS := $(O2_UNITS:%=$(BUILD)/src/%.c.o)
 $(O2_OBJECTS): CC1FLAGS += -O2
 

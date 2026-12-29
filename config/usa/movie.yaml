@@ -39,6 +39,8 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x964, asm, movie]
+      - [0xECC, c, movie/stream]
+      - [0x159C, asm, after_stream]
       - [0x587C, c, shared/clut]
       - [0x5894, asm, movie_tail]
       - [0x70E8, c, shared/cd_api]
@@ -48,5 +50,7 @@ segments:
       - [0x7918, c, shared/cd_pos]
       - [0x7A9C, asm, after_cd]
       - [0x1605C, data]
+      - { start: 0x2A138, type: .sdata, name: movie/stream, linker_section_order: .data }
+      - [0x2A164, data, movie_end]
       - { start: 0x2A1B8, type: bss, vram: 0x8004D1B8 }
   - [0x2A800]

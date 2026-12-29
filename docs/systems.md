@@ -1,0 +1,64 @@
+# US program matching notes
+
+The addresses below refer to the executable named in each section. All
+secondary programs load at the same address. Use the program selector
+when checking a match. Names describe observed behavior and can change
+as more callers are recovered.
+
+## GAME and GAMEVS
+
+| Group | GAME start | GAMEVS start | Functions in each |
+| --- | --- | --- | --- |
+| HUD sprite setup | 0x80025B40 | 0x800271BC | 1 |
+| Pool searches | 0x8002DCD0 | 0x8002B9A4 | 3 / 2 |
+| Movement and setters | 0x80031D00 | 0x8002E2BC | 10 |
+| Positioned sound | 0x800389F0 | 0x800353EC | 2 |
+
+Both games initialize two sprites and queue sounds into 16 slots.
+The queue returns 1 when full. Reset leaves the word at offset 0x10
+untouched. Both paths use the same C objects.
+
+Small object searches cover 32 entries in GAME and 16 in GAMEVS. Effect
+searches cover 96 and 64 entries respectively. Both initialize two scale
+fields to 4096. GAME also clears the word at offset 0x94.
+
+Both movement routines clamp Y against an upper limit. The following
+eight setters access fields 0x10 bytes farther into the GAMEVS record.
+For example, the GAMEVS setter at offset 0x160 corresponds by sequence
+to GAME offset 0x150. An isolated strict twin at 0x160 would suggest
+a different pairing. Leave these field names open until callers confirm
+their roles.
+
+The HUD draw loop remains in assembly because GCC replaces a division
+in the remainder calculation. The GAMEVS object search at 0x8002B920
+also remains open because the index multiplication differs.
+
+## TITTLE and MISSEL
+
+The save groups begin at 0x8002F6A4 and 0x8003CEC8 respectively. Eight
+396-byte slots follow a 512-byte header. The checksum adds each of the
+first 197 halfwords and its zero-based index modulo 65536. On failure,
+both programs preserve the 376-byte payload, clear the next 18 bytes
+and replace the checksum. TITTLE also reports the error.
+
+The independent comparison routine checks 0x3FB words. The controller
+initializer supplies two 16-byte buffers. Both routines link from shared
+sources. The save groups use different optimization settings.
+
+Two TITTLE callbacks change pairs of menu entry flags. The corresponding
+option labels are unknown. MISSEL appends and removes IDs in two lists.
+The list sizes are inferred from adjacent fields and serialization.
+Removal shifts the remaining entries and resets the primary index
+when removing from the primary list.
+
+## MOVIE
+
+Nine routines from 0x80023ECC up to 0x8002459C handle buffer setup,
+stream control, frame retrieval and slice upload. The frame reader
+checks two signature words, updates the display rectangles when the
+dimensions change and centers the image. The callback advances the
+slice horizontally and switches output buffers after the final slice.
+
+The stream unit uses -O2 -G8 and owns 44 bytes of small data starting
+at 0x8004D138. The disc position immediately before them remains external.
+The main dispatcher and the precise callback signature still need work.

@@ -42,7 +42,7 @@ references before assigning any further storage to STOP.
   those under R3000. Only the generated assembly for secondary programs
   uses MIPS II mode. C and boot assembly retain the R3000 target.
 - Stagecoach parses per-unit compiler flags from Makefile object lists.
-  Keep the intermediate `CLUT_OBJECTS` variable so `trycc.py` sees the
+  Keep the `O1_OBJECTS` and `O2_OBJECTS` variables so `trycc.py` sees the
   same optimization setting as Make.
 
 ## Compiler work to revisit

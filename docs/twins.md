@@ -3,7 +3,8 @@
 LOADER is the best starting point for matching the remaining boot library
 code. Of the 122 detected boot functions, 103 have strict twins in LOADER
 covering 19,656 bytes. Five of these pairings are ambiguous. The 19 without
-a twin are the 16 converted functions, startup, InitHeap and Exec.
+a twin are the 16 boot-specific C functions, startup, InitHeap and Exec.
+The strict matches include 21 shared CD routines now in C.
 
 Start with CdSearchFile at `0x800170E0` in boot and `0x80035E28` in LOADER.
 The 2,736-byte function at `0x80017F3C` has a strict twin at `0x80036C84`.
@@ -26,34 +27,34 @@ Function boundaries can move as the split improves.
 
 | Source | Target | Target functions | Strict | GP | Near | Unmatched | Ambiguous |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| game | gamevs | 928 | 769 | 0 | 24 | 135 | 7 |
-| game | stop | 632 | 391 | 0 | 82 | 159 | 31 |
-| game | loader | 586 | 478 | 0 | 1 | 107 | 10 |
-| game | movie | 381 | 340 | 0 | 4 | 37 | 10 |
-| game | missel | 1075 | 663 | 1 | 18 | 393 | 24 |
-| game | tittle | 805 | 573 | 0 | 3 | 229 | 8 |
-| game | main | 122 | 91 | 0 | 0 | 31 | 5 |
-| gamevs | stop | 632 | 389 | 0 | 83 | 160 | 31 |
-| gamevs | loader | 586 | 479 | 0 | 1 | 106 | 10 |
-| gamevs | movie | 381 | 340 | 0 | 4 | 37 | 10 |
-| gamevs | missel | 1075 | 661 | 1 | 18 | 395 | 24 |
-| gamevs | tittle | 805 | 572 | 0 | 4 | 229 | 8 |
-| gamevs | main | 122 | 91 | 0 | 0 | 31 | 5 |
-| stop | loader | 586 | 316 | 0 | 73 | 197 | 20 |
-| stop | movie | 381 | 199 | 0 | 74 | 108 | 20 |
-| stop | missel | 1075 | 400 | 1 | 82 | 592 | 33 |
-| stop | tittle | 805 | 415 | 0 | 89 | 301 | 32 |
-| stop | main | 122 | 67 | 0 | 13 | 42 | 5 |
+| game | gamevs | 929 | 770 | 0 | 24 | 135 | 11 |
+| game | stop | 633 | 392 | 0 | 82 | 159 | 35 |
+| game | loader | 586 | 479 | 0 | 1 | 106 | 10 |
+| game | movie | 381 | 341 | 0 | 4 | 36 | 10 |
+| game | missel | 1076 | 664 | 1 | 18 | 393 | 28 |
+| game | tittle | 806 | 574 | 0 | 3 | 229 | 12 |
+| game | main | 122 | 92 | 0 | 0 | 30 | 5 |
+| gamevs | stop | 633 | 390 | 0 | 83 | 160 | 35 |
+| gamevs | loader | 586 | 480 | 0 | 1 | 105 | 10 |
+| gamevs | movie | 381 | 341 | 0 | 4 | 36 | 10 |
+| gamevs | missel | 1076 | 662 | 1 | 18 | 395 | 28 |
+| gamevs | tittle | 806 | 573 | 0 | 4 | 229 | 12 |
+| gamevs | main | 122 | 92 | 0 | 0 | 30 | 5 |
+| stop | loader | 586 | 317 | 0 | 73 | 196 | 20 |
+| stop | movie | 381 | 200 | 0 | 74 | 107 | 20 |
+| stop | missel | 1076 | 401 | 1 | 82 | 592 | 36 |
+| stop | tittle | 806 | 416 | 0 | 89 | 301 | 35 |
+| stop | main | 122 | 68 | 0 | 13 | 41 | 5 |
 | loader | movie | 381 | 345 | 0 | 5 | 31 | 10 |
-| loader | missel | 1075 | 491 | 2 | 7 | 575 | 19 |
-| loader | tittle | 805 | 483 | 1 | 4 | 317 | 19 |
+| loader | missel | 1076 | 493 | 2 | 7 | 574 | 20 |
+| loader | tittle | 806 | 485 | 1 | 4 | 316 | 20 |
 | loader | main | 122 | 103 | 0 | 0 | 19 | 5 |
-| movie | missel | 1075 | 350 | 2 | 3 | 720 | 20 |
-| movie | tittle | 805 | 353 | 1 | 4 | 447 | 20 |
+| movie | missel | 1076 | 352 | 2 | 3 | 719 | 21 |
+| movie | tittle | 806 | 355 | 1 | 4 | 446 | 21 |
 | movie | main | 122 | 93 | 0 | 0 | 29 | 5 |
-| missel | tittle | 805 | 644 | 2 | 1 | 158 | 10 |
-| missel | main | 122 | 91 | 0 | 0 | 31 | 5 |
-| tittle | main | 122 | 91 | 0 | 0 | 31 | 5 |
+| missel | tittle | 806 | 645 | 2 | 1 | 158 | 14 |
+| missel | main | 122 | 92 | 0 | 0 | 30 | 5 |
+| tittle | main | 122 | 92 | 0 | 0 | 30 | 5 |
 
 ## Reproduce
 

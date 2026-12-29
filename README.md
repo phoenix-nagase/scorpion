@@ -15,12 +15,12 @@ function boundaries are refined.
 | --- | --- | --- | --- | --- |
 | main | `SLUS_000.01` | ✅ | 37 / 122 functions, 7,048 / 24,432 bytes | 60 / 122 functions |
 | loader | `X/LOADER.EXE` | ✅ | 22 / 586 functions, 2,508 / 134,660 bytes | 36 / 586 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 22 / 381 functions, 2,508 / 87,716 bytes | 36 / 381 functions |
-| game | `X/GAME.EXE` | ✅ | 22 / 1,104 functions, 2,508 / 378,152 bytes | 36 / 1,104 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 22 / 929 functions, 2,508 / 286,400 bytes | 36 / 929 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 31 / 381 functions, 4,252 / 87,716 bytes | 45 / 381 functions |
+| game | `X/GAME.EXE` | ✅ | 38 / 1,104 functions, 3,796 / 378,152 bytes | 44 / 1,104 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 37 / 929 functions, 3,612 / 286,400 bytes | 43 / 929 functions |
 | stop | `X/STOP.EXE` | ✅ | 22 / 633 functions, 2,508 / 131,536 bytes | 36 / 633 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 22 / 1,076 functions, 2,508 / 295,512 bytes | 36 / 1,076 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 22 / 806 functions, 2,508 / 195,472 bytes | 36 / 806 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 35 / 1,076 functions, 3,532 / 295,512 bytes | 55 / 1,076 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 33 / 806 functions, 3,400 / 195,472 bytes | 54 / 806 functions |
 
 
 After verifying a build, refresh this table with
@@ -63,7 +63,8 @@ routine matches in each program at -O2 with GCC 2.6.3.
 .venv/bin/python tools/trycc.py -p game src/shared/clut.c 0x800566B8 24
 ```
 
-See [build notes](docs/build.md) for memory layout and open questions.
+See [build notes](docs/build.md) for memory layout and [program notes](docs/systems.md)
+for gameplay, save data, menu and movie routines.
 
 The [twins report](docs/twins.md) compares all 28 pairs of programs.
 LOADER shares 103 strict function matches with the boot executable.
