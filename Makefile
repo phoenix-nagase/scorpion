@@ -88,14 +88,24 @@ setup:
 	@test -n "$(DISC)" || { echo "usage: make setup DISC=/path/to/disc.bin"; exit 1; }
 	$(PYTHON) tools/extract.py "$(DISC)"
 
-$(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o: SDATA_G := 4
+$(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o \
+$(BUILD)/src/loader/dispatch.c.o $(BUILD)/src/loader/number.c.o $(BUILD)/src/loader/text.c.o: SDATA_G := 4
 $(BUILD)/src/movie/stream.c.o: SDATA_G := 8
 
-O1_UNITS := shared/hud shared/sound_slots game/motion gamevs/motion tittle/save shared/pad game/pools gamevs/pools tittle/pair tittle/pair_alt
+# maspsx emits the frame counter as a local .sbss symbol. Other LOADER
+# objects also reference it. Export the symbol without changing its bytes.
+$(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
+
+O1_UNITS := game/damping gamevs/damping tittle/script tittle/animation shared/disc_ready \
+            shared/hud shared/sound_slots game/motion gamevs/motion tittle/save shared/pad \
+            game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
 
-O2_UNITS := shared/save_compare missel/save missel/selection movie/stream shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos
+O2_UNITS := shared/callback shared/stream_copy shared/clear_interrupt shared/clear_dma shared/clear_vblank \
+            loader/dispatch loader/number loader/text \
+            shared/save_compare missel/save missel/selection movie/stream \
+            shared/clut shared/cd_api shared/cd_control shared/cd_read shared/cd_stream shared/cd_pos
 O2_OBJECTS := $(O2_UNITS:%=$(BUILD)/src/%.c.o)
 $(O2_OBJECTS): CC1FLAGS += -O2
 
@@ -125,6 +135,7 @@ $(BUILD)/%.c.o: %.c
 	    mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s; fi
 	$(MASPSX) $(MASPSXFLAGS) < $(BUILD)/$*.s > $(BUILD)/$*.masm
 	$(AS) $(ASFLAGS) -o $@ $(BUILD)/$*.masm
+	$(if $(EXPORT_SYMBOL),$(OBJCOPY) --globalize-symbol=$(EXPORT_SYMBOL) $@)
 
 .PRECIOUS: $(BUILD)/%.text
 $(BUILD)/%.text: $(BUILD)/%.elf

@@ -51,6 +51,16 @@ segments:
       - [0x32A0, c, shared/cd_stream]
       - [0x34C0, c, shared/cd_pos]
       - [0x3644, asm, after_cd]
+      - [0x6B9C, c, shared/stream_copy]
+      - [0x6BF4, asm, after_stream_copy]
+      - [0x6C04, c, shared/callback]
+      - [0x6D4C, asm, after_callback]
+      - [0x721C, c, shared/clear_interrupt]
+      - [0x7248, asm, after_clear_interrupt]
+      - [0x75D0, c, shared/clear_dma]
+      - [0x75FC, asm, after_clear_dma]
+      - [0x7730, c, shared/clear_vblank]
+      - [0x775C, asm, after_clear_vblank]
       - [0x7950, data]
       - { start: 0x9DC0, type: .sdata, name: bootmain, linker_section_order: .data }
       - { start: 0x9DC4, type: .sdata, name: disc_queue, linker_section_order: .data }

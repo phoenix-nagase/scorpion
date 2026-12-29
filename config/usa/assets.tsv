@@ -11,7 +11,7 @@ missel/data/0.rodata	2D8	30C	difficulty and start prompts
 missel/data/0.rodata	3D0	1964	mission briefings
 missel/data/0.rodata	1B6C	1BE0	memory card prompts
 tittle/data/0.rodata	274	2A8	title text
-tittle/data/0.rodata	364	3D8	memory card prompts
+tittle/data/2C0.rodata	364	3D8	memory card prompts
 tittle/data/30E24.data	30E24	95A24	14 TIM images
 tittle/data/30E24.data	95A24	95E78	SEQ
 tittle/data/30E24.data	9764C	F832C	VAB body and header

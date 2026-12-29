@@ -105,3 +105,17 @@ correspondence. SDK names and prototypes are inferred from the binaries.
 STOP has callback storage beyond its padded image. The symbol pins reflect
 its observed accesses. The full cleared range is still unknown, so twins
 can miss routines whose references fall outside the configured end.
+
+### Shared callbacks and LOADER small data
+
+Each program links 14 further functions for stream copying and limits,
+callback dispatch, interrupt masks and clearing state. The three clear
+loops compile identically. Their positions and callers distinguish them.
+
+LOADER's dispatch unit uses -O2 -G4. The frame counter belongs at
+0x8005F3CC, immediately before the BSS address in the executable header.
+maspsx emits its common definition as a local symbol in .sbss. The
+Makefile exports that one symbol with objcopy for the assembly callers.
+Declaring it extern instead changes the addressing sequence and adds
+eight bytes to the frame presentation routine. Check the counter's
+address in the link map when changing the toolchain.

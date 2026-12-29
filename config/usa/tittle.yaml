@@ -36,7 +36,12 @@ segments:
     bss_size: 0x2324C
     subsegments:
       - [0x0, rodata]
+      - [0x2A8, .rodata, tittle/script]
+      - [0x2C0, rodata]
       - [0x11CC, asm, tittle]
+      - [0x6ACC, c, tittle/script]
+      - [0x7684, c, tittle/animation]
+      - [0x8098, asm, after_animation]
       - [0xA620, c, tittle/pair]
       - [0xA680, asm, after_pair]
       - [0xB9A8, c, tittle/pair_alt]
@@ -55,6 +60,15 @@ segments:
       - [0x1FC30, c, shared/cd_stream]
       - [0x1FE50, c, shared/cd_pos]
       - [0x1FFD4, asm, after_cd]
+      - [0x229EC, c, shared/stream_copy]
+      - [0x22A44, c, shared/callback]
+      - [0x22B8C, asm, after_callback]
+      - [0x2305C, c, shared/clear_interrupt]
+      - [0x23088, asm, after_clear_interrupt]
+      - [0x23428, c, shared/clear_dma]
+      - [0x23454, asm, after_clear_dma]
+      - [0x23668, c, shared/clear_vblank]
+      - [0x23694, asm, after_clear_vblank]
       - [0x30E24, data]
       - { start: 0xFFF24, type: bss, vram: 0x80122F24 }
   - [0x100000]

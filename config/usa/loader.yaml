@@ -39,6 +39,12 @@ segments:
     subsegments:
       - [0x0, rodata]
       - [0x1028, asm, loader]
+      - [0x1040, c, loader/dispatch]
+      - [0x1424, asm, after_dispatch]
+      - [0x1684, c, loader/number]
+      - [0x17AC, asm, after_number]
+      - [0x187C, c, loader/text]
+      - [0x1968, asm, after_text]
       - [0xB454, c, shared/clut]
       - [0xB46C, asm, loader_tail]
       - [0x109D8, c, shared/cd_api]
@@ -47,6 +53,19 @@ segments:
       - [0x10FE8, c, shared/cd_stream]
       - [0x11208, c, shared/cd_pos]
       - [0x1138C, asm, after_cd]
+      - [0x148E4, c, shared/stream_copy]
+      - [0x1493C, asm, after_stream_copy]
+      - [0x1495C, c, shared/callback]
+      - [0x14AA4, asm, after_callback]
+      - [0x14F74, c, shared/clear_interrupt]
+      - [0x14FA0, asm, after_clear_interrupt]
+      - [0x15340, c, shared/clear_dma]
+      - [0x1536C, asm, after_clear_dma]
+      - [0x15580, c, shared/clear_vblank]
+      - [0x155AC, asm, after_clear_vblank]
       - [0x21EAC, data]
+      - { start: 0x3C274, type: .sdata, name: loader/dispatch, linker_section_order: .data }
+      - [0x3C284, data, loader_end]
+      - { start: 0x3C3CC, type: .sbss, name: loader/dispatch, vram: 0x8005F3CC }
       - { start: 0x3C3D0, type: bss, vram: 0x8005F3D0 }
   - [0x3C800]

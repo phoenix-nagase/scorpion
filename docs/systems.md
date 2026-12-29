@@ -62,3 +62,43 @@ slice horizontally and switches output buffers after the final slice.
 The stream unit uses -O2 -G8 and owns 44 bytes of small data starting
 at 0x8004D138. The disc position immediately before them remains external.
 The main dispatcher and the precise callback signature still need work.
+
+## LOADER
+
+The dispatch unit starts at 0x80024040. Its main loop alternates two
+frame buffers, resets four ordering tables, runs updates, flushes the
+text queue and presents the frame. On exit it copies the next program
+ID from offset 0x1BC in shared memory to the first word at 0x80010000.
+The number formatter and text flush match separately. Glyph setup and
+the underlying text writer at 0x80024530 remain open.
+
+## TITTLE menu scripts
+
+The 35 consecutive handlers at 0x80029ACC–0x8002B098 (end exclusive)
+use the argument count from the opcode table to advance the program
+counter. Waiting handlers can return with the same counter. Clearing
+flag 2 resets the object's state and walks two linked lists to reset
+its scripts. Positions generally use eight fractional bits. The lower
+value handler compares against a scaled target but clamps against the
+unscaled argument, as in the executable.
+
+The six-way channel switch owns the 24 bytes at 0x800232A8. The next
+raw read-only data split starts at image offset 0x2C0. The card prompts
+remain in that split and still count as assets.
+
+## Flight and disc updates
+
+Pitch and roll damping approach zero without crossing it. The inferred
+rate fields at 0x154 and 0x164 move by 0x10 in GAMEVS. Compare both
+routines in order before transferring names between the programs.
+
+Both programs copy up to 25 disc IDs, stop at zero and initialize the
+mixing coefficients. The callback copies eight result bytes on status
+1 and sets a completion flag on status 4. Its status parameter matches
+as an int. Revisit the byte-sized SDK callback prototype when matching
+the registration site.
+
+The decompressor and texture upload remain in assembly. For the fixed
+point multiply at GAME 0x800313C8, the tested assembler modes emitted
+two fewer no-ops after the product read. Check instruction scheduling
+before changing the arithmetic.
