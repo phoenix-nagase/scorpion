@@ -21,7 +21,7 @@ MASPSX      := $(PYTHON) $(MASPSX_DIR)/maspsx.py
 # The same options as [build] in stagecoach.toml: the tools compile a
 # candidate with those.
 SDATA_G     ?= 0
-MASPSXFLAGS = --aspsx-version=2.34 -G$(SDATA_G)
+MASPSXFLAGS = --aspsx-version=2.21 -G$(SDATA_G)
 CC1FLAGS    = -quiet -O0 -G$(SDATA_G)
 CPPFLAGS    := -lang-c -undef -D__GNUC__=2 -D__GNUC_MINOR__=6 -Iinclude -Ibuild/$(REGION) $(REGION_DEF)
 # A syntax-only pass with the host compiler first: cc1 2.6.3 crashes on an
@@ -82,6 +82,8 @@ setup:
 	@test -n "$(DISC)" || { echo "usage: make setup DISC=/path/to/disc.bin"; exit 1; }
 	$(PYTHON) tools/extract.py "$(DISC)"
 
+$(BUILD)/src/bootmain.c.o $(BUILD)/src/disc_queue.c.o: SDATA_G := 4
+
 # The palette lookup routine matches with optimization in each X/ program.
 CLUT_UNITS := game/clut gamevs/clut loader/clut movie/clut stop/clut tittle/clut missel/clut
 CLUT_OBJECTS := $(CLUT_UNITS:%=$(BUILD)/src/%.c.o)
@@ -108,7 +110,7 @@ $(BUILD)/%.c.o: %.c
 	@$(if $(SYNTAX_CHECK),$(SYNTAX_CHECK) $<)
 	$(CPP) $(CPPFLAGS) $< $(BUILD)/$*.i
 	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s
-	@if [ "$(SDATA_G)" != 0 ]; then \
+	@if [ "$(SDATA_G)" != 0 ] && [ "$(lastword $(filter -O%,$(CC1FLAGS)))" != "-O0" ]; then \
 	    $(PYTHON) tools/ungpopt.py $(BUILD)/$*.s $(BUILD)/$*.s.tmp && \
 	    mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s; fi
 	$(MASPSX) $(MASPSXFLAGS) < $(BUILD)/$*.s > $(BUILD)/$*.masm

@@ -46,7 +46,7 @@ references before assigning any further storage to STOP.
 
 ## Compiler work to revisit
 
-The three boot routines match at -O0 and the seven copies of GetClut
+The initial frame routines match at -O0 and the seven copies of GetClut
 match at -O2. These small samples cannot distinguish all compiler
 versions or small-data thresholds. Test longer functions with control
 flow, calls and global references before selecting defaults.
@@ -60,3 +60,24 @@ flow, calls and global references before selecting defaults.
   code from shared library code before inferring flags for each unit.
 - Refine the rodata, data and small-data boundaries as symbols are
   identified. The current coarse splits establish reproducible builds.
+
+## Boot compiler and linker notes
+
+The sixteen routines from `0x80013A6C` to `0x80014C40` match at -O0.
+The dispatcher and queue own small globals and use -G4. The file index,
+sort and frame units use -G0. ASPSX 2.21 mode reproduces the address
+expansion in main that differed with 2.34. The seven GetClut copies
+also match in 2.21 mode. These are verified build settings, though
+other compiler and assembler versions may also match.
+
+Stagecoach limitations encountered during boot matching
+
+- `ungpopt.py` assumes deferred function bodies. GCC 2.6.3 at -O0 leaves
+  them in place and can emit a trailing common. The Makefile skips
+  the reordering pass at -O0 to avoid rejecting this output.
+- `trycc.py` cannot resolve the queue's section-relative .sbss relocation
+  in isolation. Check `gReadUnknown` at `0x8001BDE0` in the final ELF and
+  run the full verifier. The startup code saves its return address in
+  the preceding word.
+- Splat merged a BIOS stub with the next routine. Pinning the function
+  at `0x80014C90` separates the two. Recompute twins after boundary edits.

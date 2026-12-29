@@ -13,7 +13,7 @@ function boundaries are refined.
 
 | Program | Disc file | Exact | In C | Named |
 | --- | --- | --- | --- | --- |
-| main | `SLUS_000.01` | ✅ | 3 / 121 functions, 152 / 24,436 bytes | 5 / 121 functions |
+| main | `SLUS_000.01` | ✅ | 16 / 122 functions, 4,564 / 24,432 bytes | 35 / 122 functions |
 | loader | `X/LOADER.EXE` | ✅ | 1 / 586 functions, 24 / 134,660 bytes | 3 / 586 functions |
 | movie | `X/MOVIE.EXE` | ✅ | 1 / 381 functions, 24 / 87,716 bytes | 3 / 381 functions |
 | game | `X/GAME.EXE` | ✅ | 1 / 1,103 functions, 24 / 378,156 bytes | 3 / 1,103 functions |
@@ -50,10 +50,10 @@ changing segment boundaries or symbols, then run `make verify` separately.
 ## Matching notes
 
 The entry point at 0x800139B0 clears 0x8001BDDC–0x80022474 (exclusive)
-and sets gp to 0x8001BDC0. The first three functions after startup
-match with GCC 2.6.3, -O0, -G0 and maspsx in ASPSX 2.34 mode.
-These settings are provisional for the remaining code. Names in
-`src/frame.c` are inferred from the loop at 0x80013D08.
+and sets gp to 0x8001BDC0. All 16 functions between startup and the
+first BIOS stub now match in C. The [boot walkthrough](docs/boot.md)
+traces the program selection, disc queue and handoff to the next executable.
+The boot C units use GCC 2.6.3 at -O0 with -G0 or -G4 and ASPSX 2.21 mode.
 
 All seven secondary programs load at 0x80023000. Select one explicitly
 with `-p` when testing a candidate. For example, the palette lookup
@@ -65,8 +65,8 @@ routine matches in each program at -O2 with GCC 2.6.3.
 
 See [build notes](docs/build.md) for memory layout and open questions.
 
-The next boot function is main at 0x80013B04. Split it from the start of
-the boot assembly segment in `config/usa/main.yaml` to work on it.
+The [twins report](docs/twins.md) compares all 28 pairs of programs.
+LOADER shares 103 strict function matches with the boot executable.
 See [Stagecoach's matching guide](tools/docs/agents.md).
 
 The build files and headers are adapted from Stagecoach's stand-in

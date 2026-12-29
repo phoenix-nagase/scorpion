@@ -40,7 +40,15 @@ segments:
       - [0x0, rodata]
       - [0x19A8, asm, crt0]
       - [0x1A6C, c, frame]
-      - [0x1B04, asm, boot]
+      - [0x1B04, c, bootmain]
+      - [0x1DCC, c, file_index]
+      - [0x2060, c, disc_queue]
+      - [0x2948, c, disc_sort]
+      - [0x2C40, asm, sdk]
       - [0x7950, data]
-      - { start: 0x9DDC, type: bss, vram: 0x8001BDDC }
+      - { start: 0x9DC0, type: .sdata, name: bootmain, linker_section_order: .data }
+      - { start: 0x9DC4, type: .sdata, name: disc_queue, linker_section_order: .data }
+      - { start: 0x9DDC, type: sbss, vram: 0x8001BDDC, name: crt0_save }
+      - { start: 0x9DDC, type: .sbss, vram: 0x8001BDE0, name: disc_queue }
+      - { start: 0x9DDC, type: bss, vram: 0x8001BDE4 }
   - [0xA000]
