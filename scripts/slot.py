@@ -73,7 +73,60 @@ def schedule_bounds(m):
     return "\t.set\tnoreorder\n" + m['branch'] + m['check'] + "\t.set\treorder\n" + m['skip']
 
 
+# The sequence handler has one spilled halfword argument. Its C declaration
+# reserves a private slot for it before the compiler's spill area. Locate
+# both slots from compiler output so the pass needs no frame offsets.
+SCRATCH = re.compile(r"(?m)^\t# halfword spill (\d+)\(\$sp\)$")
+HALF = re.compile(r"(?m)^\t(sh|lhu?)\t\$\d+,(\d+)\(\$sp\)$")
+LOOP = re.compile(
+    r"(?m)^(\$L\d+):\n(\tsll\t\$16,\$17,16\n)"
+    r"(\tsra\t\$16,\$16,16\n(?:[^:\n]*\n){1,40}\tslt\t\$2,\$17,\$2\n)"
+    r"\tbne\t\$2,\$0,\1\n"
+)
+MASK = re.compile(
+    r"(?m)^(\tbeq\t\$2,\$0,\$L\d+\n)"
+    r"( #APP\n\t# halfword spill \d+\(\$sp\)\n #NO_APP\n)"
+    r"(\tandi\t\$3,\$22,0x00ff\n)"
+)
+
+
+def schedule_spill(text):
+    scratch = SCRATCH.findall(text)
+    if len(scratch) != 1 or text.count("\t.end\t") != 1:
+        return text
+    dest = int(scratch[0])
+    stores = [int(n) for op, n in HALF.findall(text) if op == "sh" and int(n) > dest]
+    if len(stores) != 1 or dest % 4 or stores[0] <= dest:
+        return text
+    source = stores[0]
+    for line in SCRATCH.sub("", text).splitlines():
+        ref = re.search(r",(\d+)\(\$sp\)", line)
+        if ref:
+            offset = int(ref[1])
+            if dest <= offset < dest + 4 or (
+                    source <= offset < source + 2 and (offset != source or not HALF.fullmatch(line))):
+                return text
+    text = HALF.sub(lambda m: m[0].replace(f",{source}(", f",{dest}("), text)
+    # The annotated loop's sign-extension scratch dies on exit. Reuse
+    # the next iteration's first shift on the back edge. The byte mask
+    # is also safe on either edge, but repeated on fall-through.
+    text = LOOP.sub(r"\1:\n\2\1_next:\n\3\t.set\tnoreorder\n"
+                    r"\tbne\t$2,$0,\1_next\n\2\t.set\treorder\n", text)
+    return MASK.sub(r"\t.set\tnoreorder\n\1\3\t.set\treorder\n\2\3", text)
+
+
+# Some compiler/assembler combinations left an explicit load delay
+# between the halves of an unaligned word. Enable only for those units.
+PAIR = re.compile(r"(?m)^(\tlwl\t(\$\d+),(\d+)\((\$\d+)\)\n)"
+                  r"(?=\tlwr\t\2,(\d+)\(\4\)\n)")
+
+
+def space_pairs(text):
+    return PAIR.sub(lambda m: m[1] + ("\tnop\n" if int(m[3]) == int(m[5]) + 3 else ""), text)
+
+
 def prepare(text):
+    text = schedule_spill(text)
     text = BOUNDS.sub(schedule_bounds, text)
     text = TAIL.sub(schedule_frame, ENTRY.sub(schedule_frame, text))
     for m in reversed(list(BRANCH.finditer(text))):
@@ -116,4 +169,5 @@ def prepare(text):
 
 
 if __name__ == '__main__':
-    sys.stdout.write(prepare(sys.stdin.read()))
+    text = prepare(sys.stdin.read())
+    sys.stdout.write(space_pairs(text) if "--space-pairs" in sys.argv else text)

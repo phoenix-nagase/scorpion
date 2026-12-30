@@ -356,6 +356,18 @@ first normal loads on either outcome in the lit variants. For the
 visibility tests and triangle emitters, turn off delayed branch filling
 and shorten jumps that lead directly to a leaf return.
 
+The subdivision functions use the scratch buffer as a recursion stack.
+Their packet writers take corner pointers in t0 through t3 and update a0.
+The packet pass schedules consecutive plane comparisons in delay slots
+and redirects the long-vector branch past a shift already in its slot.
+Keep the space in `.set noat` here. The assembler frontend drops the
+tab-separated directive, which leads to warnings about register 1.
+
+The sequence parameter handler marks a private stack slot for the
+track argument. The slot pass moves the halfword spill there and fills
+two delay slots in the marked unit. The title hex printer uses
+`--space-pairs` to keep a load delay between unaligned word halves.
+
 The terrain and heading code uses `scripts/slot.py` after the frame
 passes. It checks register use on both paths before moving a constant
 into a comparison's branch slot. Run `scripts/test_slot.py` and

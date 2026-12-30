@@ -270,7 +270,7 @@ segments:
       - [0x1AA50, c, shared/sequence_mode]
       - [0x1AC0C, c, shared/sequence_reset]
       - [0x1ACC8, c, shared/sequence_control]
-      - [0x1B008, asm, after_sequence_control]
+      - [0x1B008, c, shared/sequence_parameter]
       - [0x1B5E0, c, shared/tone_parameter]
       - [0x1B9D8, c, shared/sequence_bend]
       - [0x1BA80, c, shared/track_meta]

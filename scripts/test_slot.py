@@ -83,5 +83,30 @@ class SlotTest(unittest.TestCase):
             self.assertEqual(prepare(case), case)
 
 
+    def test_spill(self):
+        mark = "\t# halfword spill 24($sp)\n"
+        guard = "\tbeq\t$2,$0,$L4\n #APP\n" + mark + " #NO_APP\n"
+        mask = "\tandi\t$3,$22,0x00ff\n"
+        text = ("\tsh\t$8,48($sp)\n$L2:\n\tsll\t$16,$17,16\n\tsra\t$16,$16,16\n"
+                "\taddu\t$17,$17,1\n\tslt\t$2,$17,$2\n\tbne\t$2,$0,$L2\n" +
+                guard + mask + "$L4:\n\tlhu\t$9,48($sp)\n\t.end\ttest\n")
+        result = prepare(text)
+        self.assertEqual(result.count("24($sp)"), 3)
+        self.assertEqual(result.count(mask), 2)
+        self.assertIn("$L2_next\n\tsll\t$16,$17,16\n", result)
+        self.assertEqual(prepare(result), result)
+        for other in (text.replace(mark, ""), text * 2, "\tlw\t$8,24($sp)\n" + text,
+                      "\tsh\t$8,44($sp)\n" + text, "\tlw\t$8,48($sp)\n" + text):
+            self.assertEqual(prepare(other), other)
+
+    def test_word_pairs(self):
+        from slot import space_pairs
+        pair = "\tlwl\t$2,7($5)\n\tlwr\t$2,4($5)\n"
+        spaced = pair.replace("\tlwr", "\tnop\n\tlwr")
+        self.assertEqual(space_pairs(pair), spaced)
+        for other in (spaced, pair.replace("7(", "8("), pair.replace("$5", "$3", 1)):
+            self.assertEqual(space_pairs(other), other)
+
+
 if __name__ == '__main__':
     unittest.main()

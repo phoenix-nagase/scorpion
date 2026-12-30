@@ -4,7 +4,7 @@ extern void VSync(int);
 extern void updateVersusFrame(void);
 extern void initRoundScreen(void);
 extern void initVersusWorld(void);
-extern void func_8002E8FC(int);
+extern void initVersusFlight(int);
 extern void initFlightHud(int); /* PROTO: the caller passes a slot that the HUD initializer ignores */
 extern void initHudSprites(void);
 extern void initTextBuffers(void);
@@ -44,8 +44,8 @@ s32 runVersusRound(void) {
     initView();
     resetSoundSlots();
     initHudSprites();
-    func_8002E8FC(0);
-    func_8002E8FC(1);
+    initVersusFlight(0);
+    initVersusFlight(1);
     initFlightHud(0);
     initTextBuffers();
     gDiscState0 = 2;

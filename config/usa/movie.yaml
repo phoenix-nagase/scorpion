@@ -172,7 +172,7 @@ segments:
       - [0xF958, c, shared/sequence_mode]
       - [0xFB14, c, shared/sequence_reset]
       - [0xFBD0, c, shared/sequence_control]
-      - [0xFF10, asm, after_sequence_control]
+      - [0xFF10, c, shared/sequence_parameter]
       - [0x104E8, c, shared/tone_parameter]
       - [0x108E0, c, shared/sequence_bend]
       - [0x10988, c, shared/track_meta]

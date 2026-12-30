@@ -4,7 +4,7 @@ extern int gTitleDebugPage, gTitleCounter, gTitleStat0, gTitleStat1, gTitleStat2
 extern int gTitleScanline, gTitleMaxScanline, gMenuScriptError, gTitleTimer;
 extern char gTitleScanSeparator[], gTitleTimerSeparator[];
 extern short drawMenuDecimal(int, int, int, u16, u16);
-extern short func_80032EC0(short, short, int, u16);
+extern short printTitleHex(short, short, int, u16);
 extern short func_80032BF8(short, short, const char *);
 extern void drawTitleFont(void);
 
@@ -26,17 +26,17 @@ void drawTitleStats(void) {
         y += 16;
     } else {
         x += 16;
-        func_80032EC0(x, y, gTitleCounter, 8);
+        printTitleHex(x, y, gTitleCounter, 8);
         y += 16;
-        func_80032EC0(x, y, gTitleStat0, 8);
+        printTitleHex(x, y, gTitleStat0, 8);
         y += 16;
-        func_80032EC0(x, y, gTitleStat1, 8);
+        printTitleHex(x, y, gTitleStat1, 8);
         y += 16;
-        func_80032EC0(x, y, gTitleStat2, 8);
+        printTitleHex(x, y, gTitleStat2, 8);
         y += 16;
-        func_80032EC0(x, y, gTitleStat3, 8);
+        printTitleHex(x, y, gTitleStat3, 8);
         y += 16;
-        func_80032EC0(x, y, gTitleStat4, 8);
+        printTitleHex(x, y, gTitleStat4, 8);
         y += 16;
         x = 16;
     }
