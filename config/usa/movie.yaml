@@ -50,6 +50,8 @@ segments:
       - [0xECC, c, movie/stream]
       - [0x159C, c, movie/arith]
       - [0x15B8, asm, after_arith]
+      - [0x15C8, c, movie/pad_init]
+      - [0x16C8, c, movie/pad_changed]
       - [0x1740, c, movie/read_pad]
       - [0x1820, c, movie/pad_stop]
       - [0x1840, c, movie/buffer_address]

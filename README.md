@@ -12,13 +12,14 @@ the AIRCOMBAT disc dated 1995-08-22. The boot executable has SHA-1
 Each check covers the loadable image and the complete executable with its
 regenerated PS-X EXE header. Unconverted code builds from locally generated
 assembly. Counts include each copy of shared routines and may change as
-function boundaries are refined. See the [remaining assembly](docs/build.md#parked-matches) for a breakdown.
+function boundaries are refined. See the [remaining assembly](docs/build.md#runtime-and-graphics-assembly)
+for a breakdown.
 
 | Program | Disc file | Exact | In C | Named |
 | --- | --- | --- | --- | --- |
 | main | `SLUS_000.01` | ✅ | 105 / 123 functions, 24,028 / 24,428 bytes | 122 / 123 functions |
 | loader | `X/LOADER.EXE` | ✅ | 558 / 592 functions, 134,264 / 134,660 bytes | 587 / 592 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 358 / 385 functions, 87,028 / 87,708 bytes | 381 / 385 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 360 / 385 functions, 87,404 / 87,708 bytes | 384 / 385 functions |
 | game | `X/GAME.EXE` | ✅ | 1,071 / 1,121 functions, 377,744 / 378,204 bytes | 1,090 / 1,121 functions |
 | gamevs | `X/GAMEVS.EXE` | ✅ | 896 / 946 functions, 285,992 / 286,452 bytes | 914 / 946 functions |
 | stop | `X/STOP.EXE` | ✅ | 607 / 640 functions, 131,164 / 131,540 bytes | 632 / 640 functions |

@@ -1,20 +1,20 @@
 {
 "measures": {
 "total_code": 1534036,
-"matched_code": 1529956,
+"matched_code": 1530332,
 "total_data": 3450267,
 "matched_data": 60831,
 "total_functions": 5714,
-"matched_functions": 5379,
-"complete_code": 1529956,
+"matched_functions": 5381,
+"complete_code": 1530332,
 "complete_data": 60831,
-"total_units": 2734,
-"complete_units": 2605,
-"fuzzy_match_percent": 99.73403492486487,
-"matched_code_percent": 99.73403492486487,
+"total_units": 2736,
+"complete_units": 2607,
+"fuzzy_match_percent": 99.75854543178909,
+"matched_code_percent": 99.75854543178909,
 "matched_data_percent": 1.7630809441704076,
-"matched_functions_percent": 94.13720686034301,
-"complete_code_percent": 99.73403492486487,
+"matched_functions_percent": 94.17220861043052,
+"complete_code_percent": 99.75854543178909,
 "complete_data_percent": 1.7630809441704076
 },
 "units": [
@@ -16458,6 +16458,86 @@
 }
 },
 {
+"name": "movie/pad_changed",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 120,
+"matched_code": 120,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 120,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "moviePadChanged",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147632840
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/movie/pad_changed.c"
+}
+},
+{
+"name": "movie/pad_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 256,
+"matched_code": 256,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 256,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initMoviePad",
+"size": 256,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147632584
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "movie",
+"progress_categories": [
+"movie"
+],
+"source_path": "src/movie/pad_init.c"
+}
+},
+{
 "name": "movie/pad_stop",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -24409,13 +24489,13 @@
 "name": "movie/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 680,
+"total_code": 304,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 27,
+"total_functions": 25,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -24436,22 +24516,6 @@
 }
 },
 {
-"name": "initMoviePad",
-"size": 256,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147632584
-}
-},
-{
-"name": "func_800246C8",
-"size": 120,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147632840
-}
-},
-{
 "name": "func_8002484C",
 "size": 4,
 "fuzzy_match_percent": 0.0,
@@ -24460,7 +24524,7 @@
 }
 },
 {
-"name": "func_80024858",
+"name": "biosInitMoviePad",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -24476,7 +24540,7 @@
 }
 },
 {
-"name": "func_80024878",
+"name": "biosStartMoviePad",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -134760,20 +134824,20 @@
 "name": "movie",
 "measures": {
 "total_code": 87708,
-"matched_code": 87028,
+"matched_code": 87404,
 "total_data": 510601,
 "matched_data": 5033,
 "total_functions": 385,
-"matched_functions": 358,
-"complete_code": 87028,
+"matched_functions": 360,
+"complete_code": 87404,
 "complete_data": 5033,
-"total_units": 178,
-"complete_units": 170,
-"fuzzy_match_percent": 99.22470014137821,
-"matched_code_percent": 99.22470014137821,
+"total_units": 180,
+"complete_units": 172,
+"fuzzy_match_percent": 99.65339535732203,
+"matched_code_percent": 99.65339535732203,
 "matched_data_percent": 0.9857011639225148,
-"matched_functions_percent": 92.98701298701299,
-"complete_code_percent": 99.22470014137821,
+"matched_functions_percent": 93.50649350649351,
+"complete_code_percent": 99.65339535732203,
 "complete_data_percent": 0.9857011639225148
 }
 },

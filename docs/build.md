@@ -397,19 +397,17 @@ addresses outside the boot stack. MOVIE's `readMoviePad` uses ASPSX
 2.50 mode and `--short-jumps` to encode nearby forward jumps as
 unconditional branches without changing their delay slots.
 
-### Parked matches
+### MOVIE controller setup
 
-The only outstanding C candidates are two MOVIE controller routines.
-Together they account for 376 bytes.
-
-| Address | Bytes | Behavior and next check |
-| --- | ---: | --- |
-| `0x800245C8` | 256 | `initMoviePad` initializes two buffers and saves their status bytes. Check interleaved address loads and stores around the unrolled loop. The candidate has the correct size but differs in 48 of 64 words. |
-| `0x800246C8` | 120 | Compares the current controller status bytes with the saved values. Check paired address loads, the diagnostic call delay slot and the unreachable duplicate zero assignment at `0x8002472C`. |
-
-Both exhibit scheduling consistent with an IDO-style compiler. The
-compiler identity is unconfirmed. Try a compiler comparison before
-adding more scheduling rules to the GCC build.
+The two controller routines at `0x800245C8` and `0x800246C8` match with
+GCC 2.6.3 at `-O1 -G0 -fschedule-insns2` and ASPSX 2.50 mode. The
+original compiler is unknown. The build applies `scripts/pad.py` only to
+these two objects. It schedules split address loads, places the link at
+the top of the 24-byte frame and fills the diagnostic call delay slot.
+The comparison branch skips the redundant zero assignment at
+`0x8002472C` because its delay slot already sets the result to zero.
+Keep the copy when comparing the linked image. Run
+`python scripts/test_pad.py` to check the scheduling rules.
 
 ### Runtime and graphics assembly
 
@@ -423,10 +421,17 @@ entries remain in local assembly and contribute to the denominator.
 | Critical sections | 16 | 256 | Each program has two syscall wrappers. |
 | Subdivision entries | 24 | 192 | Eight two-instruction entries per graphics program initialize the scratch pointer and recursion depth before falling into the existing C routine. |
 | Isolated no-ops | 58 | 232 | The splitter counts these four-byte regions as separate functions. |
-| **Subtotal** | **333** | **3,704** | |
+| **Total** | **333** | **3,704** | |
 
 Keep the alternate entries separate when testing changes to function
 boundaries. For example, GAME 0x8006D000 sets up the first call while
 recursive calls enter `gsSplitF3` directly at 0x8006D008. A standalone C
 wrapper would introduce a second call or return. Changing how these
 entries or the isolated no-ops are classified would affect the report.
+
+All 58 four-byte entries are the first word in a generated assembly
+segment following a C unit. For example, MOVIE has three zero words at
+`0x8002484C` before the first BIOS wrapper. Only the first word has a
+function label. The zero words between adjacent 12-byte BIOS wrappers
+are already outside the function sizes. Review the split boundaries
+before treating any of these labels as independent entry points.

@@ -381,6 +381,8 @@ movie = [
     "src/movie/play.c",
     "src/movie/stream.c",
     "src/movie/arith.c",
+    "src/movie/pad_init.c",
+    "src/movie/pad_changed.c",
     "src/movie/read_pad.c",
     "src/movie/pad_stop.c",
     "src/movie/buffer_address.c",

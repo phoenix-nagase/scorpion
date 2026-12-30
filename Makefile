@@ -136,7 +136,7 @@ O1_UNITS := game/place_terrain game/heading_tape game/enemy_object game/projecti
             gamevs/world_sprites gamevs/unpack gamevs/unpack_chunk loader/read_pad \
             loader/relocate_files movie/decode_vlc movie/movie_dc movie/vlc_fallback \
             loader/index_files loader/project_actors gamevs/draw_horizon gamevs/draw_target \
-            movie/read_pad movie/pad_stop game/draw_horizon game/world_sprites \
+            movie/pad_init movie/pad_changed movie/read_pad movie/pad_stop game/draw_horizon game/world_sprites \
             game/init_mission_world gamevs/init_versus_world game/map_models gamevs/map_models \
             game/clear_mission_state gamevs/clear_header game/mission_object game/init_wingman \
             game/pilot_limits game/view_angles game/check_terrain gamevs/check_obstacles \
@@ -271,7 +271,7 @@ O1_UNITS := game/place_terrain game/heading_tape game/enemy_object game/projecti
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/place_terrain game/mission_lights game/run_alt_ending game/draw_ending_text \
+SCHEDULED_UNITS := movie/pad_init movie/pad_changed game/place_terrain game/mission_lights game/run_alt_ending game/draw_ending_text \
             game/mission_completion game/mission_failure game/wait_pilot_frame game/mission_two \
             game/get_terrain_height game/grid_model_flags game/unpack_flight gamevs/free_object \
             gamevs/nearest_threat gamevs/choose_vs_mesh gamevs/selection_effects gamevs/versus_frame \
@@ -768,6 +768,11 @@ $(BUILD)/src/movie/buffer_address.c.o: RETURN_OPTIONS := --address
 
 $(BUILD)/src/movie/pad_stop.c.o: RETURN_OPTIONS := --top-link
 
+PAD_SETUP := $(addprefix $(BUILD)/src/movie/,$(addsuffix .c.o,pad_init pad_changed))
+$(PAD_SETUP): scripts/pad.py scripts/slot.py
+$(PAD_SETUP): SCHEDULE_PAD := 1
+$(PAD_SETUP): MASPSXFLAGS := --aspsx-version=2.50 -G0
+
 MOVIE_PAD_OBJECTS := $(addprefix $(BUILD)/src/,$(addsuffix .c.o, movie/read_pad))
 $(MOVIE_PAD_OBJECTS): SLOT_OPTIONS := --short-jumps
 $(MOVIE_PAD_OBJECTS): MASPSXFLAGS := --aspsx-version=2.50 -G0
@@ -785,6 +790,7 @@ $(BUILD)/%.c.o: %.c
 	$(if $(SHARE_TAIL),$(PYTHON) scripts/tails.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(if $(SHARE_PROLOGUE),$(PYTHON) scripts/prologue.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(if $(SCHEDULE_PACKET),$(PYTHON) scripts/packet.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
+	$(if $(SCHEDULE_PAD),$(PYTHON) scripts/pad.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(if $(SCHEDULE_SLOT),$(PYTHON) scripts/slot.py $(SLOT_OPTIONS) < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(if $(SCHEDULE_SPRITE),$(PYTHON) scripts/sprite.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)
 	$(if $(SCHEDULE_TRACK),$(PYTHON) scripts/track.py < $(BUILD)/$*.s > $(BUILD)/$*.s.tmp && mv $(BUILD)/$*.s.tmp $(BUILD)/$*.s)

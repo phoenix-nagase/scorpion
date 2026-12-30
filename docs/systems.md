@@ -67,8 +67,13 @@ The stream unit uses -O2 -G8 and owns 44 bytes of small data starting
 at 0x8004D138. The disc position immediately before them remains external.
 The main dispatcher configures the stream and playback buffers and
 selects the controller skip mask. The exact callback signature needs
-further review. See [parked matches](build.md#parked-matches) for the
-two remaining controller routines.
+further review.
+
+`initMoviePad` registers two 34-byte buffers with the BIOS, fills both
+with 0xFF and saves the initial controller status bytes after starting
+polling. `moviePadChanged` returns 1 if either status changed and 0
+otherwise. Both routines report an error and return -1 for a nonzero
+mode. See the [controller build notes](build.md#movie-controller-setup).
 
 ## LOADER
 

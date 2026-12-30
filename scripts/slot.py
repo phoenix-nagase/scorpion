@@ -334,7 +334,7 @@ def prepare(text):
 LOCAL_JUMP = re.compile(r"(?m)^\tj\t(\$L\d+)\n")
 SHORT_LINE = re.compile(
     r"(?:\$L\d+:| #(?:NO_)?APP|\t#nop|\t\.set\t(?:no)?(?:reorder|macro)"
-    r"|\t(?:addu|addiu|beq|bne|j|lbu|li|lui|lw|move|or|ori|sll)"
+    r"|\t(?:addu|addiu|beq|bne|j|jal|la|lbu|li|lui|lw|move|or|ori|sb|sll)"
     r"\t[ \t$\w,().%-]+(?:#[^\n]*)?)?"
 )
 
