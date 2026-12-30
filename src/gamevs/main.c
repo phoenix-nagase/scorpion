@@ -11,7 +11,7 @@ extern void closeSoundDriver(void);
 extern void func_800244E8(void);
 extern s32 selectVersusRound(void);
 extern void runVersusRound(void);
-extern void func_8002BF24(void);
+extern void loadFlightResources(void);
 extern void initFlightPads(void);
 extern void func_8003F94C(int);
 extern void initDiscPlaylist(void *);
@@ -29,7 +29,7 @@ void main(void) {
     initDiscPlaylist(&gFlightPlaylist);
     ResetGraph(0);
     func_800244E8();
-    func_8002BF24();
+    loadFlightResources();
     SetGraphDebug(0);
     EnterCriticalSection();
     initFlightPads();

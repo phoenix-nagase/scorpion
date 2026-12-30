@@ -258,6 +258,7 @@ gteBlendShort = 0x80031868; // type:func
 gteBlendShortRaw = 0x800318F0; // type:func
 gteBlendUV = 0x80031978; // type:func
 gteBlendRGB = 0x800319D4; // type:func
+gteAccumulate = 0x80031D7C; // type:func
 gteInterpolateShort = 0x80031DFC; // type:func
 gteInterpolateUV = 0x80031E74; // type:func
 RotTransPers = 0x80031EC0; // type:func

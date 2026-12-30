@@ -54,7 +54,7 @@ void initStopScreen(void) {
 extern u16 gStopTracks[], *gStopPlaylist;
 extern int gMenuCdState, gMenuCdSync, gMenuCdMono, gStopCdActive;
 extern void initMenuPlaylist(u16 *);
-extern void func_80038AA4(void), func_80038AB8(void);
+extern void enableSoundMono(void), enableSoundStereo(void);
 extern void setMasterVolume(int, int);
 extern void setSoundMix(int, int, int);
 extern void setInputVolume(int, int, int);
@@ -67,10 +67,10 @@ void initStopAudio(void) {
     gMenuCdState = 0;
     gMenuCdSync = 0;
     if (gSharedState[7] == 1) {
-        func_80038AA4();
+        enableSoundMono();
         gMenuCdMono = 1;
     } else {
-        func_80038AB8();
+        enableSoundStereo();
         gMenuCdMono = 0;
     }
     setMasterVolume(127, 127);

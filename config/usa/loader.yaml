@@ -134,6 +134,7 @@ segments:
       - [0xE760, c, shared/gte_init]
       - [0xE7C8, c, shared/gte_blend]
       - [0xEA48, asm, after_gte_blend]
+      - [0xED7C, c, shared/gte_accumulate]
       - [0xEDFC, c, shared/gte_interpolate]
       - [0xEEBC, asm, after_gte_interpolate]
       - [0xEEC0, c, shared/project]

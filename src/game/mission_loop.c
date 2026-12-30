@@ -22,7 +22,7 @@ extern void func_80027E3C(void);
 extern void initWingman(void);
 extern void initMissionWorld(void);
 extern void initPilotLimits(void);
-extern void func_8002E45C(void);
+extern void startEngineVoice(void);
 extern void func_8002E8E4(void);
 extern void func_8002F510(void);
 extern void func_80032320(void *);
@@ -85,7 +85,7 @@ s32 runMission(void) {
     SetDispMask(1);
     initView();
     resetSoundSlots();
-    func_8002E45C();
+    startEngineVoice();
     func_8002E8E4();
     initHudSprites();
     func_80032320(&gPlayerFlights);

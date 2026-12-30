@@ -323,3 +323,25 @@ save slots in the current frame.
 The MOVIE MDEC diagnostics occupy 169 bytes of read-only data at the
 start of the image. With four-byte subalignment the next section starts
 at 0xAC. Splitting at 0xA9 would include three bytes of padding twice.
+
+### Geometry and gameplay matches
+
+Use the projection and lighting macros in `include/gte_io.h` with the
+assembler definitions in `include/gte_macros.inc`. Check the linked image
+for every program that includes a shared unit. The packed trigonometry
+table used by `shared/euler` has a different address in each program.
+A probe with unresolved table relocations only verifies the instruction
+sequence.
+
+Both versions of `linkMissionModel` copy the 72-byte model class table
+to the stack at offset 16. The first lookup explicitly uses that offset
+to avoid caching the address. Recheck it if the local layout changes.
+MISSEL's memory panel needs a small-data threshold of 8 and the six
+externs in the Makefile. The threshold alone leaves the address loads
+in the wrong form.
+
+The long-vector rotation at LOADER 0x80030DFC still needs the original
+branch destinations around the signed splits. The compiler jumps to
+a redundant shift that the original branch skips. GAME 0x80047148
+also remains in assembly pending instruction scheduling and common
+subexpression elimination work.

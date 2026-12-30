@@ -119,12 +119,18 @@ O1_UNITS := game/init_mission_world gamevs/init_versus_world game/map_models gam
             game/pilot_limits game/view_angles game/check_terrain gamevs/check_obstacles \
             gamevs/compute_velocity game/draw_player_model game/init_flight_resources gamevs/init_flight_resources \
             game/stage_palettes game/flight_input gamevs/flight_input game/init_flight_pads \
-            gamevs/init_flight_pads game/debug_steering gamevs/debug_steering gamevs/vs_stats \
-            gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
-            game/missile_hit game/shot_hit game/spin_crash game/crash_pilot \
-            game/run_action game/run_ranged_action game/aim_orbit game/orbit_attack \
-            game/weave_pilot game/prepare_two game/track_bank_left game/point_pilot \
-            game/follow_altitude game/choose_pursuit game/attack_pass \
+            gamevs/init_flight_pads game/debug_steering gamevs/debug_steering game/link_mission_model \
+            gamevs/link_mission_model game/link_missile_model gamevs/link_missile_model game/load_flight_resources \
+            gamevs/load_flight_resources game/engine_voice gamevs/engine_voice gamevs/nearby_objects \
+            gamevs/object_distances game/threat_warning game/hud_warnings gamevs/hud_warnings \
+            gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
+            gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
+            game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
+            game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
+            game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
+            gamevs/timing_init gamevs/timing_sort gamevs/timing_mark gamevs/timing_finish \
+            gamevs/timing_sync game/attack_damage game/damaged_object game/falling_target \
+            game/move_linked gamevs/play_vs_slots game/init_linked \
             game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
@@ -243,11 +249,14 @@ O1_UNITS := game/init_mission_world gamevs/init_versus_world game/map_models gam
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
 SCHEDULED_UNITS := game/map_models game/init_wingman game/stage_palettes game/debug_steering \
-            gamevs/vs_stats gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
-            game/missile_hit game/shot_hit game/spin_crash game/crash_pilot \
-            game/run_action game/run_ranged_action game/aim_orbit game/orbit_attack \
-            game/weave_pilot game/prepare_two game/track_bank_left game/point_pilot \
-            game/follow_altitude game/choose_pursuit game/attack_pass \
+            game/threat_warning gamevs/vs_stats gamevs/vs_projectile gamevs/vs_missile_hit \
+            gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
+            game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
+            game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
+            game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
+            gamevs/timing_init gamevs/timing_mark gamevs/timing_finish gamevs/timing_sync \
+            game/attack_damage game/damaged_object game/falling_target game/move_linked \
+            gamevs/play_vs_slots game/init_linked \
             game/speed_tape game/altitude_tape game/reticle_lines gamevs/reticle_lines \
             game/debug_flight game/side_flight game/cue_panel game/hud_marker \
             game/hud_target game/health_panel gamevs/speed_display gamevs/altitude_display \
@@ -277,11 +286,13 @@ $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/
 
 O2_UNITS := missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
             missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
-            shared/gte_set shared/gte_get shared/gte_io shared/project \
-            shared/gte_transform shared/gte_depth3 shared/gte_square shared/gte_light \
-            shared/gte_depth shared/gte_cross shared/gte_matrix shared/gte_blend \
-            shared/gte_interpolate shared/gte_apply shared/gte_scale shared/gte_init \
-            shared/cordic shared/transpose shared/euler \
+            missel/view_init missel/difficulty missel/bar_draw missel/memory_toggle \
+            missel/memory_panel shared/gte_set shared/gte_get shared/gte_io \
+            shared/project shared/gte_transform shared/gte_depth3 shared/gte_square \
+            shared/gte_light shared/gte_depth shared/gte_cross shared/gte_matrix \
+            shared/gte_blend shared/gte_interpolate shared/gte_apply shared/gte_scale \
+            shared/gte_init shared/cordic shared/transpose shared/euler \
+            shared/gte_accumulate shared/stereo shared/gte_batch \
             missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \
@@ -374,7 +385,7 @@ O2_UNITS := missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ct
             shared/gpu_driver shared/sound_tick shared/sound_open shared/sound_program \
             shared/sequence_tone shared/sequence_control shared/sequence_delta game/wait \
             shared/gpu_draw shared/gpu_encoders missel/vectors missel/object \
-            missel/background \
+            shared/background \
             shared/cd_init shared/disc_sector shared/disc_name shared/stream_ring \
             shared/stream_mode shared/stream_range shared/gpu_page shared/gpu_debug \
             shared/gpu_prim shared/gpu_environments shared/gpu_queue shared/gpu_order \
@@ -409,11 +420,17 @@ EPILOGUE_UNITS := game/init_mission_world gamevs/init_versus_world game/map_mode
             gamevs/check_obstacles gamevs/compute_velocity game/draw_player_model game/init_flight_resources \
             gamevs/init_flight_resources game/stage_palettes game/flight_input gamevs/flight_input \
             game/init_flight_pads gamevs/init_flight_pads game/debug_steering gamevs/debug_steering \
+            game/link_mission_model gamevs/link_mission_model game/link_missile_model gamevs/link_missile_model \
+            game/load_flight_resources gamevs/load_flight_resources game/engine_voice gamevs/engine_voice \
+            gamevs/object_distances game/threat_warning game/hud_warnings gamevs/hud_warnings \
             gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
             gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
             game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
             game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
             game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
+            gamevs/timing_init gamevs/timing_sort gamevs/timing_mark gamevs/timing_finish \
+            gamevs/timing_sync game/attack_damage game/damaged_object game/falling_target \
+            game/move_linked gamevs/play_vs_slots game/init_linked \
             game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
@@ -473,11 +490,14 @@ $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): SHARE_TAIL := 1
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
 PROLOGUE_UNITS := game/map_models game/init_wingman game/stage_palettes game/debug_steering \
-            gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
-            gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
-            game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
-            game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
-            game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
+            game/threat_warning gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile \
+            gamevs/vs_missile_hit gamevs/vs_shot_hit game/missile_hit game/shot_hit \
+            game/spin_crash game/crash_pilot game/run_action game/run_ranged_action \
+            game/aim_orbit game/orbit_attack game/weave_pilot game/prepare_two \
+            game/track_bank_left game/point_pilot game/follow_altitude game/choose_pursuit \
+            game/attack_pass gamevs/timing_init gamevs/timing_sort gamevs/timing_mark \
+            gamevs/timing_finish gamevs/timing_sync game/attack_damage game/damaged_object \
+            game/falling_target game/move_linked gamevs/play_vs_slots game/init_linked \
             gamevs/hud_number game/hud_target game/health_panel gamevs/speed_display \
             gamevs/altitude_display game/aim_warning game/hud_gauge game/update_sound_cue \
             game/prepare_tracking game/turns game/turn_maneuver game/try_split_s \
@@ -506,10 +526,13 @@ $(BUILD)/src/missel/task_bodies.c.o: GP_EXTERNS := gSelectionZeroPoint
 
 EXPAND_UNITS := game/mission_object game/view_angles game/check_terrain gamevs/check_obstacles \
             gamevs/compute_velocity game/draw_player_model game/stage_palettes game/flight_input \
-            gamevs/flight_input gamevs/vs_missile_hit gamevs/vs_shot_hit game/missile_hit \
-            game/shot_hit game/spin_crash game/crash_pilot game/run_action \
-            game/run_ranged_action game/weave_pilot game/track_bank_left game/point_pilot \
-            game/follow_altitude game/choose_pursuit game/attack_pass \
+            gamevs/flight_input game/hud_warnings gamevs/hud_warnings gamevs/vs_missile_hit \
+            gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
+            game/crash_pilot game/run_action game/run_ranged_action game/weave_pilot \
+            game/track_bank_left game/point_pilot game/follow_altitude game/choose_pursuit \
+            game/attack_pass gamevs/timing_mark gamevs/timing_finish gamevs/timing_sync \
+            game/attack_damage game/damaged_object game/falling_target game/move_linked \
+            gamevs/play_vs_slots \
             game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud_number \
             gamevs/place_terrain game/speed_tape game/altitude_tape game/target_line \
             gamevs/target_line game/create_debris game/scatter_debris game/flight_hud \
@@ -525,6 +548,7 @@ $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
 COMMON_G4 := missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
             missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
+            missel/view_init missel/difficulty missel/bar_draw missel/memory_toggle \
             missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \
@@ -583,6 +607,11 @@ $(BUILD)/src/loader/flight.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -ma
 $(BUILD)/src/shared/seq_init.c.o: MASPSXFLAGS = --aspsx-version=2.09 --expand-div -G$(SDATA_G)
 $(BUILD)/src/shared/seq_init.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
 
+$(BUILD)/src/missel/memory_panel.c.o: tools/gpextern.py
+$(BUILD)/src/missel/memory_panel.c.o: SDATA_G := 8
+$(BUILD)/src/missel/memory_panel.c.o: GP_EXTERNS := gMemoryRepeat gMemoryModes gMemoryBases gMemoryAddresses gMemoryRows gMemoryColumns
+
+$(filter $(BUILD)/src/gamevs/timing_%.c.o,$(O1_OBJECTS)): src/gamevs/vs_timing.h
 $(filter $(BUILD)/src/shared/gte_%.c.o,$(O2_OBJECTS)): include/gte_io.h include/gte_macros.inc
 $(BUILD)/src/shared/project.c.o: include/gte_io.h include/gte_macros.inc
 

@@ -32,7 +32,7 @@ extern void SetTransMatrix(int *);
 extern void buildViewRotation(ViewAngle *, int *);
 extern void gsLoadRotation(int *);
 extern void gsSetParallelLight(int, MenuLight *);
-extern void func_8002D9D4(int, int, int);
+extern void scaleMissionColor(int, int, int);
 extern void func_8002E2B0(int);
 
 void initMenuCamera(void) {
@@ -95,6 +95,6 @@ void initMenuLights(void) {
     gMenuLights[2].g = 0;
     gMenuLights[2].b = 0;
     gsSetParallelLight(2, &gMenuLights[2]);
-    func_8002D9D4(2048, 2048, 2048);
+    scaleMissionColor(2048, 2048, 2048);
     func_8002E2B0(0);
 }

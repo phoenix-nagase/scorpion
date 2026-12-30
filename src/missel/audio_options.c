@@ -3,7 +3,7 @@
 extern volatile CampaignState *gSelectionState;
 int gSelectionNewAircraft, gSelectionNewWingmen;
 extern int gSelectionMono;
-extern void func_80061124(void), func_80061138(void);
+extern void enableSoundMono(void), enableSoundStereo(void);
 
 void applySelectionOptions(void) {
     int i;
@@ -18,10 +18,10 @@ void applySelectionOptions(void) {
         gSelectionNewWingmen = 0;
     }
     if (gSelectionState->options[2]) {
-        func_80061124();
+        enableSoundMono();
         gSelectionMono = 1;
     } else {
-        func_80061138();
+        enableSoundStereo();
         gSelectionMono = 0;
     }
     if (gSelectionState->progress[1] > 9999999 || (gSelectionState->progress[4] & 0x10000))
