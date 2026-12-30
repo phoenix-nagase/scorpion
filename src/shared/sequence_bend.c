@@ -1,6 +1,6 @@
 #include "sequence.h"
 
-extern short bendSequenceNote(int, int, int, int);
+extern int bendSequenceNote(int, int, int, int);
 
 void handlePitchBend(short seq, short track) {
     SoundTrack *t = &gSoundTracks[seq][track];

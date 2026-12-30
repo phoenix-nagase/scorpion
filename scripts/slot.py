@@ -24,6 +24,16 @@ ENTRY = re.compile(
     r"(?=(?: #APP\n #NO_APP\n)?\tli\t\$2,)"
 )
 
+# With a stream passed by argument, a byte load and its pointer
+# increment are independent of a leaf function's stack adjustment.
+# The adjustment fills the load delay without touching the pointer.
+BYTE_ENTRY = re.compile(
+    r"(?m)^(?P<head>\t\.mask\t0x00000000,0\n\t\.fmask\t0x00000000,0\n)"
+    r"(?P<push>\tsubu\t\$sp,\$sp,(?P<size>[1-9]\d{0,4})\n)"
+    r"(?P<load>\tlbu\t\$(?:[89]|1[0-5]),0\((?P<src>\$[4-7])\)\n)"
+    r"(?=\taddu\t(?P=src),(?P=src),1\n)"
+)
+
 # Fill the restored return address's load delay with an independent
 # immediate operation. Handle both pre- and post-epilogue.py assembly.
 TAIL = re.compile(
@@ -65,7 +75,29 @@ BOUNDS = re.compile(
 )
 
 
+# A split high/low constant can use the same diamond when the
+# fall-through jump copies two other registers and the join replaces
+# the scratch register. Match only a single-instruction upper load.
+UPPER = re.compile(
+    r"(?m)^(?P<branch>\tb(?:eq|ne)\t\$2,\$0,(?P<target>\$L\d+)\n)"
+    r"(?P<skip>(?: #APP\n #NO_APP\n)?\t\.set\tnoreorder\n\t\.set\tnomacro\n"
+    rf"\tj\t(?P<join>\$L\d+)\n\tmove\t{OTHER},{OTHER}\n"
+    r"\t\.set\tmacro\n\t\.set\treorder\n\n(?P=target):\n)"
+    r"(?P<check>\tli\t\$2,(?P<upper>-?\d{1,10}|0x[\da-fA-F]{8})[ \t]*(?:#[^\n]*)?\n)"
+    r"(?=(?: #APP\n #NO_APP\n)?"
+    rf"\tlw\t{OTHER},\d{{1,4}}\({OTHER}\)\n"
+    r"\tori\t\$2,\$2,0x[\da-fA-F]{1,4}\n"
+    rf"\taddu\t{OTHER},{OTHER},\$2\n(?P=join):\n"
+    r"\t\.set\tnoreorder\n\t\.set\tnomacro\n"
+    rf"\tb(?:gez|ltz)\t{OTHER},\$L\d+\n\tmove\t\$2,{OTHER}\n)"
+)
+
+
 def schedule_bounds(m):
+    if 'upper' in m.groupdict():
+        upper = int(m['upper'], 16 if m['upper'].startswith('0x') else 10)
+        if not -(1 << 31) <= upper < (1 << 32) or upper & 0xffff:
+            return m[0]
     refs = re.findall(re.escape(m['target']) + r'(?!\w)', m.string)
     before = m.string[:m.start()]
     if len(refs) != 2 or before.rfind('\t.set\tnoreorder') > before.rfind('\t.set\treorder'):
@@ -160,10 +192,102 @@ def schedule_back_edges(text):
     return text
 
 
+# For integer scaling at entry the dividend is an absolute global,
+# and a small positive constant divisor rules out both divide traps.
+# Move independent saves past the arithmetic, retaining the original
+# value of the remainder destination before it is overwritten.
+SAVED_FRAME = (
+    r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n)"
+    r"(?P<push>\tsubu\t\$sp,\$sp,(?P<size>[1-9]\d{0,4})\n)"
+    r"(?P<saves>(?:\tsw\t\$(?:1[6-9]|2[0-3]|fp|31),\d{1,5}\(\$sp\)\n){2,10})"
+)
+
+# A direct global load into a caller-saved register is also independent
+# of the frame and its private save slots. Only move it across saves,
+# never across other memory accesses or an address calculation.
+GLOBAL_ENTRY = re.compile(
+    SAVED_FRAME +
+    r"(?P<load>\tlw\t\$[23],[A-Za-z_]\w*\n)"
+    r"(?=\tla\t\$(?:[23]|1[6-9]|2[0-3]),[A-Za-z_]\w*\n)"
+)
+
+# The boot stack grows down below the overlays (docs/boot.md). A
+# packed, absolute input inside the overlay RAM range cannot alias
+# private save slots. Keep the global resets and byte loads in order.
+PACKED_ENTRY = re.compile(
+    SAVED_FRAME +
+    r"(?P<load>\tli\t\$2,-1[ \t]*(?:#[^\n]*)?\n"
+    r"(?:\tsw\t\$2,[A-Za-z_]\w*\n){2}"
+    r"\tlbu\t\$2,(?P<middle>-\d{10})\n"
+    r"\tlbu\t\$3,(?P<low>-\d{10})\n"
+    r"\tsll\t\$2,\$2,8\n\tor\t\$3,\$3,\$2\n"
+    r"\tlbu\t\$2,(?P<high>-\d{10})\n)"
+    r"(?=\tla\t\$4,[A-Za-z_]\w*\n)"
+)
+
+DIV_ENTRY = re.compile(
+    SAVED_FRAME +
+    r"(?P<div>\tlw\t(?P<src>\$[23]),[A-Za-z_]\w*\n"
+    r"\tli\t(?P<factor>\$[23]),0x0000(?P<num>[0-9a-fA-F]{4})[ \t]*(?:#[^\n]*)?\n"
+    r"(?: #APP\n #NO_APP\n)?(?:\tsll\t(?P=src),(?P=src),[1-9]\d?\n)?"
+    r"\tdiv\t(?P<dst>\$[2-7]),(?P=src),(?P=factor)\n)"
+    r"(?P<rem>\trem\t(?P<out>\$(?:1[6-9]|2[0-3])),(?P=dst),(?P=factor)\n)?"
+)
+
+
+def schedule_entry(m):
+    size = int(m['size'])
+    if size > 32767 or size % 8:
+        return m[0]
+    saved = {}
+    offsets = set()
+    for line in m['saves'].splitlines(keepends=True):
+        reg, off = line.split('\t')[2].split(',')
+        offset = int(off.split('(')[0])
+        if reg in saved or offset in offsets or offset >= size or offset % 4:
+            return m[0]
+        offsets.add(offset)
+        saved[reg] = line
+    if 'low' in m.groupdict():
+        low, middle, high = (int(m[key]) + (1 << 32) for key in ('low', 'middle', 'high'))
+        if not 0x80023000 <= low < high < 0x80200000 or (middle, high) != (low + 1, low + 2):
+            return m[0]
+    if 'load' in m.groupdict():
+        return m['head'] + m['load'] + m['push'] + m['saves']
+    if not 0 < int(m['num'], 16) < 32768 or m['factor'] in (m['src'], m['dst']):
+        return m[0]
+    prefix = m['head'] + m['div'] + m['push']
+    if m['rem']:
+        if m['out'] not in saved:
+            return m[0]
+        prefix += saved.pop(m['out']) + m['rem']
+    return prefix + ''.join(saved.values())
+
+
+# A non-likely beq executes its slot regardless of direction. Move only
+# the immediately preceding signed multiply. It touches HI/LO and no GPR,
+# so the branch still tests the same mask and both paths see the product.
+# Require a completed, reordered branch before it and an immediate low-word
+# read on fall-through. No other instruction can enter or leave this slot.
+PRODUCT = re.compile(
+    r"(?m)^(?P<head>\tbne\t\$2,\$0,(?P<target>\$L\d+)\n"
+    r"\tandi\t\$2,\$[4-7],0x0001\n\t\.set\tmacro\n\t\.set\treorder\n\n)"
+    r"(?P<mult> #APP\n\tmult \$1[6-9],\$1[6-9]\n #NO_APP\n)"
+    r"(?P<branch>\tbeq\t\$2,\$0,(?P=target)\n)"
+    r"(?= #APP\n\tmflo \$2\n\tnop\n\tnop\n #NO_APP\n)"
+)
+
+
 def prepare(text):
+    text = PRODUCT.sub(r"\g<head>\t.set\tnoreorder\n\g<branch>\g<mult>\t.set\treorder\n", text)
+    text = PACKED_ENTRY.sub(schedule_entry, text)
+    text = GLOBAL_ENTRY.sub(schedule_entry, text)
+    text = DIV_ENTRY.sub(schedule_entry, text)
     text = schedule_back_edges(text)
     text = schedule_spill(text)
+    text = UPPER.sub(schedule_bounds, text)
     text = BOUNDS.sub(schedule_bounds, text)
+    text = BYTE_ENTRY.sub(schedule_frame, text)
     text = TAIL.sub(schedule_frame, ENTRY.sub(schedule_frame, text))
     for m in reversed(list(BRANCH.finditer(text))):
         reg, target = m['reg'], m['target']
@@ -204,6 +328,30 @@ def prepare(text):
     return text
 
 
+# Some assemblers encode short local jumps as unconditional branches.
+# Leave the original delay instruction intact. Limit the span to nearby
+# labels in the same function, with no data or section changes in between.
+LOCAL_JUMP = re.compile(r"(?m)^\tj\t(\$L\d+)\n")
+SHORT_LINE = re.compile(
+    r"(?:\$L\d+:| #(?:NO_)?APP|\t#nop|\t\.set\t(?:no)?(?:reorder|macro)"
+    r"|\t(?:addu|addiu|beq|bne|j|lbu|li|lui|lw|move|or|ori|sll)"
+    r"\t[ \t$\w,().%-]+(?:#[^\n]*)?)?"
+)
+
+
+def short_jumps(text):
+    def replace(match):
+        for line in text[match.end():].split("\n", 96)[:96]:
+            if line == match[1] + ":":
+                return "\tbeq\t$0,$0," + match[1] + "\n"
+            if not SHORT_LINE.fullmatch(line):
+                break
+        return match[0]
+    return LOCAL_JUMP.sub(replace, text)
+
+
 if __name__ == '__main__':
     text = prepare(sys.stdin.read())
+    if "--short-jumps" in sys.argv:
+        text = short_jumps(text)
     sys.stdout.write(space_pairs(text) if "--space-pairs" in sys.argv else text)

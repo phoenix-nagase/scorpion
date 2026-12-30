@@ -4,7 +4,7 @@ extern int gViewRotation[], gTerrainView[], gVelocityMatrix[], gDropMatrix[];
 extern int gSoundSlots[], gSoundCues[];
 extern void buildObjectRotation(int, int), gsTransposeMatrix(int, int), gsLoadRotation(int);
 extern void SetTransMatrix(int), playPackedCue(int, int, int, int);
-extern int gsLengthRoot(int), projectSoundPosition(int, int);
+extern int gsLengthRoot(int), projectFlightPoint(int, int);
 
 #define SLOT(offset, field) (*(int *)((int)gSoundSlots + (offset) + (field)))
 
@@ -78,7 +78,7 @@ void playPositionedSounds(void) {
             b += temp;
             scale = gsLengthRoot(b + a);
             if (scale < 16384) {
-                projectSoundPosition((int)pos, (int)screen);
+                projectFlightPoint((int)pos, (int)screen);
                 d = screen[0] - 160;
                 scale = limit - scale;
                 if (d < -511) d = -511;

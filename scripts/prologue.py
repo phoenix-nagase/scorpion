@@ -160,7 +160,53 @@ def schedule_indexed_global(match):
     return match['head'] + first + match['setup'] + ''.join(saves.values())
 
 
+# A leaf reading a word count from its incoming pointer can use the
+# frame adjustment for load latency. Neither instruction reads or writes
+# the other's operand, and the next instruction copies the old pointer.
+LEAF_COUNT = re.compile(
+    r"(?m)^(?P<head>\t\.mask\t0x00000000,0\n\t\.fmask\t0x00000000,0\n)"
+    r"(?P<push>\tsubu\t\$sp,\$sp,8\n)"
+    r"(?P<load>\tlw\t\$6,0\(\$4\)\n)"
+    r"(?=\tmove\t\$7,\$4\n\taddu\t\$4,\$4,4\n"
+    r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tbeq\t\$6,\$0,\$L\d+\n)"
+)
+
+
+# Group the save of the loop counter with the saved incoming parameters.
+# Only reorder adjacent, disjoint private stores. The counter is cleared
+# in the branch delay slot and the address setup writes another register.
+COUNT_SAVE = re.compile(
+    r"(?m)^\t\.fmask\t0x00000000,0\n\tlw\t\$3,[A-Za-z_]\w*\n"
+    rf"\tsubu\t\$sp,\$sp,(?P<size>{OFFSET})\n"
+    rf"{SAVE}\tmove\t\$20,\$4\n{SAVE}\tmove\t\$21,\$5\n"
+    rf"(?P<stores>(?:{SAVE}){{3,7}})"
+    r"\taddu\t\$2,\$3,\d{1,4}\n #APP\n #NO_APP\n"
+    r"\tmove\t\$19,\$2\n #APP\n #NO_APP\n\tsw\t\$19,[A-Za-z_]\w*\n"
+    r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tbeq\t\$21,\$0,\$L\d+\n"
+    r"\tmove\t\$(?P<counter>1[6-8]),\$0\n"
+)
+
+
+def schedule_count_save(match):
+    size = int(match['size'])
+    if size > 32767 or size % 8:
+        return match[0]
+    regs, slots = set(), set()
+    for line in re.findall(SAVE, match[0]):
+        reg, offset = re.findall(r'\d+', line)
+        slot = int(offset)
+        if slot % 4 or not 16 <= slot < size or reg in regs or slot in slots:
+            return match[0]
+        regs.add(reg)
+        slots.add(slot)
+    stores = match['stores'].splitlines(True)
+    stores.sort(key=lambda line: not line.startswith(f"\tsw\t${match['counter']},"))
+    return match[0].replace(match['stores'], ''.join(stores))
+
+
 def prepare(text):
+    text = COUNT_SAVE.sub(schedule_count_save, text)
+    text = LEAF_COUNT.sub(r"\g<head>\g<load>\g<push>", text)
     text = INDEXED_GLOBAL.sub(schedule_indexed_global, text)
     text = FLAG_TEST.sub(schedule_flag_test, text)
     text = REMAINDER.sub(schedule_remainder, text)

@@ -25,8 +25,8 @@ extern void initPilotLimits(void);
 extern void startEngineVoice(void);
 extern void findWingman(void);
 extern void initGridModelFlags(void);
-extern void func_80032320(void *);
-extern void func_800390C0(void);
+extern void initFlightDynamics(void *);
+extern void showMissionTransition(void);
 extern void initFlightHud(void);
 extern void initGlyphQueue(void);
 extern void initHudSprites(void);
@@ -88,7 +88,7 @@ s32 runMission(void) {
     startEngineVoice();
     findWingman();
     initHudSprites();
-    func_80032320(&gPlayerFlights);
+    initFlightDynamics(&gPlayerFlights);
     initWingman();
     initPilotLimits();
     initFlightHud();
@@ -157,7 +157,7 @@ s32 runMission(void) {
     case 1:
         runWarningLoop();
         if (gMissionField150 < 2) {
-            func_800390C0();
+            showMissionTransition();
         }
         break;
     case 2:

@@ -14,7 +14,7 @@ extern void titleStubA(void), titleStubB(void), runTitleScript(MenuObject *), dr
 extern int readSoundCounter(int), VSync(int), ResetGraph(int);
 extern void stopSoundCounter(int), gsSwapBuffers(void), panMenuScreen(int, int);
 extern void gsSortClear(u8, u8, u8, SelectionOT *);
-extern void func_8003C0AC(TitleSprite *, SelectionOT *, int);
+extern void gsSortRotatedSprite(TitleSprite *, SelectionOT *, int);
 extern void drawTitleFont(void), drawTitleGlyphs(void), drawTitleStats(void);
 extern void gsSortBox(TitleLine *, SelectionOT *, int), gsDrawOT(SelectionOT *);
 
@@ -51,7 +51,7 @@ void runTitleFrame(void) {
     g = (gMenuVectorY >> 8) * gMenuLevel / 32768;
     b = (gMenuVectorZ >> 8) * gMenuLevel / 32768;
     gsSortClear(r, g, b, &gTitleOT[gTitleBuffer]);
-    func_8003C0AC(&gTitleTextSprite, &gTitleOT[gTitleBuffer], 0);
+    gsSortRotatedSprite(&gTitleTextSprite, &gTitleOT[gTitleBuffer], 0);
     drawTitleFont();
     drawTitleGlyphs();
     if (gTitleDebug) {

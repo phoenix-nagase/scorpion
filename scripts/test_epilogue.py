@@ -8,6 +8,24 @@ class EpilogueTest(unittest.TestCase):
     load = "\tlw\t$31,40($sp)\n"
     store = "\tsh\t$5,4($3)\n"
 
+    def test_top_link(self):
+        from epilogue import top_link
+        source = ("\t.frame\t$sp,24,$31\n\t.mask\t0x80000000,-8\n\t.fmask\t0x00000000,0\n"
+                  "\tsubu\t$sp,$sp,24\n\tsw\t$31,16($sp)\n\tjal\tstop\n\tlw\t$31,16($sp)\n"
+                  "\taddu\t$sp,$sp,24\n\tj\t$31\n\t.end\twrapper\n")
+        self.assertEqual(top_link(source), source.replace("16(", "20(").replace("-8", "-4"))
+        other = source.replace("jal", "jalr")
+        self.assertEqual(top_link(other), other)
+
+    def test_address(self):
+        from epilogue import address_return
+        text = "\tla\t$2,buffer\n\tj\t$31\n\t.end\tget\n"
+        result = address_return(text)
+        self.assertIn("\tlui\t$2,%hi(buffer)\n", result)
+        self.assertIn("\tj\t$31\n\taddiu\t$2,$2,%lo(buffer)\n", result)
+        for other in (text.replace("$2", "$3"), text.replace("buffer", "buffer+4"), result):
+            self.assertEqual(address_return(other), other)
+
     def test_return(self):
         result = prepare(self.load + self.tail)
         self.assertIn("\tj\t$31\n\taddu\t$sp,$sp,48\n", result)

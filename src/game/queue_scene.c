@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void drawFlightModels(void);
-extern void func_8002B9F0(void);
-extern void func_8002C8F4(void);
+extern void drawWorldSprites(void);
+extern void drawHorizon(void);
 extern void gsClearOT(int, int, s32);
 extern s32 gSceneTable;
 extern s32 gAimTable;
@@ -20,6 +20,6 @@ void queueMissionScene(void) {
     __asm__("" : "=r"(table) : "0"(table)); /* FAKE(asm): load before clearing arguments */
     gsClearOT(0, 0, table);
     drawFlightModels();
-    func_8002B9F0();
-    func_8002C8F4();
+    drawWorldSprites();
+    drawHorizon();
 }

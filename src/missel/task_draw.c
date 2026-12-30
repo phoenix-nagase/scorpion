@@ -15,7 +15,7 @@ void *gSelectionModelScratch;
 extern void func_8004A138(void *, TaskMatrix *, TaskMatrix *);
 extern void gsSetTransform(TaskMatrix *), gsTransformLight(TaskMatrix *);
 extern void gsSortLinkedObject(void *, void *, int, void *);
-extern void func_80047E18(void *, void *, u16);
+extern void gsSortRotatedSprite(void *, void *, u16);
 extern void GsSortLine(void *, void *, u16);
 extern void gsSortBox(void *, void *, u16);
 
@@ -34,7 +34,7 @@ void sortMenuModel(SelectionItem *item) {
     if (z >= 0) { z >>= 2; draw(obj, gMissionWords[gSelectionFrame][item->flags], z); }
 
 void sortMenuSprite(SelectionItem *item) {
-    SORT_ITEM(func_80047E18);
+    SORT_ITEM(gsSortRotatedSprite);
 }
 
 void sortMenuLine(SelectionItem *item) {

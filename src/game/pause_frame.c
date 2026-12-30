@@ -5,7 +5,7 @@ extern void VSync(int);
 extern void drawDebugText(s32, int, void *);
 extern void drawTextBuffer(void);
 extern void queueMissionScene(void);
-extern void func_80029AA8(void);
+extern void updateFlightCamera(void);
 extern void drawPlayerModel(void);
 extern s32 gsActiveBuffer(void);
 extern void gsDrawOT(void *);
@@ -51,7 +51,7 @@ void drawPauseFrame(void) {
     gSceneTable = stride + &D_8009F240;
     gGlyphOrderTable = stride + &D_8009F26C;
     updateDiscTrack();
-    func_80029AA8();
+    updateFlightCamera();
     queueMissionScene();
     gTextBufferIndex = gTextTableIndex;
     timeLeft = gPauseDelay - 1;

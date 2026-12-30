@@ -30,6 +30,36 @@ class PrologueTest(unittest.TestCase):
             changed = source.replace(old, new)
             self.assertEqual(prepare(changed), changed)
 
+    def test_counter_save_order(self):
+        head = ("\t.fmask\t0x00000000,0\n\tlw\t$3,base\n\tsubu\t$sp,$sp,64\n"
+                "\tsw\t$20,40($sp)\n\tmove\t$20,$4\n\tsw\t$21,44($sp)\n\tmove\t$21,$5\n")
+        tail = ("\taddu\t$2,$3,336\n #APP\n #NO_APP\n\tmove\t$19,$2\n #APP\n #NO_APP\n"
+                "\tsw\t$19,table\n\t.set\tnoreorder\n\t.set\tnomacro\n"
+                "\tbeq\t$21,$0,$L2\n\tmove\t$17,$0\n")
+        source = head + self.ra + self.save1 + self.save0 + tail
+        expected = head + self.save1 + self.ra + self.save0 + tail
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("20(", "24("), ("20(", "64("), ("16(", "12("),
+                         ("$16,", "$17,"), ("beq", "beql"), ("$17,$0", "$18,$0")):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
+    def test_leaf_count(self):
+        head = "\t.mask\t0x00000000,0\n\t.fmask\t0x00000000,0\n"
+        push = "\tsubu\t$sp,$sp,8\n"
+        load = "\tlw\t$6,0($4)\n"
+        tail = ("\tmove\t$7,$4\n\taddu\t$4,$4,4\n\t.set\tnoreorder\n"
+                "\t.set\tnomacro\n\tbeq\t$6,$0,$L3\n")
+        source = head + push + load + tail
+        expected = head + load + push + tail
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("0($4)", "0($sp)"), ("$7,$4", "$7,$6"), ("beq", "beql"),
+                         ("$sp,8", "$sp,16"), ("$6,0(", "$4,0(")):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
     def test_indexed_global(self):
         head = self.head.replace("\tlw\t$2,flag\n", "")
         setup = ("\tsll\t$2,$4,3\n\tsubu\t$2,$2,$4\n\tsll\t$3,$2,2\n"

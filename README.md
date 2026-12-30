@@ -12,18 +12,18 @@ the AIRCOMBAT disc dated 1995-08-22. The boot executable has SHA-1
 Each check covers the loadable image and the complete executable with its
 regenerated PS-X EXE header. Unconverted code builds from locally generated
 assembly. Counts include each copy of shared routines and may change as
-function boundaries are refined.
+function boundaries are refined. See the [remaining assembly](docs/build.md#parked-matches) for a breakdown.
 
 | Program | Disc file | Exact | In C | Named |
 | --- | --- | --- | --- | --- |
-| main | `SLUS_000.01` | ✅ | 103 / 123 functions, 24,004 / 24,428 bytes | 121 / 123 functions |
-| loader | `X/LOADER.EXE` | ✅ | 541 / 591 functions, 130,108 / 134,656 bytes | 578 / 591 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 341 / 384 functions, 82,472 / 87,704 bytes | 367 / 384 functions |
-| game | `X/GAME.EXE` | ✅ | 1,032 / 1,119 functions, 340,052 / 378,204 bytes | 1,077 / 1,119 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 863 / 944 functions, 270,288 / 286,452 bytes | 905 / 944 functions |
-| stop | `X/STOP.EXE` | ✅ | 578 / 637 functions, 124,000 / 131,544 bytes | 621 / 637 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 990 / 1,092 functions, 283,436 / 295,568 bytes | 992 / 1,092 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 730 / 810 functions, 185,776 / 195,480 bytes | 794 / 810 functions |
+| main | `SLUS_000.01` | ✅ | 105 / 123 functions, 24,028 / 24,428 bytes | 122 / 123 functions |
+| loader | `X/LOADER.EXE` | ✅ | 558 / 592 functions, 134,264 / 134,660 bytes | 587 / 592 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 358 / 385 functions, 87,028 / 87,708 bytes | 381 / 385 functions |
+| game | `X/GAME.EXE` | ✅ | 1,071 / 1,121 functions, 377,744 / 378,204 bytes | 1,090 / 1,121 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 896 / 946 functions, 285,992 / 286,452 bytes | 914 / 946 functions |
+| stop | `X/STOP.EXE` | ✅ | 607 / 640 functions, 131,164 / 131,540 bytes | 632 / 640 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 1,023 / 1,094 functions, 294,864 / 295,568 bytes | 1,002 / 1,094 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 761 / 813 functions, 194,872 / 195,476 bytes | 805 / 813 functions |
 
 Run `make report` to verify all eight programs and refresh both this table
 and [the US progress report](progress/SLUS_000.01.json). Commit both updates

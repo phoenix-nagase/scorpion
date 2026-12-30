@@ -98,6 +98,28 @@ class PacketSchedule(unittest.TestCase):
         self.assertIn("\tj\t$31\n\taddiu $2,$0,0\n", result)
         self.assertEqual(prepare(result), result)
 
+    def test_matrix_diagnostics(self):
+        for branch, message in (("bgtz\t$14", "Underflow"), ("bne\t$1,$0", "Overflow")):
+            source = (f"\t{branch},$L2\n #APP\n\tsw $31,gMatrixLink\n #NO_APP\n"
+                      f"\tla\t$4,gMatrix{message}\n #APP\n\tjal bootPrintf\n"
+                      "\tlw $31,gMatrixLink\n\tnop\n #NO_APP\n\tj\t$31\n")
+            result = prepare(source)
+            self.assertIn(f"{branch},$L2\n\tlui $1,%hi(gMatrixLink)\n", result)
+            self.assertIn(f"jal bootPrintf\n\taddiu $4,$4,%lo(gMatrix{message})", result)
+            other = source.replace("lw $31", "lw $30")
+            self.assertEqual(prepare(other), other)
+
+    def test_shared_projection_store(self):
+        store = "\tswc2 $12, 0($7)\n"
+        source = ("\tbltz\t$9,$L2\n #APP\n\taddiu $2,$0,-1\n" + store +
+                  " #NO_APP\n\tj\t$L3\n$L2:\n #APP\n" + store +
+                  " #NO_APP\n$L3:\n\tj\t$31\n\t.end\tgsProjectBack\n")
+        result = prepare(source)
+        self.assertIn("\tbeq\t$0,$0,$L3\n$L2:\n" + store, result)
+        self.assertEqual(result.count(store), 1)
+        other = source.replace("$12", "$13", 1)
+        self.assertEqual(prepare(other).count("swc2"), 2)
+
     def test_leaf(self):
         source = "\tj\t$L3\n$L2:\n\tmove\t$2,$0\n$L3:\n\tj\t$31\n\t.end\tleaf\n"
         self.assertEqual(prepare(source), source.replace("j\t$L3", "j\t$31"))

@@ -15,7 +15,7 @@ int CdInit(int);
 void initLoaderPad(void);
 void InitGeom(void);
 void initGameSoundRegisters(void);
-void setLoaderCallback(int);
+int SetVideoMode(int);
 void ResetGraph(int);
 void SetGraphDebug(int);
 void gsSetGeometryOffset(int, int);
@@ -48,7 +48,7 @@ void initLoaderDevices(void) {
 }
 
 void initLoaderScreen(void) {
-    setLoaderCallback(0);
+    SetVideoMode(0);
     ResetGraph(0);
     SetGraphDebug(0);
     gsSetGeometryOffset(160, 88);

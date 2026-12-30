@@ -6,7 +6,7 @@ extern void drawTitleGlyphs(void), advanceSequences(void), drawSelectionLabels(v
 extern void flipSelectionBuffers(void), renderSelectionViews(void), stopSoundTick(void), closeSoundDriver(void);
 extern void disableCounterIrq(int), stopPadState(void), StopCallback(void);
 extern int gsActiveBuffer(void), readSoundCounter(int), VSync(int), ResetGraph(int);
-extern void *func_8004A0F4(void);
+extern void *currentPacket(void);
 extern void *gSelectionWorkAreas[];
 int gSelectionFrameFlag, gSelectionDone, gSelectionDrawStart, gSelectionDrawEnd;
 extern int gSelectionFrame;
@@ -38,7 +38,7 @@ void main(void) {
         }
         drawSelectionLabels();
         drawSelectionCharacters();
-        gSelectionFrameTimes.end = func_8004A0F4();
+        gSelectionFrameTimes.end = currentPacket();
         gSelectionFrameTimes.draw = readSoundCounter(0xF2000001);
         gSelectionDrawStart = readSoundCounter(0xF2000001);
         DrawSync(0);

@@ -6,7 +6,7 @@ extern int gInputDepths[];
 extern u16 gInputScreenX[], gInputScreenY[];
 extern void buildObjectRotation(int, int), gsTransposeMatrix(int, int), gsLoadRotation(int);
 extern void SetTransMatrix(int);
-extern int gsLengthRoot(int), projectSoundPosition(int, int);
+extern int gsLengthRoot(int), projectFlightPoint(int, int);
 
 #define DEPTH(j) (*(int *)((int)gInputDepths + (j)))
 #define VISIBLE(j) (*(int *)((int)gInputDepths + (j) + 8))
@@ -219,7 +219,7 @@ depth:
         b = (int)gInputScreenX;
         a = (int)vector;
         __asm__("" : : "r"(a)); /* FAKE(asm): preserve load and argument order */
-        projectSoundPosition(a, z + b);
+        projectFlightPoint(a, z + b);
         value = *(u16 *)((int)gInputScreenY + z);
         temp = value + offset;
         value = DEPTH(z);

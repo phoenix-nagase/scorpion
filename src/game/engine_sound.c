@@ -4,7 +4,7 @@ extern int gFlightObjects[], gTerrainView[], gMissionMode, gTextTableIndex, gMis
 extern int gEngineVoice, gEngineSource, gEngineDistance;
 extern short gFlightBank;
 extern int gsLengthRoot(int);
-extern void playPositionedSounds(void), projectSoundPosition(int, int);
+extern void playPositionedSounds(void), projectFlightPoint(int, int);
 extern void setScaledVoiceVolume(int, int, int);
 extern void setVoicePitch(int, int, int, int, int, int, int);
 
@@ -89,7 +89,7 @@ void updateEngineSound(void) {
         pos[2] = (value - temp) >> 12;
         value = 8191;
         i = value - distance;
-        projectSoundPosition(a, b);
+        projectFlightPoint(a, b);
         if (gTextTableIndex) screen[1] -= 240;
         c = screen[0] - 160;
         if (c < -511) c = -511;

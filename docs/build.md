@@ -289,22 +289,20 @@ unaligned word access. Check the offsets on both relocations when
 probing with `--gp-extern`. The build lists the externs per object and
 keeps the small-data threshold separate from the symbol list.
 
-### Remaining sound matches
+### Shared sound routines
 
-Use LOADER as a reference for these shared routines. The candidate for
-opening the bank at 0x80039108 keeps a scaled bank index live across
-branches. The original recomputes it. For the note bend at 0x8003ADAC,
-check where the compiler narrows the sequence number and how it indexes
-the voice request. The parameter dispatcher at 0x8003EB5C still differs
-in frame size and spill placement. These three routines remain in the
-locally generated assembly.
+In LOADER, `openSoundBank` at 0x80039108 takes a short allocation mode.
+In `bendSequenceNote` at 0x8003ADAC keep the original argument words
+across program selection and narrow the comparisons inside the voice
+loop. Both the positive and negative bend paths use the remainder for
+fine pitch, but their divisors differ.
 
 The fixed-address allocator at 0x80044520 now matches in seven programs.
 Keeping the current block pointer live across the loop exit preserves
 the terminal block check. The sequence initializer in MISSEL and TITTLE
 uses ASPSX 2.09 mode and expanded division. The separate track initializer
-at 0x80065414 in MISSEL still differs in register allocation for the
-header byte loads.
+at 0x80065414 in MISSEL uses `scripts/track.py` to reuse temporary
+registers in the last two header byte gathers.
 
 ### Program-specific scheduling and alignment
 
@@ -339,12 +337,6 @@ to avoid caching the address. Recheck it if the local layout changes.
 MISSEL's memory panel needs a small-data threshold of 8 and the six
 externs in the Makefile. The threshold alone leaves the address loads
 in the wrong form.
-
-The long-vector rotation at LOADER 0x80030DFC still needs the original
-branch destinations around the signed splits. The compiler jumps to
-a redundant shift that the original branch skips. GAME 0x80047148
-also remains in assembly pending instruction scheduling and common
-subexpression elimination work.
 
 ### Packet scheduling and branch slots
 
@@ -381,18 +373,60 @@ halfword table. Keep the trapping arithmetic and both shifts. The packet
 pass fills the local jump and return slots. The versus world-sprite
 loop uses the slot pass to start scaling the next index on its back edge.
 
+### Display and frame scheduling
+
+The sprite pass moves the display offset load across a color store.
+The packet arena and GS offset globals must be disjoint. The same pass
+handles the model packet counter after the diagnostic call. The packet
+pass also schedules the matrix stack diagnostics. Keep the explicit
+store spelling in their delay slots to prevent a second expansion.
+
+In the GAME world sprite and camera routines a global load precedes
+the frame adjustment. The slot pass checks the saved registers and
+stack offsets before moving it. MOVIE uses the epilogue options
+`--address` for the buffer accessor and `--top-link` for the controller
+stop wrapper. The compiler emits a call to `__main` at entry to MOVIE's
+`main`. Its local implementation is empty.
+
+Run each `scripts/test_*.py` with the project Python after changing
+these passes. Run the full image comparison to check the relocations.
+
+The mission placement loop loads three bytes from overlay RAM while
+resetting the active indexes. The slot pass requires consecutive byte
+addresses outside the boot stack. MOVIE's `readMoviePad` uses ASPSX
+2.50 mode and `--short-jumps` to encode nearby forward jumps as
+unconditional branches without changing their delay slots.
+
 ### Parked matches
 
-| Program and address | Current obstacle | Next check |
-| --- | --- | --- |
-| GAME `8005D200` and four copies | Rotated sprite fast path matches 315 of 319 words. A load of `gGsOffsetY` follows a packet store in the candidate. | Check aliasing before advancing the load across the store. |
-| GAME `80038FD8` | The flight unpacker reverses a byte load and the frame adjustment. | Verify the base is independent of the stack before extending entry scheduling. |
-| GAMEVS `800357D8`, `800358C0` | Register allocation differs in the unpacking pair. | Compare live ranges with the GAME unpacker. |
-| MISSEL `8002630C`, `80039AA8` | Controller loop allocation and pointer copies around frame setup differ. | Check the input loop separately from the frame. |
-| LOADER `80039108`, `8003ADAC` and copies | The bank index and note-bend intermediates use different registers. | Compare index widths and sign extension before tuning scheduling. |
-| GAME `80067898`, `80067938` and copies | Matrix stack diagnostics save the link in scratch memory and split address loads across delay slots. | Verify both overflow and underflow paths, including the relocation pairs. |
+The only outstanding C candidates are two MOVIE controller routines.
+Together they account for 376 bytes.
 
-The larger unconverted gameplay routines include the camera switch,
-enemy and projectile updates, horizon drawing and both target displays.
-MOVIE still has variable-length decoding helpers. Runtime and BIOS entry
-stubs remain in local assembly.
+| Address | Bytes | Behavior and next check |
+| --- | ---: | --- |
+| `0x800245C8` | 256 | `initMoviePad` initializes two buffers and saves their status bytes. Check interleaved address loads and stores around the unrolled loop. The candidate has the correct size but differs in 48 of 64 words. |
+| `0x800246C8` | 120 | Compares the current controller status bytes with the saved values. Check paired address loads, the diagnostic call delay slot and the unreachable duplicate zero assignment at `0x8002472C`. |
+
+Both exhibit scheduling consistent with an IDO-style compiler. The
+compiler identity is unconfirmed. Try a compiler comparison before
+adding more scheduling rules to the GCC build.
+
+### Runtime and graphics assembly
+
+The code total counts repeated copies in each program. The following
+entries remain in local assembly and contribute to the denominator.
+
+| Kind | Entries | Bytes | Why they remain |
+| --- | ---: | ---: | --- |
+| BIOS calls | 227 | 2,724 | Three instructions load the vector, jump and set the function number in the delay slot. |
+| Startup | 8 | 300 | The boot program has 188 bytes of initialization. Seven 16-byte entries set gp and jump to main. |
+| Critical sections | 16 | 256 | Each program has two syscall wrappers. |
+| Subdivision entries | 24 | 192 | Eight two-instruction entries per graphics program initialize the scratch pointer and recursion depth before falling into the existing C routine. |
+| Isolated no-ops | 58 | 232 | The splitter counts these four-byte regions as separate functions. |
+| **Subtotal** | **333** | **3,704** | |
+
+Keep the alternate entries separate when testing changes to function
+boundaries. For example, GAME 0x8006D000 sets up the first call while
+recursive calls enter `gsSplitF3` directly at 0x8006D008. A standalone C
+wrapper would introduce a second call or return. Changing how these
+entries or the isolated no-ops are classified would affect the report.

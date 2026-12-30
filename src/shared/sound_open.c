@@ -1,4 +1,4 @@
-extern short openSoundBank(void *, short, int, unsigned int);
+extern short openSoundBank(void *, short, short, unsigned int);
 
 short SsVabOpenHead(void *head, short bank) {
     return openSoundBank(head, bank, 0, 0);

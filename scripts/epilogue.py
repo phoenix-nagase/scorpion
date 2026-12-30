@@ -27,6 +27,27 @@ GLOBAL_TAIL = re.compile(
 )
 
 
+# A single call with only the ABI argument area uses the top word of the
+# frame for its link in some library wrappers. Update the unwind mask too.
+WRAPPER = re.compile(
+    r"(?m)^(\t\.frame\t\$sp,24,\$31[^\n]*\n\t\.mask\t0x80000000,)-8\n"
+    r"(\t\.fmask\t0x00000000,0\n\tsubu\t\$sp,\$sp,24\n)"
+    r"\tsw\t\$31,16\(\$sp\)\n(\tjal\t[A-Za-z_]\w*\n)\tlw\t\$31,16\(\$sp\)\n"
+    r"(?=\taddu\t\$sp,\$sp,24\n\tj\t\$31\n\t\.end\t)"
+)
+
+
+def top_link(text):
+    return WRAPPER.sub(r"\g<1>-4\n\2\tsw\t$31,20($sp)\n\3\tlw\t$31,20($sp)\n", text)
+
+
+def address_return(text):
+    """Split a full-width address across a leaf return under -G0."""
+    return re.sub(r"(?m)^\tla\t\$2,([A-Za-z_]\w*)\n\tj\t\$31\n(?=\t\.end\t)",
+                  r"\tlui\t$2,%hi(\1)\n\t.set\tnoreorder\n\tj\t$31\n"
+                  r"\taddiu\t$2,$2,%lo(\1)\n\t.set\treorder\n", text)
+
+
 def prepare(text):
     def schedule(match):
         # A large pop may expand to multiple instructions.
@@ -37,4 +58,6 @@ def prepare(text):
     return GLOBAL_TAIL.sub(r"\1\g<load>\g<store>", RETURN.sub(schedule, text))
 
 if __name__ == "__main__":
-    sys.stdout.write(prepare(sys.stdin.read()))
+    source = sys.stdin.read()
+    text = top_link(source) if "--top-link" in sys.argv else prepare(source)
+    sys.stdout.write(address_return(text) if "--address" in sys.argv else text)

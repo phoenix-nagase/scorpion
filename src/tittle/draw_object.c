@@ -15,7 +15,7 @@ extern SelectionOT gTitleOT[];
 extern void GsSortLine(TitleLine *, SelectionOT *, int);
 extern short func_80032BF8(short, short, const char *);
 extern void GsSortSprite(TitleSprite *, SelectionOT *, int);
-extern void func_8003C0AC(TitleSprite *, SelectionOT *, int);
+extern void gsSortRotatedSprite(TitleSprite *, SelectionOT *, int);
 
 void drawTitleObject(MenuObject *obj) {
     int i, index, y;
@@ -73,7 +73,7 @@ void drawTitleObject(MenuObject *obj) {
                 parts[i].sprite.r = parts[i].sprite.g = parts[i].sprite.b = obj->value / 256;
             if (obj->x >= 0) parts[i].sprite.scaleX = obj->x / 256;
             if (obj->y >= 0) parts[i].sprite.scaleY = obj->y / 256;
-            func_8003C0AC(&parts[i].sprite, &gTitleOT[gTitleBuffer], 1);
+            gsSortRotatedSprite(&parts[i].sprite, &gTitleOT[gTitleBuffer], 1);
             if (++i >= obj->count) return;
             __asm__(""); /* FAKE(asm): keep indexing in the jump delay slot */
         }

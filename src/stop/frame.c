@@ -1,9 +1,10 @@
 #include "stop_menu.h"
 #include "scene.h"
 
+extern u32 *flushDebugFont(int);
 extern int gStopDrawError, gStopBuffer;
 extern SelectionOT gStopOT[];
-extern void func_8002D9FC(TitleSprite *, SelectionOT *, int);
+extern void gsSortRotatedSprite(TitleSprite *, SelectionOT *, int);
 extern void GsSortSprite(TitleSprite *, SelectionOT *, int);
 
 void drawStopObject(MenuObject *obj) {
@@ -25,7 +26,7 @@ void drawStopObject(MenuObject *obj) {
                 parts[i].sprite.r = parts[i].sprite.g = parts[i].sprite.b = obj->value / 256;
             if (obj->x >= 0) parts[i].sprite.scaleX = obj->x / 256;
             if (obj->y >= 0) parts[i].sprite.scaleY = obj->y / 256;
-            func_8002D9FC(&parts[i].sprite, &gStopOT[gStopBuffer], 1);
+            gsSortRotatedSprite(&parts[i].sprite, &gStopOT[gStopBuffer], 1);
             if (++i >= obj->count) return;
             __asm__(""); /* FAKE(asm): keep indexing in the jump delay slot */
         }
@@ -59,7 +60,7 @@ extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
 extern void drawStopLine(int), stopFrameHook(void), stopUpdateHook(void), runStopScript(MenuObject *);
 extern int readSoundCounter(int);
-extern void printStopStats(void), func_8002A5DC(int), stopSoundCounter(int), gsSwapBuffers(void);
+extern void printStopStats(void), stopSoundCounter(int), gsSwapBuffers(void);
 extern void panMenuScreen(int, int), gsSortClear(int, int, int, SelectionOT *), gsDrawOT(SelectionOT *);
 extern int VSync(int), ResetGraph(int);
 
@@ -85,7 +86,7 @@ void runStopFrame(void) {
     gStopScanline = readSoundCounter(0xF2000001);
     if (gStopDebug) {
         printStopStats();
-        func_8002A5DC(gStopWindows[gStopBuffer]);
+        flushDebugFont(gStopWindows[gStopBuffer]);
         DrawSync(0);
     }
     VSync(0);

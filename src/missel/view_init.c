@@ -19,7 +19,7 @@ extern InitialAngles gSelectionInitialRotation;
 extern InitialMatrix gGsIdentityMatrix;
 short gSelectionOffset;
 extern short gSelectionOffsetY, gSelectionViewportWidth, gSelectionViewportHeight;
-extern void gsInitCoordinate(int *, int), GsSetProjection(int), func_8004A0E8(int);
+extern void gsInitCoordinate(int *, int), GsSetProjection(int), setViewOffset(int);
 
 void func_80026780(void) {
     InitialPosition pos = gSelectionInitialPosition;
@@ -49,7 +49,7 @@ void func_80026780(void) {
     gSelectionViews[0].tables[1] = &gSelectionTableA[1];
     gSelectionViews[1].tables[1] = &gSelectionTableB[1];
     GsSetProjection(gSelectionViews[0].projection);
-    func_8004A0E8(gSelectionViews[0].nearPlane);
+    setViewOffset(gSelectionViews[0].nearPlane);
     gSelectionViewportWidth = 640;
     gSelectionOffset = 0;
     gSelectionOffsetY = 0;

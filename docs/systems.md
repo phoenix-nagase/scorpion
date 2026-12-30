@@ -31,8 +31,11 @@ their roles.
 
 The mission loop handles the countdown, pause and frame updates. GAMEVS
 runs its own round loop. Its HUD number routine needs the stack argument
-scheduling described in [the build notes](build.md). The GAMEVS object search at 0x8002B920
-also remains open because the index multiplication differs.
+scheduling described in [the build notes](build.md). GAMEVS
+uses `findFreeObject` at 0x8002B920. In GAME, `loadMissionPlacement`
+reads packed coordinates from 0x801F2000. The last five arguments to
+`placeSpecialObject` occupy outgoing stack slots starting at sp + 16.
+Check the stack layout after changing the function or its prototype.
 
 ## TITTLE and MISSEL
 
@@ -62,7 +65,10 @@ slice horizontally and switches output buffers after the final slice.
 
 The stream unit uses -O2 -G8 and owns 44 bytes of small data starting
 at 0x8004D138. The disc position immediately before them remains external.
-The main dispatcher and the precise callback signature still need work.
+The main dispatcher configures the stream and playback buffers and
+selects the controller skip mask. The exact callback signature needs
+further review. See [parked matches](build.md#parked-matches) for the
+two remaining controller routines.
 
 ## LOADER
 
@@ -99,7 +105,7 @@ mixing coefficients. The callback copies eight result bytes on status
 as an int. Revisit the byte-sized SDK callback prototype when matching
 the registration site.
 
-The decompressor remains in assembly. GAME and GAMEVS load texture packs
+GAME and GAMEVS load texture packs
 and upload pixel and palette rectangles. They share a Q12 multiply that truncates toward zero. Its signed C arithmetic
 assumes the product and its magnitude fit in a 32-bit signed integer.
 The target reads only the low word of the product.
@@ -117,8 +123,7 @@ TITTLE walks a circular row list and reads pairs of character bytes.
 It expands glyphs from the BIOS font, uploads each glyph into a 4 × 16
 rectangle in VRAM words and waits for drawing to finish. The title pad update
 passes through new presses, starts repeating held buttons at tick 30
-and repeats every five ticks. The low-level reader at 0x8003395C remains
-open. Some out-of-range navigation paths retain incoming register values.
+and repeats every five ticks. Some out-of-range navigation paths retain incoming register values.
 The source marks these compiler constraints explicitly.
 
 ## Graphics and resources
@@ -134,8 +139,7 @@ leaves the palette fields untouched. Both camera initializers match with the
 return delay slot scheduling described in [the build notes](build.md).
 
 MISSEL links each 20-byte model record to a 28-byte object in the mesh
-and clears its first word. The routine that maps the mesh offsets before
-linking remains in assembly. GAMEVS selection tinting uses the low four
+and clears its first word. GAMEVS selection tinting uses the low four
 bits of the packed ID to identify the highlighted option.
 
 GAME, GAMEVS and MISSEL share polygon dispatch and subdivision routines.
@@ -143,7 +147,7 @@ Their ordering table entries use the projected depth, the table offset
 and a shift. The subdivision work buffer extends beyond the named corner
 array, with additional links starting at byte 168. Treat the structure
 as a partial layout. The second buffer in one MISSEL G4 path omits the
-count argument. The color FT3 variant remains open due to spill order.
+count argument.
 GAME and GAMEVS use separate jump tables for the same sorting code.
 
 ## Flight controls, targets and effects
@@ -174,8 +178,6 @@ Run `make test-gameplay` for synthetic host checks of input transitions,
 speed, targeting, waits, firing, ordering, effects, campaign unlocks,
 object placement and TIM/TMD resource headers. These checks use
 no disc data. Use `make report` to check the linked PS-X images separately.
-Velocity calculation remains open because the compiler replaces division
-by 360 with multiplication.
 
 Both programs clear a target's child link only if it still points to the
 object being released. They decrement the active parent's nonzero count,
@@ -228,8 +230,7 @@ The mission bonus and unlock routines use the same flag array. At stage
 ## Fixed-point math and resources
 
 LOADER, GAME and GAMEVS share the six-step CORDIC routine, quadrant
-reduction, logarithm, arctangent and square-root wrapper. The square-root
-core still differs in four register assignments. RotMatrix also matches
+reduction, logarithm, arctangent and square-root routines. RotMatrix also matches
 in STOP, MISSEL and TITTLE. GAME has two candidate instruction sequences
 for the matrix function. The matched one calls the adjacent sine and
 cosine routines. Check call destinations before labeling the other.

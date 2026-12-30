@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void queueMissionScene(void);
-extern void func_80029AA8(void);
+extern void updateFlightCamera(void);
 extern void drawPlayerModel(void);
 extern void placeTerrain(void);
 extern void updateEngineSound(void);
@@ -53,7 +53,7 @@ void updateMissionFrame(void) {
     updateObjects();
     updateSmallObjects();
     updateEffects();
-    func_80029AA8();
+    updateFlightCamera();
     placeTerrain();
     projectFlightObjects();
     updateEngineSound();

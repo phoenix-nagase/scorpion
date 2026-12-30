@@ -11,6 +11,37 @@ class SlotTest(unittest.TestCase):
     kill = "\taddu\t$4,$4,$2\n\tli\t$3,0x000fffff\n"
     target = "$L4:\n" + load
 
+    def test_short_jumps(self):
+        from slot import short_jumps
+        jump = "\tj\t$L3\n"
+        body = "\tli\t$5,-1\t# 0xffffffff\n$L2:\n\tlbu\t$9,input\n"
+        target = "$L3:\n\tj\t$31\n"
+        self.assertEqual(short_jumps(jump + body + target),
+                         "\tbeq\t$0,$0,$L3\n" + body + target)
+        for gap in ("\t.space\t4\n", "\t.end\tf\n", "\t.data\n",
+                    "\tmove\t$5,$6\n" * 96, "\tmove\t$5,$6; .space 4\n"):
+            text = jump + gap + target
+            self.assertEqual(short_jumps(text), text)
+        for text in (jump, target + jump, "\tjal\t$L3\n" + target,
+                     "\tj\toutside\noutside:\n"):
+            self.assertEqual(short_jumps(text), text)
+
+    def test_product_slot(self):
+        head = ("\tbne\t$2,$0,$L9\n\tandi\t$2,$4,0x0001\n"
+                "\t.set\tmacro\n\t.set\treorder\n\n")
+        product = " #APP\n\tmult $19,$16\n #NO_APP\n"
+        branch = "\tbeq\t$2,$0,$L9\n"
+        tail = " #APP\n\tmflo $2\n\tnop\n\tnop\n #NO_APP\n"
+        source = head + product + branch + tail
+        expected = head + "\t.set\tnoreorder\n" + branch + product + "\t.set\treorder\n" + tail
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("beq", "beql"), ("mult", "mul"), ("$19", "$2"),
+                         ("reorder", "noreorder"), ("mflo", "mfhi"),
+                         (branch, "$L1:\n" + branch), (branch, branch + "\tnop\n")):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
     def test_scaled_loop_index(self):
         shift = "\tsll\t$2,$17,2\n"
         entry = "\t.ent\tf\n$L9:\n" + shift
@@ -62,6 +93,21 @@ class SlotTest(unittest.TestCase):
                      text.replace("li\t$3", "li\t$2", 1)):
             self.assertEqual(prepare(case), case)
 
+    def test_stream_entry(self):
+        head = "\t.mask\t0x00000000,0\n\t.fmask\t0x00000000,0\n"
+        push = "\tsubu\t$sp,$sp,8\n"
+        load = "\tlbu\t$10,0($4)\n"
+        advance = "\taddu\t$4,$4,1\n"
+        text = head + push + load + advance
+        moved = head + load + push + advance
+        self.assertEqual(prepare(text), moved)
+        self.assertEqual(prepare(moved), moved)
+        for case in (text.replace("$10", "$4"), text.replace("($4)", "($sp)"),
+                     text.replace("0($4)", "1($4)"), text.replace("$sp,8", "$sp,12"),
+                     text.replace(advance, ""), text.replace("$sp,8", "$sp,32768"),
+                     text.replace("0x00000000", "0x80000000")):
+            self.assertEqual(prepare(case), case)
+
     def test_frame_load(self):
         head = "\t.fmask\t0x00000000,0\n"
         push = "\tsubu\t$sp,$sp,128\n"
@@ -86,6 +132,81 @@ class SlotTest(unittest.TestCase):
                          text.replace("$2", "$31"), text.replace("0001", "10000")):
                 self.assertEqual(prepare(case), case)
 
+
+    def test_upper(self):
+        branch = "\tbne\t$2,$0,$L4\n"
+        skip = (" #APP\n #NO_APP\n\t.set\tnoreorder\n\t.set\tnomacro\n"
+                "\tj\t$L5\n\tmove\t$4,$3\n\t.set\tmacro\n\t.set\treorder\n\n$L4:\n")
+        load = "\tli\t$2,-65536\n"
+        tail = ("\tlw\t$3,16($16)\n\tori\t$2,$2,0x8000\n\taddu\t$4,$3,$2\n"
+                "$L5:\n\t.set\tnoreorder\n\t.set\tnomacro\n"
+                "\tbgez\t$4,$L6\n\tmove\t$2,$4\n")
+        text = branch + skip + load + tail
+        self.assertEqual(prepare(text), "\t.set\tnoreorder\n" + branch + load +
+                         "\t.set\treorder\n" + skip + tail)
+        for case in (text.replace("-65536", "-65535"), text + "\tj\t$L4\n",
+                     text.replace("-65536", "4294967296"), text.replace("$4,$3", "$4,$2"),
+                     text.replace("bgez\t$4", "bgez\t$2"), text.replace("move\t$2", "move\t$3"),
+                     text.replace("$L5:", "$L7:")):
+            self.assertEqual(prepare(case), case)
+
+    def test_packed_entry(self):
+        head = "\t.fmask\t0x00000000,0\n"
+        frame = "\tsubu\t$sp,$sp,24\n\tsw\t$31,20($sp)\n\tsw\t$16,16($sp)\n"
+        prefix = "\tli\t$2,-1\t# 0xffffffff\n\tsw\t$2,gA\n\tsw\t$2,gB\n"
+        tail = "\tla\t$4,gPosition\n"
+
+        def packed(addr):
+            base = addr - (1 << 32)
+            return (prefix + f"\tlbu\t$2,{base + 1}\n\tlbu\t$3,{base}\n"
+                    f"\tsll\t$2,$2,8\n\tor\t$3,$3,$2\n\tlbu\t$2,{base + 2}\n")
+
+        load = packed(0x80100000)
+        text = head + frame + load + tail
+        self.assertEqual(prepare(text), head + load + frame + tail)
+        for case in (text.replace("gA", "4($sp)"), text.replace("lbu\t$2", "lbu\t$16"),
+                     text.replace("20(", "28("), text.replace("lbu\t$3,-", "lbu\t$3,-1"),
+                     text.replace(load, packed(0x8001fde0)),
+                     text.replace(load, packed(0x801ffffe)),
+                     text.replace(str(0x80100001 - (1 << 32)), str(0x80100003 - (1 << 32)))):
+            self.assertEqual(prepare(case), case)
+
+    def test_saved_global_entry(self):
+        head = "\t.fmask\t0x00000000,0\n"
+        push = "\tsubu\t$sp,$sp,64\n"
+        regs = ["31", "fp"] + [str(i) for i in range(23, 15, -1)]
+        saves = "".join(f"\tsw\t${reg},{60 - i * 4}($sp)\n" for i, reg in enumerate(regs))
+        load = "\tlw\t$2,gIndex\n"
+        address = "\tla\t$17,gView\n"
+        text = head + push + saves + load + address
+        self.assertEqual(prepare(text), head + load + push + saves + address)
+        for case in (text.replace("gIndex", "4($sp)"), text.replace("$2,", "$16,"),
+                     text.replace("60(", "64("), text.replace("gView", "gView+4"),
+                     text.replace("56(", "60("), text.replace("fp", "3")):
+            self.assertEqual(prepare(case), case)
+
+    def test_division_entry(self):
+        head = "\t.fmask\t0x00000000,0\n"
+        push = "\tsubu\t$sp,$sp,24\n"
+        ra = "\tsw\t$31,20($sp)\n"
+        save = "\tsw\t$16,16($sp)\n"
+        divide = ("\tlw\t$3,gCount\n\tli\t$2,0x0000000a\n"
+                  " #APP\n #NO_APP\n\tdiv\t$3,$3,$2\n")
+        rem = "\trem\t$16,$3,$2\n"
+        big = "\tsubu\t$sp,$sp,88\n"
+        regs = ["31", "fp", *map(str, range(23, 15, -1))]
+        saves = "".join(f"\tsw\t${reg},{84 - 4 * i}($sp)\n" for i, reg in enumerate(regs))
+        self.assertEqual(prepare(head + big + saves + divide), head + divide + big + saves)
+        text = head + push + ra + save + divide
+        self.assertEqual(prepare(text), head + divide + push + ra + save)
+        self.assertEqual(prepare(text + rem), head + divide + push + save + rem + ra)
+        text += rem
+        for case in (text.replace("$16,16", "$17,16"), text.replace("20(", "16("),
+                     text.replace("20(", "24("), text.replace("16(", "15("),
+                     text.replace("000a", "0000"), text.replace("000a", "ffff"),
+                     text.replace("$2", "$3"), text.replace("gCount", "4($sp)"),
+                     text.replace("24", "32768")):
+            self.assertEqual(prepare(case), case)
 
     def test_bounds(self):
         branch = "\tbne\t$2,$0,$L8\n"

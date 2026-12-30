@@ -73,9 +73,33 @@ def project(raw, rows):
     ])
 
 
+def status_table(text, raw):
+    """Count linked functions, including definitions expanded from shared headers."""
+    programs = {c["id"]: c["measures"] for c in raw["categories"]}
+    lines = text.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        cells = line.split("|")
+        if len(cells) != 7 or cells[3].strip() != "✅":
+            continue
+        name = cells[1].strip()
+        if name not in programs:
+            raise ValueError(f"unexpected or repeated status row {name}")
+        m = programs.pop(name)
+        cells[4] = (f' {m["matched_functions"]:,} / {m["total_functions"]:,} functions, '
+                    f'{m["matched_code"]:,} / {m["total_code"]:,} bytes ')
+        lines[i] = "|".join(cells)
+    if programs:
+        raise ValueError(f"missing status rows {list(programs)}")
+    return "".join(lines)
+
+
 if __name__ == "__main__":
     with INVENTORY.open() as inventory:
-        result = project(json.loads(REPORT.read_text()), csv.DictReader(inventory, delimiter="\t"))
+        raw = json.loads(REPORT.read_text())
+        result = project(raw, csv.DictReader(inventory, delimiter="\t"))
+    if "--readme" in sys.argv:
+        readme = ROOT / "README.md"
+        readme.write_text(status_table(readme.read_text(), raw))
     for category in result["categories"][-2:]:
         data = category["measures"]
         print(f'{category["name"]} {data["matched_data"]:,} / {data["total_data"]:,} bytes')

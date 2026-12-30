@@ -2,7 +2,7 @@ import csv
 import json
 import unittest
 
-from tracker import INVENTORY, REPORT, project
+from tracker import INVENTORY, REPORT, project, status_table
 
 
 class TrackerTests(unittest.TestCase):
@@ -27,6 +27,19 @@ class TrackerTests(unittest.TestCase):
             for key in ("total_data", "matched_data", "total_code", "matched_code"):
                 self.assertEqual(categories[c["id"]][key], c["measures"][key])
         self.assertEqual(len(report["units"]), len({u["name"] for u in report["units"]}))
+
+    def test_status_table(self):
+        raw = {"categories": [{"id": "game", "measures": {
+            "matched_functions": 8, "total_functions": 10,
+            "matched_code": 1234, "total_code": 1280,
+        }}]}
+        row = "| game | disc | ✅ | old | 9 / 10 functions |\n"
+        expected = row.replace("old", "8 / 10 functions, 1,234 / 1,280 bytes")
+        self.assertEqual(status_table(row, raw), expected)
+        self.assertEqual(status_table(expected, raw), expected)
+        for invalid in ("", row * 2):
+            with self.assertRaises(ValueError):
+                status_table(invalid, raw)
 
     def test_invalid_inventory(self):
         for row in ({}, {"unit": "missing"}, {"end": "FFFFFF"}, {"end": "0"}):

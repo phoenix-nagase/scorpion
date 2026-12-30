@@ -124,7 +124,44 @@ def root_slots(text):
     return ROOT_RETURN.sub(r"\t.set\tnoreorder\n\tj\t$31\n\1 #NO_APP\n\t.set\treorder\n", text)
 
 
+# The stack fault call is stackless. The high half of the link address
+# may be loaded on either path ($at is scratch), and the low half of the
+# diagnostic pointer belongs in the call slot.
+FAULT = re.compile(
+    r"(?m)^(\t(?:bne\t\$1,\$0|bgtz\t\$14),\$L\d+\n)"
+    r" #APP\n(?:\t\.set at\n)?\tsw \$31,(gMatrixLink)\n #NO_APP\n"
+    r"\tla\t\$4,(gMatrix(?:Over|Under)flow)\n #APP\n\tjal bootPrintf\n"
+    r"(?=\tlw \$31,\2\n\tnop\n #NO_APP\n\tj\t\$31\n)"
+)
+
+
+def fault_slots(m):
+    # Uppercase SW passes the explicit low relocation through maspsx
+    # without a second expansion of the already split address.
+    return ("\t.set noat\n\t.set\tnoreorder\n" + m[1] +
+            f"\tlui $1,%hi({m[2]})\n\tSW $31,%lo({m[2]})($1)\n"
+            f"\tlui $4,%hi({m[3]})\n\tjal bootPrintf\n\taddiu $4,$4,%lo({m[3]})\n"
+            "\t.set\treorder\n\t.set at\n")
+
+
+# Both paths store the first coordinate. Share that store between the
+# reject branch's slot and the start of the accepted path.
+BACK = re.compile(
+    r"(?m)^(\tbltz\t\$9,)(\$L\d+)\n #APP\n(\taddiu \$2,\$0,-1\n)"
+    r"(\tswc2 \$12, 0\(\$7\)\n) #NO_APP\n\tj\t(\$L\d+)\n"
+    r"\2:\n #APP\n\4 #NO_APP\n"
+)
+
+
+def share_store(m):
+    if m[5] + ":\n\tj\t$31\n\t.end\tgsProjectBack\n" not in m.string[m.end():]:
+        return m[0]
+    return ("\t.set\tnoreorder\n" + m[1] + m[2] + "\n\tnop\n" + m[3] +
+            "\tbeq\t$0,$0," + m[5] + "\n" + m[2] + ":\n" + m[4] + "\t.set\treorder\n")
+
+
 def prepare(text):
+    text = BACK.sub(share_store, text)
     text = PLANE.sub(schedule_plane, text)
     text = re.sub(r"(?m)^(\taddu\t\$6,\$6,-1\n #APP\n #NO_APP\n)\tj\t(\$L\d+)\n"
                   r"(?=\$L\d+:\n(?:[^\n]*\n){1,150}\2:\n)",
@@ -139,7 +176,8 @@ def prepare(text):
     text = re.sub(r"(?m)^(\tbne\t\$24,\$0,\$L\d+\n)\tj\t(\$L\d+)\n"
                   r"(?=\$L\d+:\n\taddu\t\$4,\$4,\d+\n(?:[^\n]*\n){1,12}\2:\n)",
                   r"\1\tbeq\t$0,$0,\2\n", text)
-    return root_slots(separate_exit(direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text)))))
+    text = separate_exit(direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text))))
+    return FAULT.sub(fault_slots, root_slots(text))
 
 
 if __name__ == "__main__":
