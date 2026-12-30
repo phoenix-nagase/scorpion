@@ -1,14 +1,16 @@
-#include "gpu.h"
-
-typedef struct { u8 mode[2][4]; } MovieMix;
+#include "movie.h"
+#include "file_entry.h"
 
 extern MovieMix gMovieMix;
 extern void ResetCallback(void), StopCallback(void);
-extern void CdInit(int), initGameSoundRegisters(void);
+extern void CdInit(int), initGameSoundRegisters(void); /* PROTO: this caller clears the argument register */
 extern int initMoviePad(int), playMovie(u8 *, int, int, int);
 extern void ChangeClearPAD(int), SetVideoMode(int), ResetGraph(int), SetGraphDebug(int);
-extern void CdMix(u8 *), ClearImage(GpuRect *, int, int, int), CdControlB(int, void *, void *);
-extern u32 gMovieInputBuffer0[], gMovieInputBuffer1[], gMovieRingBuffer[], gMovieOutputBuffer[];
+extern void ClearImage(GpuRect *, int, int, int);
+u32 gMovieInputBuffer0[MOVIE_INPUT_WORDS];
+u32 gMovieInputBuffer1[MOVIE_INPUT_WORDS];
+u32 gMovieOutputBuffer[MOVIE_OUTPUT_WORDS];
+u32 gMovieRingBuffer[MOVIE_RING_WORDS];
 extern void setMovieBuffers(u32 *, u32 *, u32 *, u32 *), setMovieRects(int, int, int, int);
 extern void stopSoundTick(void), closeSoundDriver(void), disableCounterIrq(void), stopMoviePad(void);
 
@@ -17,7 +19,7 @@ extern void stopSoundTick(void), closeSoundDriver(void), disableCounterIrq(void)
 extern s16 gSharedMovieIndex;
 #define MOVIE gSharedMovieIndex
 #define NEXT (*(int *)0x800101C0)
-#define FILES ((u8 *)0x800101F4)
+#define FILES ((FileEntry *)0x800101F4)
 
 void main(void) {
     MovieMix mix;
@@ -26,7 +28,7 @@ void main(void) {
     register int frames __asm__("$3"); /* FAKE(asm): preserve register allocation */
     register int id __asm__("$6"); /* FAKE(asm): preserve register allocation */
     register int *mode __asm__("$17") = (int *)0x80010000; /* FAKE(asm): preserve register allocation */
-    register u8 *files __asm__("$18") = FILES; /* FAKE(asm): preserve register allocation */
+    register FileEntry *files __asm__("$18") = FILES; /* FAKE(asm): preserve register allocation */
     register u8 *pos __asm__("$4"); /* FAKE(asm): preserve register allocation */
     register u16 sectors __asm__("$2"); /* FAKE(asm): preserve register allocation */
     register int length __asm__("$3"); /* FAKE(asm): preserve register allocation */
@@ -53,10 +55,10 @@ void main(void) {
     if (padStatus == -1)
         mask = 0;
     id = MOVIE & 0x7FFF;
-    sectors = *(u16 *)(FILES + id * 16 + 6) / 5u;
+    sectors = files[id].sectors / 5u;
     __asm__("" : "=r"(sectors) : "0"(sectors)); /* FAKE(asm): preserve load and argument order */
     length = sectors & 0xFFFF;
-    pos = files + id * 16 + 12;
+    pos = (u8 *)&files[id].pos;
     __asm__("" : "=r"(length) : "0"(length)); /* FAKE(asm): preserve load and argument order */
     scaled = length << 1;
     scaled += length;

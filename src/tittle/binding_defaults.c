@@ -1,6 +1,6 @@
 #include "title_nav.h"
 
-void func_80024E3C(int player, int style, int layout) {
+void resetControllerBindings(int player, int style, int layout) {
     switch (style * 2 + layout) {
     case 0:
         gSharedState->bindings[player][0][0] = 0x1000;

@@ -415,4 +415,8 @@ segments:
       - [0xFE284, .data, shared/clear_interrupt]
       - [0xFF2E8, data, interrupt_tail]
       - { start: 0xFFF24, type: bss, vram: 0x80122F24 }
+      - { start: 0xFFF24, type: .bss, name: tittle/characters, vram: 0x80136598 }
+      - { start: 0xFFF24, type: bss, name: glyph_tail, vram: 0x8013BF98 }
+      - { start: 0xFFF24, type: .bss, name: tittle/frame, vram: 0x8013FD34 }
+      - { start: 0xFFF24, type: bss, name: packet_tail, vram: 0x80142C14 }
   - [0x100000]

@@ -3,7 +3,7 @@
 extern int gTitleChoiceData[][3];
 extern int gTitleOptionPlayer;
 
-void func_8002D680(int key, int row, int *unused, int layout) {
+void cycleControllerBinding(int key, int row, int *unused, int layout) {
     int i, j;
     int old;
     for (i = 0; i < 14; i++) {

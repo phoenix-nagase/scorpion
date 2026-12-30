@@ -22,7 +22,7 @@ extern s32 D_8009DB8C;
 extern s32 D_8009DB98;
 extern u8 D_8009F240;
 extern u8 D_8009F26C;
-extern u8 D_800A4F30;
+u8 gFlightPackets[2][0x20000];
 extern void *gSceneTable;
 extern void *gAimTable;
 extern int *gFlightObjects[];
@@ -62,7 +62,7 @@ void updateMissionFrame(void) {
     D_8009DB98 = 0x168;
     buffer = gsActiveBuffer();
     gTextTableIndex = buffer;
-    gsSetWorkBase((buffer << 0x11) + &D_800A4F30);
+    gsSetWorkBase(gFlightPackets[buffer]);
     stride = gTextTableIndex * 0x14;
     gAimTable = stride + &gTextOrderTables;
     gSceneTable = stride + &D_8009F240;

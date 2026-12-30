@@ -23,20 +23,20 @@ extern void updateStockBars(SelectionTask *);
 short gStockCallbackCFC;
 extern void updateStockActions(SelectionTask *);
 short gStockCallbackCF8;
-extern void func_8003A668(SelectionTask *);
+extern void updateStockCount(SelectionTask *);
 short gStockCallbackD00;
 extern void updateStockFull(SelectionTask *);
 short gStockCallbackD04;
-extern void func_8003A8D4(SelectionTask *);
+extern void updateStockView(SelectionTask *);
 short gStockCallbackD34;
 extern void updateStockModel(SelectionTask *);
 short gStockCallbackD38;
-extern void func_8003A0A4(SelectionTask *);
+extern void updateStockPrice(SelectionTask *);
 short gStockCallbackD3C;
 extern void animateStockPrompt(SelectionTask *);
 short gStockCallbackD40;
 
-void func_8003B800(void) {
+void registerStockCallbacks(void) {
     register int address __asm__("$6"); /* FAKE(asm): stage bank arguments */
     register SelectionSound *s __asm__("$3");
     register u8 *source __asm__("$4"), *sequence __asm__("$3");
@@ -47,11 +47,11 @@ void func_8003B800(void) {
     gStockCallbackCF4 = registerMenuCallback(updateStockArrows);
     gStockCallbackCFC = registerMenuCallback(updateStockBars);
     gStockCallbackCF8 = registerMenuCallback(updateStockActions);
-    gStockCallbackD00 = registerMenuCallback(func_8003A668);
+    gStockCallbackD00 = registerMenuCallback(updateStockCount);
     gStockCallbackD04 = registerMenuCallback(updateStockFull);
-    gStockCallbackD34 = registerMenuCallback(func_8003A8D4);
+    gStockCallbackD34 = registerMenuCallback(updateStockView);
     gStockCallbackD38 = registerMenuCallback(updateStockModel);
-    gStockCallbackD3C = registerMenuCallback(func_8003A0A4);
+    gStockCallbackD3C = registerMenuCallback(updateStockPrice);
     gStockCallbackD40 = registerMenuCallback(animateStockPrompt);
     s = gSelectionState;
     source = gStockSoundBank;

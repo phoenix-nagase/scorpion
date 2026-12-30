@@ -16,7 +16,7 @@ typedef struct { short values[4]; } TileSize;
 extern TileUV gMapTileV;
 extern TileSize gMapTileHeights, gMapTileOffsets;
 
-void func_80030344(SelectionTask *task) {
+void updateMapTiles(SelectionTask *task) {
     TileUV uv = gMapTileV;
     TileSize heights = gMapTileHeights;
     TileSize offsets = gMapTileOffsets;

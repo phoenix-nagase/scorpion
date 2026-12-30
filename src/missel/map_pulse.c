@@ -8,7 +8,7 @@ extern void destroyMenuGroup(SelectionTask *);
 typedef struct { int fields[5]; TitleSprite *sprite; } MapSprite;
 #define COLOR(value) node->sprite->r = value; node->sprite->g = value; node->sprite->b = value
 
-void func_8002E3DC(SelectionTask *task) {
+void updateMapPulse(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     MapSprite *node = (MapSprite *)g->base.nodes;
     unsigned phase;

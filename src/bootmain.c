@@ -37,7 +37,7 @@ int main(void) {
             updateDiscQueue();
             waitFrame();
         }
-        func_80013AE4();
+        bootPreExecHook();
         StopCallback();
         EnterCriticalSection();
         Exec(&gPrograms[gBootState->program], argc, argv);

@@ -4,5 +4,5 @@
 int VSync(int mode);
 void resetFrameCount(void);
 void waitFrame(void);
-void func_80013AE4(void);
+void bootPreExecHook(void);
 #endif /* FUNCTIONS_H */

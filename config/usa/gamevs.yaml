@@ -581,4 +581,8 @@ segments:
       - [0x4DB88, .data, shared/clear_interrupt]
       - [0x4EBEC, data]
       - { start: 0x4F800, type: bss, vram: 0x80072800 }
+      - { start: 0x4F800, type: .bss, name: gamevs/select_screen, vram: 0x80074A58 }
+      - { start: 0x4F800, type: bss, name: tags_tail, vram: 0x8007CA58 }
+      - { start: 0x4F800, type: .bss, name: gamevs/clear_buffers, vram: 0x80089830 }
+      - { start: 0x4F800, type: bss, name: frame_tail, vram: 0x800C9830 }
   - [0x4F800]

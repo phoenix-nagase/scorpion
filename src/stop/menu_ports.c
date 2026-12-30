@@ -1,4 +1,4 @@
-#define readMenuPads func_8002674C
+#define readMenuPads readStopMenuPads
 #define gPadBuffers gStopPadBuffer
 #define gScorePadType gStopPadType
 #define gTitlePadAxes gStopPadAxes

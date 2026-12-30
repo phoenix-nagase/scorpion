@@ -7,9 +7,9 @@ extern volatile short gSelectionPadHeld[], gScorePortPressed[];
 short gSelectionNextScreen, gSelectionNextMode;
 extern short gSelectionSequence, gSelectionBankId;
 extern void selectionMenuHook(void), resetSelectionCampaign(void), advanceSelectionCampaign(void), applySelectionOptions(void);
-extern void resetSelectionObjects(void), registerDemoSprites(void), func_8003B800(void), registerMapCallbacks(void);
+extern void resetSelectionObjects(void), registerDemoSprites(void), registerStockCallbacks(void), registerMapCallbacks(void);
 extern void registerShopCallbacks(void), registerHangarCallbacks(void), initTitleGlyphs(void);
-extern int func_8003CDD8(void), func_8003191C(void), func_800384C4(void), func_80039914(void);
+extern int stepStockMenu(void), stepSelectionMap(void), stepShop(void), stepHangar(void);
 extern int finishSelection(void), runSelectionFiles(void);
 extern void closeSequence(short), SsVabClose(short);
 
@@ -33,7 +33,7 @@ void stepSelectionMenu(void) {
         applySelectionOptions();
         resetSelectionObjects();
         registerDemoSprites();
-        func_8003B800();
+        registerStockCallbacks();
         registerMapCallbacks();
         registerShopCallbacks();
         registerHangarCallbacks();
@@ -43,19 +43,19 @@ void stepSelectionMenu(void) {
         gSelectionResetPad = 1;
         break;
     case 1:
-        gSelectionStep += func_8003CDD8();
+        gSelectionStep += stepStockMenu();
         if (gSelectionStep != 1) gSelectionResetPad = 1;
         break;
     case 2:
-        gSelectionStep += func_8003191C();
+        gSelectionStep += stepSelectionMap();
         if (gSelectionStep != 2) gSelectionResetPad = 1;
         break;
     case 3:
-        gSelectionStep += func_800384C4();
+        gSelectionStep += stepShop();
         if (gSelectionStep != 3) gSelectionResetPad = 1;
         break;
     case 4:
-        gSelectionStep += func_80039914();
+        gSelectionStep += stepHangar();
         if (gSelectionStep != 4) gSelectionResetPad = 1;
         break;
     case 5:

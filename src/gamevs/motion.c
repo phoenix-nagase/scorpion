@@ -5,14 +5,14 @@ typedef struct {
     u8 pad0C[0x28];
     s32 dx, dy, dz;
     u8 pad40[0x114];
-    s32 field154;
-    s32 field158;
+    s32 throttleInput;
+    s32 brakeInput;
     u8 pad15C[0x4];
-    s32 field160;
+    s32 rollInput;
     u8 pad164[0x4];
-    s32 field168;
+    s32 pitchInput;
     u8 pad16C[0x4];
-    s32 field170;
+    s32 yawInput;
 } VersusMotion;
 
 extern s32 gMotionYLimit;
@@ -43,42 +43,42 @@ int retreatPosition(VersusMotion *m) {
     return 0;
 }
 
-int func_8002E374(VersusMotion *m) {
-    m->field168 = 0;
+int setPitchInputMin(VersusMotion *m) {
+    m->pitchInput = 0;
     return 1;
 }
 
-int func_8002E380(VersusMotion *m) {
-    m->field168 = 255;
+int setPitchInputMax(VersusMotion *m) {
+    m->pitchInput = 255;
     return 1;
 }
 
-int func_8002E390(VersusMotion *m) {
-    m->field160 = 0;
+int setRollInputMin(VersusMotion *m) {
+    m->rollInput = 0;
     return 1;
 }
 
-int func_8002E39C(VersusMotion *m) {
-    m->field160 = 255;
+int setRollInputMax(VersusMotion *m) {
+    m->rollInput = 255;
     return 1;
 }
 
-int func_8002E3AC(VersusMotion *m) {
-    m->field170 = 0;
+int setYawInputMin(VersusMotion *m) {
+    m->yawInput = 0;
     return 1;
 }
 
-int func_8002E3B8(VersusMotion *m) {
-    m->field170 = 255;
+int setYawInputMax(VersusMotion *m) {
+    m->yawInput = 255;
     return 1;
 }
 
-int func_8002E3C8(VersusMotion *m) {
-    m->field154 = 192;
+int applyDigitalThrottle(VersusMotion *m) {
+    m->throttleInput = 192;
     return 0;
 }
 
-int func_8002E3D8(VersusMotion *m) {
-    m->field158 = 192;
+int applyDigitalBrake(VersusMotion *m) {
+    m->brakeInput = 192;
     return 0;
 }

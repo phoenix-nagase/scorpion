@@ -48,7 +48,7 @@ int gHangarTextureId, gHangarModelId;
 
 #define ACTIVE gSelectionState->ids[gHangarIndex]
 
-void func_80038D30(void) {
+void initHangar(void) {
     u8 *images[4];
     int i;
     SelectionTask *task;

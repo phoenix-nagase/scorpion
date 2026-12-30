@@ -26,7 +26,7 @@ int updateTitleSelection(MenuObject *obj) {
         playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
     } else if ((gMenuPadPressed & 0x50005000) && gTitleNavigation[obj->unknown].choice >= 0) {
         playPackedCue(gTitleMoveSound.a, gTitleMoveSound.b, 127, 127);
-        func_8002D680(gTitleChoiceTable[gTitleNavigation[obj->unknown].choice], obj->unknown, gTitleChoiceData, 2);
+        cycleControllerBinding(gTitleChoiceTable[gTitleNavigation[obj->unknown].choice], obj->unknown, gTitleChoiceData, 2);
     }
     if (gMenuPadEvents & 0x08000800) {
         playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
@@ -36,7 +36,7 @@ int updateTitleSelection(MenuObject *obj) {
         ADVANCE();
     } else if (gMenuPadEvents & 0x00100010) {
         playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
-        func_80024E3C(gTitleOptionPlayer, 1, 0);
+        resetControllerBindings(gTitleOptionPlayer, 1, 0);
     }
     switch (obj->unknown) {
     case 0: selected = 0; break;

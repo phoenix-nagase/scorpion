@@ -24,7 +24,7 @@ int gHangarState, gHangarAction, gHangarIndex, gHangarDirection, gHangarChanged,
     gSelectionTransforms[0].angle[1] op gHangarMotion[gHangarProgress].ay; \
     gSelectionTransforms[0].angle[2] op gHangarMotion[gHangarProgress].az
 
-int func_800393B4(void) {
+int handleHangarInput(void) {
     gHangarChanged = 0;
     if (!gHangarProgress && (gSelectionPadHeld[0] & 0x8000) && !gHangarState) {
         CLEAR_INPUT();

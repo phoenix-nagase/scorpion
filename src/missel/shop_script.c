@@ -1,8 +1,8 @@
 #include "selection_task.h"
 
 extern SelectionTask *createMenuSpriteGroup(short, void *, int, void *);
-extern SelectionTask *func_80036EB0(int, int, int, int, int);
-extern void func_8003703C(int), playSelectionSound(int, int);
+extern SelectionTask *createShopIcon(int, int, int, int, int);
+extern void createShopIndicator(int), playSelectionSound(int, int);
 extern void setSelectionTransform(int, short, short, short, short, int);
 extern void startSelectionTransform(int, short, short, short, short, short, int);
 extern void startSelectionTransformAlt(int, short, short, short, short, short, int);
@@ -41,7 +41,7 @@ int runShopScript(void) {
         while (!gShopDelayTicks) {
             switch (gShopCommand) {
             case 1:
-                task = func_80036EB0(gShopTime, gShopX, gShopWidget, gShopY, gShopWidth);
+                task = createShopIcon(gShopTime, gShopX, gShopWidget, gShopY, gShopWidth);
                 gSelectionWidgets[gShopWidget] = task;
                 gShopWidgetFlags[gShopWidget] = gShopIconFlags[gShopTime];
                 break;
@@ -54,7 +54,7 @@ int runShopScript(void) {
             case 8: resetSelectionTransform(gShopWidget); break;
             case 9:
                 playSelectionSound(6, 0);
-                func_8003703C(gShopWidget);
+                createShopIndicator(gShopWidget);
                 break;
             case 10: return 1;
             }

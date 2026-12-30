@@ -15,7 +15,7 @@ extern void resetSelectionStream(void);
 extern int loadSelectionModel(int, int, unsigned);
 #define PLANE gSelectionState->ids[gHangarIndex]
 
-void func_800385F4(SelectionTask *task) {
+void updateHangarPlane(SelectionTask *task) {
     SelectionModelGroup *g = (SelectionModelGroup *)task->groups;
     SelectionTask *label;
     register int priority __asm__("$17"); /* FAKE(asm): hold the label priority */

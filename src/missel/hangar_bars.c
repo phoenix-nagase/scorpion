@@ -10,7 +10,7 @@ extern HangarCard gHangarCards[];
 extern MissionPoint gHangarOffsets[];
 extern void destroyMenuGroup(SelectionTask *);
 
-void func_80038910(SelectionTask *task) {
+void updateHangarBars(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     HangarBar *node = (HangarBar *)g->base.nodes;
     short scale;

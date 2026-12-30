@@ -7,7 +7,7 @@ typedef struct {
 } Bar;
 extern Bar gSelectionTimingBars[], gSelectionTimingTicks[], gSelectionTimingTotal;
 
-void func_80029580(void) {
+void initSelectionTimingBars(void) {
     unsigned i;
     for (i = 0; i < 5; i++) {
         gSelectionTimingBars[i].attr = 0x40000000;

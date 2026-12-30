@@ -26,7 +26,7 @@ extern int loadSelectionModel(int, int, unsigned);
     g->rotation.y += steps[t][4]; \
     g->rotation.z += steps[t][5]
 
-void func_8003A8D4(SelectionTask *task) {
+void updateStockView(SelectionTask *task) {
     SelectionModelGroup *g = (SelectionModelGroup *)task->groups;
     int kind, depth;
     if (gStockState == 2) {

@@ -9,14 +9,14 @@ address	name	size	evidence
 0x80056600	bootPrintf	12	vector A0 selector 3F in delay slot
 0x80056610	biosRand	12	vector A0 selector 2F in delay slot
 0x80059A04	biosGpuCommand49	12	vector A0 selector 49 in delay slot
-0x8006D000	func_8006D000	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitF3
-0x8006D370	func_8006D370	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitF4
-0x8006D7F0	func_8006D7F0	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitG3
-0x8006DC00	func_8006DC00	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitG4
-0x8006E150	func_8006E150	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitFT3
-0x8006E550	func_8006E550	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitFT4
-0x8006EA70	func_8006EA70	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitGT3
-0x8006EF10	func_8006EF10	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitGT4
+0x8006D000	startGsSplitF3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitF3
+0x8006D370	startGsSplitF4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitF4
+0x8006D7F0	startGsSplitG3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitG3
+0x8006DC00	startGsSplitG4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitG4
+0x8006E150	startGsSplitFT3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitFT3
+0x8006E550	startGsSplitFT4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitFT4
+0x8006EA70	startGsSplitGT3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitGT3
+0x8006EF10	startGsSplitGT4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitGT4
 0x80070558	DeliverEvent	12	vector B0 selector 07 in delay slot
 0x80073FD0	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
 0x80073FE0	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot

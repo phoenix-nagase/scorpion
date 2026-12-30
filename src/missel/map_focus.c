@@ -14,7 +14,7 @@ typedef struct { MissionPoint position; u8 fields[32]; } MapFocusSite;
 extern MapFocusSite gSelectionMapSites[];
 typedef struct { int data[5]; TitleSprite *sprite; } FocusNode;
 
-void func_8002EFA8(SelectionTask *task) {
+void updateMapFocus(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     FocusNode *node = (FocusNode *)g->base.nodes;
     u8 color;

@@ -8,7 +8,7 @@ extern void createOfferPanel(short, short, int, int, int, int, int);
 extern int loadSelectionModel(int, int, unsigned);
 #define TURN(mask) ((gSelectionPadHeld[1] & (mask)) && (gSelectionPadHeld[1] & 2) && (gSelectionPadHeld[1] & 1))
 
-void func_80033138(SelectionTask *task) {
+void updateShopPlane(SelectionTask *task) {
     SelectionModelGroup *g = (SelectionModelGroup *)task->groups;
     task->groups->nodes->flags = 1;
     if (gShopPhase == 1) {

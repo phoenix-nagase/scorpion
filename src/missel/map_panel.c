@@ -9,9 +9,9 @@ extern void createMapLabels(int, short, short);
 extern unsigned gSelectionFrames;
 extern u8 gSelectionMapSiteStatus[];
 extern u16 gMapModeOne[], gMapModeOther[], gMapModeZero[], gMapFreeSelection[];
-extern void func_80028160(int, int, u16 *);
+extern void drawMenuText(int, int, u16 *);
 
-void func_8002EC04(SelectionTask *task) {
+void updateMapPanel(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     u16 *label;
     if (gMapPhase == 2) {
@@ -24,10 +24,10 @@ void func_8002EC04(SelectionTask *task) {
             if (gSelectionState->field11C == 1) label = gMapModeOne;
             else label = gMapModeOther;
         } else label = gMapModeZero;
-        func_80028160(432, 432, label);
+        drawMenuText(432, 432, label);
     }
     if ((gSelectionState->progress[4] & 0x20000) && gSelectionFrames % 12 < 6 && task->state[6]++ < 120)
-        func_80028160(48, 432, gMapFreeSelection);
+        drawMenuText(48, 432, gMapFreeSelection);
     if (!gMapPhase) {
         if (*gMapTarget == 13 || *gMapTarget == 14 || *gMapSource == 14) {
             g->position.x = -288;

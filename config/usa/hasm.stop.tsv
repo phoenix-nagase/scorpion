@@ -3,13 +3,13 @@ address	name	size	evidence
 0x80027308	getFontAddress	12	vector B0 selector 51 in delay slot
 0x80027318	EnterCriticalSection	16	critical section syscall with service 1
 0x80027328	enableSpuEvent	12	vector B0 selector 0C in delay slot
-0x80027338	func_80027338	12	vector B0 selector 12 in delay slot
-0x800274B8	func_800274B8	12	vector B0 selector 13 in delay slot
+0x80027338	biosInitStopPad	12	vector B0 selector 12 in delay slot
+0x800274B8	biosStartStopPad	12	vector B0 selector 13 in delay slot
 0x800274C8	ChangeClearPAD	12	vector B0 selector 5B in delay slot
 0x800274D8	openSpuEvent	12	vector B0 selector 08 in delay slot
 0x800274E8	ExitCriticalSection	16	critical section syscall with service 2
 0x800274F8	bootPrintf	12	vector A0 selector 3F in delay slot
-0x80027508	func_80027508	12	vector B0 selector 38 in delay slot
+0x80027508	biosExit	12	vector B0 selector 38 in delay slot
 0x8002A21C	biosGpuCommand49	12	vector A0 selector 49 in delay slot
 0x8002AC34	debugFontMemset	12	vector A0 selector 2B in delay slot
 0x8002AC44	debugFontStrlen	12	vector A0 selector 1B in delay slot

@@ -34,14 +34,14 @@ extern void collectSelectionItems(void);
 extern void sortSelectionItems(void);
 extern void drawSelectionItems(void);
 
-void func_8002D0E4(void) {
+void updateSelectionTasks(void) {
     gSelectionTaskCount = 0;
     sortSelectionTasks();
     runSelectionTasks(0);
     updateActiveTasks();
 }
 
-void func_8002D118(void) {
+void renderSelectionItems(void) {
     gSelectionObjectCount = 0;
     collectSelectionItems();
     sortSelectionItems();

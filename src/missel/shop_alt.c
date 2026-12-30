@@ -14,7 +14,7 @@ extern void createOfferPanel(short, short, int, int, int, int, int);
 extern void createPricePanel(short, short, int, int, int, int, int);
 extern SelectionTask *createMenuSpriteGroup(int, void *, int, void *);
 extern int loadSelectionModel(int, int, unsigned);
-extern void func_80028160(int, int, int, int, int);
+extern void drawMenuText(int, int, int, int, int);
 
 #define TURN(mask) ((gSelectionPadHeld[1] & (mask)) && (gSelectionPadHeld[1] & 2) && (gSelectionPadHeld[1] & 1))
 #define ID gSelectionState->otherIds[gSelectionState->otherIndex]
@@ -31,7 +31,7 @@ extern void func_80028160(int, int, int, int, int);
     }
 #define PAGE gShopPageMap[gSelectionState->field1A8][gShopPage]
 
-void func_800334D8(SelectionTask *task) {
+void updateShopAlternateChoice(SelectionTask *task) {
     SelectionModelGroup *g = (SelectionModelGroup *)task->groups;
     SelectionTask *icon;
     task->groups->nodes->flags = 1;
@@ -115,8 +115,8 @@ snap:
             break;
         }
         if (gShopState != 4 && gShopState != 1) {
-            func_80028160(gShopPageTop[PAGE][0] + 256, gShopPageTop[PAGE][1] + 224, gShopPageTop[PAGE][2], 1, 0);
-            func_80028160(gShopPageBottom[PAGE][0] + 256, gShopPageBottom[PAGE][1] + 224, gShopPageBottom[PAGE][2], 1, 0);
+            drawMenuText(gShopPageTop[PAGE][0] + 256, gShopPageTop[PAGE][1] + 224, gShopPageTop[PAGE][2], 1, 0);
+            drawMenuText(gShopPageBottom[PAGE][0] + 256, gShopPageBottom[PAGE][1] + 224, gShopPageBottom[PAGE][2], 1, 0);
         }
         if (TURN(0x8000)) g->rotation.y -= 45;
         if (TURN(0x2000)) g->rotation.y += 22;

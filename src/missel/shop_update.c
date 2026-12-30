@@ -1,8 +1,8 @@
 #include "selection_task.h"
 
 extern volatile u16 gScorePortPressed[];
-extern void runShopScript(void), func_80034728(void);
-extern int func_80037FD0(void);
+extern void runShopScript(void), handleShopInput(void);
+extern int stepShopText(void);
 extern void playSelectionSound(int, int);
 extern SelectionTask *createMenuSpriteGroup(short, void *, int, void *);
 extern u8 gSelectionPriceBody[], gSelectionPriceFrame[];
@@ -17,7 +17,7 @@ int updateShop(void) {
         if (gScorePortPressed[0] & 0x50) {
             playSelectionSound(4, 0);
             gShopMode = 4;
-        } else gShopMode += func_80037FD0();
+        } else gShopMode += stepShopText();
         break;
     case 1:
         gShopMode++;
@@ -30,7 +30,7 @@ int updateShop(void) {
             playSelectionSound(4, 0);
             gShopMode = 4;
         } else {
-            func_80034728();
+            handleShopInput();
             if (gShopState == 1) gShopMode++;
             else if (gShopState == 3) gShopMode += 2;
         }

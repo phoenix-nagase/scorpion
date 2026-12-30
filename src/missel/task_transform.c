@@ -5,7 +5,7 @@ extern TaskMatrix gGsIdentityMatrix, gGsViewMatrix;
 extern SelectionVector gMenuZeroVector;
 extern int RotTransPers(SelectionAngles *, MissionPoint *, int *, int *);
 
-void func_80029FDC(SelectionModelNode *node) {
+void transformSelectionModel(SelectionModelNode *node) {
     SelectionVector pos, scale;
     SelectionAngles angles;
     SelectionModelGroup *group;
@@ -41,7 +41,7 @@ typedef struct {
     int other;
 } SelectionBillboard;
 
-void func_8002A170(SelectionBillboard *node) {
+void projectSelectionBillboard(SelectionBillboard *node) {
     SelectionVector pos = gMenuZeroVector;
     SelectionAngles vector;
     MissionPoint point;
@@ -67,7 +67,7 @@ typedef struct {
     SelectionSpriteGroup *parent;
 } TaskSpriteNode;
 
-void func_8002A268(TaskSpriteNode *node) {
+void transformSelectionSprite(TaskSpriteNode *node) {
     SelectionSpriteGroup *g = node->parent;
     if (g->base.type == 0x1000002) {
         node->sprite->x = node->screen.x;
@@ -78,7 +78,7 @@ void func_8002A268(TaskSpriteNode *node) {
     }
 }
 
-void func_8002A2D8(SelectionRectNode *node) {
+void transformSelectionLine(SelectionRectNode *node) {
     MissionPoint point;
     SelectionLineGroup *group = node->parent;
     if (group->type == 0x1000003) {
@@ -93,7 +93,7 @@ void func_8002A2D8(SelectionRectNode *node) {
     }
 }
 
-void func_8002A3AC(SelectionRectNode *node) {
+void transformSelectionRect(SelectionRectNode *node) {
     MissionPoint a, b;
     SelectionLineGroup *group = node->parent;
     if (group->type == 0x1000003) {
@@ -120,7 +120,7 @@ void func_8002A3AC(SelectionRectNode *node) {
     }
 }
 
-void func_8002A4FC(SelectionModelGroup *g) {
+void advanceSelectionModelGroup(SelectionModelGroup *g) {
     u8 pad[40]; /* FAKE(pad): retain model workspace */
     addMissionVector(&g->position, &g->velocity);
     g->relative = g->position;
@@ -135,7 +135,7 @@ extern SelectionAngles gSelectionProjectionInput;
 extern void TransMatrix(TaskMatrix *, SelectionVector *);
 extern void RotTrans(SelectionAngles *, SelectionVector *, int *);
 
-void func_8002A570(SelectionSpriteGroup *g) {
+void advanceSelectionSpriteGroup(SelectionSpriteGroup *g) {
     TaskMatrix matrix;
     int flags;
     int x, y;
@@ -169,7 +169,7 @@ void func_8002A570(SelectionSpriteGroup *g) {
     }
 }
 
-void func_8002A728(SelectionLineGroup *g) {
+void advanceSelectionLineGroup(SelectionLineGroup *g) {
     addMissionPoint(&g->start, &g->v1);
     addMissionPoint(&g->end, &g->v2);
     g->first = g->start;

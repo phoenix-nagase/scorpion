@@ -230,9 +230,13 @@ segments:
       - [0x15F5C, c, shared/spu_status]
       - [0x1604C, asm, after_spu_status]
       - [0x1605C, data]
+      - [0x16094, .data, movie/read_pad]
+      - [0x160D8, data]
       - [0x286E8, .data, shared/clear_interrupt]
       - [0x2974C, data, interrupt_tail]
-      - { start: 0x2A138, type: .sdata, name: movie/stream, linker_section_order: .data }
+      - { start: 0x2A12C, type: .sdata, name: movie/stream, linker_section_order: .data }
       - [0x2A164, data, movie_end]
-      - { start: 0x2A1B8, type: bss, vram: 0x8004D1B8 }
+      - { start: 0x2A1B8, type: .bss, name: movie/main, vram: 0x8004D1B8 }
+      - { start: 0x2A1B8, type: .bss, name: movie/stream, vram: 0x800B2BB8 }
+      - { start: 0x2A1B8, type: bss, name: movie_tail, vram: 0x800B2BDC }
   - [0x2A800]

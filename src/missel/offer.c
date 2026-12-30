@@ -1,6 +1,6 @@
 #include "offer_step.h"
 
-void func_80036690(SelectionTask *task) {
+void updateShopOffer(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     if (gShopState != 2 && !gShopExit && gShopPhase == 3 && gShopChoice) {
         if (gShopState == 4) g->velocity.x = -3;

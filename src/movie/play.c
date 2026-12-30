@@ -1,15 +1,11 @@
-#include "gpu.h"
+#include "movie.h"
+#include "cd.h"
 
-typedef struct {
-    int input, output, ready;
-    GpuRect buffers[2], slice;
-} MovieState;
-extern MovieState gMovieDisplay;
 extern int gStreamPending;
 extern u32 *gMovieInputs[];
-u32 *gMovieOutput;
-u8 gMoviePosition, gMovieSeconds, gMovieSector;
-int gMovieFrameLimit, gMovieStatus;
+extern u32 *gMovieOutput;
+extern DiscPos gMoviePosition;
+extern int gMovieFrameLimit, gMovieStatus;
 extern void initMovieStream(int), stopMovieStream(void), startMovieStream(void), waitMovieFrame(void);
 extern int nextMovieFrame(void), readMoviePad(int);
 extern void DecDCTin(u32 *, int), DecDCTout(u32 *, int), DecDCTReset(int);
@@ -36,9 +32,9 @@ int playMovie(u8 *pos, int frames, int repeat, int mask) {
     register int blocks __asm__("$3"); /* FAKE(asm): preserve register allocation */
     register u32 *out __asm__("$4"); /* FAKE(asm): preserve register allocation */
 
-    gMoviePosition = pos[0];
-    gMovieSeconds = pos[1];
-    gMovieSector = pos[2];
+    gMoviePosition.minute = pos[0];
+    gMoviePosition.second = pos[1];
+    gMoviePosition.frame = pos[2];
     gMovieFrameLimit = end;
     initMovieStream(-1);
     if (nextMovieFrame() < 0) {

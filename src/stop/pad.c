@@ -1,9 +1,9 @@
 extern char gStopPadBuffer[];
-extern void func_80027338(char *, int, char *, int);
-extern void func_800274B8(void), ChangeClearPAD(int);
+extern void biosInitStopPad(char *, int, char *, int);
+extern void biosStartStopPad(void), ChangeClearPAD(int);
 
 void initStopPad(void) {
-    func_80027338(gStopPadBuffer, 16, gStopPadBuffer + 16, 16);
-    func_800274B8();
+    biosInitStopPad(gStopPadBuffer, 16, gStopPadBuffer + 16, 16);
+    biosStartStopPad();
     ChangeClearPAD(0);
 }

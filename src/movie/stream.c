@@ -1,7 +1,9 @@
-#include "gpu.h"
+#include "movie.h"
 #include "stream.h"
 #include "cd.h"
 
+MovieMix gMovieMix = {{{127, 0, 127, 0}, {68, 68, 68, 68}}};
+DiscPos gMoviePosition = {0, 0, 0, 0};
 int gMovieStatus = 0, gMovieFrameLimit = 0;
 u32 *gMovieInputs[2] = {0, 0};
 u32 *gMovieOutput = 0, *gMovieRing = 0;
@@ -17,14 +19,7 @@ int gMovieWidth = 0, gMovieHeight = 0;
 int gMovieOffsetX = 0, gMovieOffsetY = 0;
 int gMovieFrame = 0;
 
-typedef struct MovieDisplay {
-    int input;
-    int output, ready;
-    GpuRect buffers[2];
-    GpuRect slice;
-} MovieDisplay;
-
-extern MovieDisplay gMovieDisplay;
+MovieDisplay gMovieDisplay;
 
 void setMovieRects(int x0, int y0, int x1, int y1) {
     gMovieDisplay.buffers[0].x = x0;
@@ -62,7 +57,7 @@ void initMovieStream(int frame) {
     setInputVolume(0, 127, 127);
     DecDCTReset(0);
     DecDCToutCallback(uploadMovieSlice);
-    setStreamRing((RingEntry *)gMovieRing, 32);
+    setStreamRing((RingEntry *)gMovieRing, MOVIE_RING_SECTORS);
     setStreamMode(1, 1, frame, 0, 0);
     startMovieStream();
 }
@@ -85,6 +80,7 @@ void DecDCTout(u32 *, int);
 
 void uploadMovieSlice(void) {
     u32 pad[2]; /* FAKE(pad): preserve the callback stack frame */
+    (void)pad;
 
     if (gStreamPending) {
         cdStreamReady();
@@ -166,7 +162,7 @@ u32 *getMovieChunk(void) {
     }
 
     gMovieFrame = header->frame;
-    if (header->frame >= gMovieFrameLimit) {
+    if (header->frame >= (u32)gMovieFrameLimit) {
         gMovieFrameLimit = 0;
     }
 
@@ -192,8 +188,6 @@ void waitMovieFrame(void) {
 
     gMovieDisplay.ready = 0;
 }
-
-extern DiscPos gMoviePosition;
 
 void startMovieStream(void) {
     while (!CdControl(0x15, &gMoviePosition, 0)) {

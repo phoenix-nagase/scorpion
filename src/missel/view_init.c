@@ -21,7 +21,7 @@ short gSelectionOffset;
 extern short gSelectionOffsetY, gSelectionViewportWidth, gSelectionViewportHeight;
 extern void gsInitCoordinate(int *, int), GsSetProjection(int), setViewOffset(int);
 
-void func_80026780(void) {
+void initSelectionView(void) {
     InitialPosition pos = gSelectionInitialPosition;
     InitialAngles rotation = gSelectionInitialRotation;
     InitialPosition scale = gSelectionInitialScale;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "scene.h"
 
 extern void SetPolyF4(void *);
 extern void SetPolyG4(void *);
@@ -8,7 +9,7 @@ extern void gsClearOT(int, int, void *);
 extern void gsDefineBuffers(int, int, int, int);
 extern void gsInitGraph(int, int, int, int, s32);
 extern void gsInitViewScale(void);
-extern u8 D_80074A58;
+extern u32 gVersusTags[4][2048];
 extern s16 D_80085894;
 extern u8 D_800E620C;
 extern u8 D_800E6210;
@@ -17,9 +18,9 @@ extern u8 D_800E6212;
 extern u8 D_800E6300;
 extern u8 D_800E6304;
 extern u8 D_800E6324;
-extern char *gAimTable;
+extern SelectionOT *gAimTable;
 extern unsigned char gDropMatrix;
-extern unsigned char gTextOrderTables;
+extern SelectionOT gTextOrderTables[4];
 
 void initRoundScreen(void) {
     void *offset;
@@ -30,19 +31,19 @@ void initRoundScreen(void) {
 
     gsInitGraph(0x140, 0xF0, 0, 1, 0);
     gsDefineBuffers(0, 0, 0, 0xF0);
-    (*(int *)((char *)&gTextOrderTables + 0x0)) = 0xB;
-    (*(int *)((char *)&gTextOrderTables + 0x4)) = (int)&D_80074A58;
-    (*(int *)((char *)&gTextOrderTables + 0x14)) = 0xB;
-    (*(int *)((char *)&gTextOrderTables + 0x18)) = (int) (&D_80074A58 + 0x2000);
-    (*(int *)((char *)&gTextOrderTables + 0x28)) = 0xB;
-    (*(int *)((char *)&gTextOrderTables + 0x2C)) = (int) (&D_80074A58 + 0x4000);
-    (*(int *)((char *)&gTextOrderTables + 0x3C)) = 0xB;
-    (*(int *)((char *)&gTextOrderTables + 0x40)) = (int) (&D_80074A58 + 0x6000);
-    gAimTable = &gTextOrderTables;
-    gsClearOT(0, 0, &gTextOrderTables);
-    gsClearOT(0, 0, &gTextOrderTables + 0x14);
-    gsClearOT(0, 0, &gTextOrderTables + 0x28);
-    gsClearOT(0, 0, &gTextOrderTables + 0x3C);
+    gTextOrderTables[0].depth = 11;
+    gTextOrderTables[0].tags = gVersusTags[0];
+    gTextOrderTables[1].depth = 11;
+    gTextOrderTables[1].tags = gVersusTags[1];
+    gTextOrderTables[2].depth = 11;
+    gTextOrderTables[2].tags = gVersusTags[2];
+    gTextOrderTables[3].depth = 11;
+    gTextOrderTables[3].tags = gVersusTags[3];
+    gAimTable = gTextOrderTables;
+    gsClearOT(0, 0, &gTextOrderTables[0]);
+    gsClearOT(0, 0, &gTextOrderTables[1]);
+    gsClearOT(0, 0, &gTextOrderTables[2]);
+    gsClearOT(0, 0, &gTextOrderTables[3]);
     spacing = 0;
     clearVersusBuffers();
     (*(s16 *)((char *)&gDropMatrix + 0x0)) = 0x1000;

@@ -1,7 +1,7 @@
 address	name	size	evidence
 0x80025BFC	_start	16	startup sets gp and jumps to main
 0x80040D84	disableSpuEvent	12	vector B0 selector 09 in delay slot
-0x80040D94	func_80040D94	12	vector B0 selector 51 in delay slot
+0x80040D94	biosKrom2RawAdd	12	vector B0 selector 51 in delay slot
 0x80040DA4	EnterCriticalSection	16	critical section syscall with service 1
 0x80040DB4	cardSeek	12	vector B0 selector 33 in delay slot
 0x80040DC4	cardClose	12	vector B0 selector 36 in delay slot
@@ -33,14 +33,14 @@ address	name	size	evidence
 0x800410D4	cardWait	12	vector B0 selector 50 in delay slot
 0x80043DE8	biosGpuCommand49	12	vector A0 selector 49 in delay slot
 0x80045594	biosTmdMemset	12	vector A0 selector 2B in delay slot
-0x80057A18	func_80057A18	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitF3
-0x80057D88	func_80057D88	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitF4
-0x80058208	func_80058208	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitG3
-0x80058618	func_80058618	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitG4
-0x8005A0F8	func_8005A0F8	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitFT3
-0x8005A4F8	func_8005A4F8	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitFT4
-0x8005AA18	func_8005AA18	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitGT3
-0x8005AEB8	func_8005AEB8	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitGT4
+0x80057A18	startGsSplitF3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitF3
+0x80057D88	startGsSplitF4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitF4
+0x80058208	startGsSplitG3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitG3
+0x80058618	startGsSplitG4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitG4
+0x8005A0F8	startGsSplitFT3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitFT3
+0x8005A4F8	startGsSplitFT4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitFT4
+0x8005AA18	startGsSplitGT3	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitGT3
+0x8005AEB8	startGsSplitGT4	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitGT4
 0x8005C500	DeliverEvent	12	vector B0 selector 07 in delay slot
 0x8005FF78	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
 0x8005FF88	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot

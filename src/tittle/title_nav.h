@@ -15,7 +15,7 @@ extern int gTitleOptionLinks[][4];
 extern int gTitleChoiceData[];
 extern int gTitleOptionPlayer;
 extern void playPackedCue(int, int, int, int);
-extern void func_8002D680(int, int, int *, int);
-extern void func_80024E3C(int, int, int);
+extern void cycleControllerBinding(int, int, int *, int);
+extern void resetControllerBindings(int, int, int);
 
 #endif

@@ -3,7 +3,7 @@
 int gHangarIndex; int gHangarChanged, gHangarState;
 extern void destroyMenuGroup(SelectionTask *);
 
-void func_80038858(SelectionTask *task) {
+void updateHangarPosition(SelectionTask *task) {
     SelectionModelGroup *g = (SelectionModelGroup *)task->groups;
     switch (task->flags) {
     case 0:
@@ -17,6 +17,6 @@ void func_80038858(SelectionTask *task) {
     if (gHangarState == 2) destroyMenuGroup(task);
 }
 
-void func_800388E4(SelectionTask *task) {
+void removeExitingHangarGroup(SelectionTask *task) {
     if (gHangarState == 2) destroyMenuGroup(task);
 }

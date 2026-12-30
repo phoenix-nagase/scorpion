@@ -1,7 +1,7 @@
 #include "gpu.h"
 
 extern void ResetCallback(void), initSelection(void), setupSelectionMenu(void), ExitCriticalSection(void);
-extern void gsSetWorkBase(void *), func_8002630C(void), updateSelectionViews(void), updateSelectionCd(void);
+extern void gsSetWorkBase(void *), readSelectionPorts(void), updateSelectionViews(void), updateSelectionCd(void);
 extern void drawTitleGlyphs(void), advanceSequences(void), drawSelectionLabels(void), drawSelectionCharacters(void);
 extern void flipSelectionBuffers(void), renderSelectionViews(void), stopSoundTick(void), closeSoundDriver(void);
 extern void disableCounterIrq(int), stopPadState(void), StopCallback(void);
@@ -27,7 +27,7 @@ void main(void) {
         gSelectionFrame = gsActiveBuffer();
         gsSetWorkBase(gSelectionWorkAreas[gSelectionFrame]);
         gSelectionFrameTimes.start = gSelectionWorkAreas[gSelectionFrame];
-        func_8002630C();
+        readSelectionPorts();
         gSelectionFrameTimes.input = readSoundCounter(0xF2000001);
         updateSelectionViews();
         gSelectionFrameTimes.render = readSoundCounter(0xF2000001);

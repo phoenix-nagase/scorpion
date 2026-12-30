@@ -7,7 +7,7 @@ extern int gMenuVectorX, gMenuVectorY, gMenuVectorZ, gMenuLevel;
 extern SelectionOT gTitleOT[];
 extern TitleLine gTitleBox;
 extern TitleSprite gTitleTextSprite;
-extern u8 gTitlePackets[][6000];
+u8 gTitlePackets[2][6000];
 extern int gsActiveBuffer(void);
 extern void gsSetWorkBase(u8 *), gsClearOT(int, int, SelectionOT *);
 extern void titleStubA(void), titleStubB(void), runTitleScript(MenuObject *), drawTitleObject(MenuObject *);

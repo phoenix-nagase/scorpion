@@ -1,2 +1,2 @@
-#define readMenuPads func_8003395C
+#define readMenuPads readTitleMenuPads
 #include "../shared/menu_ports.h"

@@ -3,10 +3,10 @@
 int gMapPhase, gMapTargetChanged;
 volatile int *gMapSource, *gMapTarget;
 extern void destroyMenuGroup(SelectionTask *);
-extern void func_8003F638(int, short, short, short, short, short, short, short, int, u8);
-extern short func_8003F8B0(int, int, int, u16, u16);
+extern void setSelectionFont(int, short, short, short, short, short, short, short, int, u8);
+extern short drawSelectionDecimal(int, int, int, u16, u16);
 
-void func_8002EA40(SelectionTask *task) {
+void updateMapReward(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     if (gMapTargetChanged || *gMapTarget == *gMapSource || gMapPhase == 2) {
         destroyMenuGroup(task);
@@ -39,8 +39,8 @@ void func_8002EA40(SelectionTask *task) {
         break;
     case 4:
         if (gMapPhase != 1) {
-            func_8003F638(27, 64, 112, 12, 16, 320, 496, 4096, 0, 127);
-            func_8003F8B0(task->state[0] + 128, task->state[1] + 72, task->state[2] * 100, 9, 0);
+            setSelectionFont(27, 64, 112, 12, 16, 320, 496, 4096, 0, 127);
+            drawSelectionDecimal(task->state[0] + 128, task->state[1] + 72, task->state[2] * 100, 9, 0);
         }
         break;
     }

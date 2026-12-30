@@ -8,14 +8,14 @@ extern int gTwistCenter, gTwistUpperRange, gTwistLowerRange;
 extern int gThrottleInput[], gBrakeInput[], gRollInput[], gPitchInput[], gYawInput[];
 extern u8 gPadAxes[], gPlayerFlights[];
 extern void toggleViewTarget(void *), startGunBurst(void *), launchMissile(void *);
-extern int func_80031DB8(void *);
-extern int func_80031DC4(void *);
-extern int func_80031DD4(void *);
-extern int func_80031DE0(void *);
-extern int func_80031DF0(void *);
-extern int func_80031DFC(void *);
-extern int func_80031E1C(void *);
-extern int func_80031E0C(void *);
+extern int setPitchInputMin(void *);
+extern int setPitchInputMax(void *);
+extern int setRollInputMin(void *);
+extern int setRollInputMax(void *);
+extern int setYawInputMin(void *);
+extern int setYawInputMax(void *);
+extern int applyDigitalBrake(void *);
+extern int applyDigitalThrottle(void *);
 
 #define FIELD(array) (*(int *)((int)(array) + value))
 
@@ -57,7 +57,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DB8((void *)(a + value));
+        setPitchInputMin((void *)(a + value));
     }
     value = gControllerBindings[1];
     if (held & value) {
@@ -67,7 +67,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DC4((void *)(a + value));
+        setPitchInputMax((void *)(a + value));
     }
     value = gControllerBindings[2];
     if (held & value) {
@@ -77,7 +77,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DD4((void *)(a + value));
+        setRollInputMin((void *)(a + value));
     }
     value = gControllerBindings[3];
     if (held & value) {
@@ -87,7 +87,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DE0((void *)(a + value));
+        setRollInputMax((void *)(a + value));
     }
     value = gControllerBindings[4];
     if (held & value) {
@@ -97,7 +97,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DF0((void *)(a + value));
+        setYawInputMin((void *)(a + value));
     }
     value = gControllerBindings[5];
     if (held & value) {
@@ -107,7 +107,7 @@ int readPlayerFlightInput(int player) {
         a <<= 4;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_80031DFC((void *)(a + value));
+        setYawInputMax((void *)(a + value));
     }
     value = gGunButton;
     if (held & value) {
@@ -233,7 +233,7 @@ yaw:
             a <<= 4;
             value = (int)gPlayerFlights;
             __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-            func_80031E1C((void *)(a + value));
+            applyDigitalBrake((void *)(a + value));
         }
         value = gControllerBindings[7];
         if (held & value) {
@@ -243,7 +243,7 @@ yaw:
             a <<= 4;
             value = (int)gPlayerFlights;
             __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-            func_80031E0C((void *)(a + value));
+            applyDigitalThrottle((void *)(a + value));
         }
     }
     return 0;

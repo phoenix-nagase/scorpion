@@ -1,10 +1,14 @@
+/* Declare the arenas in link order before the shared declarations. */
+unsigned int gSelectionTagsA[2][4096];
+unsigned int gSelectionTagsB[2][4096];
+
 #include "scene.h"
 
 extern void setMasterVolume(short, short);
 extern void setSoundMix(unsigned char, unsigned char, unsigned char);
 extern void setInputVolume(unsigned char, short, short);
 extern void setLoaderSpuMode(int);
-extern void func_80026780(void);
+extern void initSelectionView(void);
 
 void setupSelectionScene(void) {
     unsigned int i;
@@ -21,7 +25,7 @@ void setupSelectionScene(void) {
     setInputVolume(0, 127, 127);
     setLoaderSpuMode(0);
     setupSelectionLights();
-    func_80026780();
+    initSelectionView();
 }
 
 void initSelection(void) {

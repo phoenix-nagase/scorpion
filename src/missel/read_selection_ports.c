@@ -3,7 +3,7 @@ extern u8 gPadBuffers[2][16], gScorePadType[], gSelectionPadAxes[][4];
 extern volatile u16 gSelectionPadHeld[];
 extern u16 gScorePortPressed[], gSelectionPadPrevious[];
 
-void func_8002630C(void) {
+void readSelectionPorts(void) {
     register unsigned i __asm__("$12") = 0; /* FAKE(asm): retain the port number */
     u16 *previous = gSelectionPadPrevious;
     u16 *pressed = gScorePortPressed;

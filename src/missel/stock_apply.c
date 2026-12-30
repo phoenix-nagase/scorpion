@@ -1,6 +1,6 @@
 #include "stock.h"
 
-void func_80039C64(void) {
+void applyStockList(void) {
     int i;
     int pad[2]; /* FAKE(pad): keep the original stack frame */
     CampaignState *state;

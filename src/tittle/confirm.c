@@ -4,7 +4,7 @@ extern u16 gTitlePortPressed[];
 extern TitleSound gScoreMoveSound, gScoreConfirmSound;
 extern int gScoreConfirmationChoice, gScoreConfirmation;
 extern const char gScoreYesLabel[], gScoreNoLabel[], gScoreCursor[];
-extern void func_80032BF8(int, int, const char *);
+extern void drawMenuText(int, int, const char *);
 
 int updateTitleConfirmation(void) {
     if (gTitlePortPressed[0] & 0x1000) {
@@ -23,9 +23,9 @@ int updateTitleConfirmation(void) {
         gScoreConfirmationChoice = 1;
         return gScoreConfirmation;
     }
-    func_80032BF8(256, 300, gScoreYesLabel);
-    func_80032BF8(256, 332, gScoreNoLabel);
-    if (gScoreConfirmationChoice) func_80032BF8(256, 332, gScoreCursor);
-    else func_80032BF8(256, 300, gScoreCursor);
+    drawMenuText(256, 300, gScoreYesLabel);
+    drawMenuText(256, 332, gScoreNoLabel);
+    if (gScoreConfirmationChoice) drawMenuText(256, 332, gScoreCursor);
+    else drawMenuText(256, 300, gScoreCursor);
     return 0;
 }

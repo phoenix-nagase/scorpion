@@ -18,14 +18,14 @@ See the [remaining work](docs/roadmap.md) for data and naming priorities.
 
 | Program | Disc file | Exact | Matched | Named |
 | --- | --- | --- | --- | --- |
-| main | `SLUS_000.01` | ✅ | 123 / 123 functions, 24,428 / 24,428 bytes | 122 / 123 functions |
-| loader | `X/LOADER.EXE` | ✅ | 589 / 589 functions, 134,648 / 134,648 bytes | 587 / 589 functions |
+| main | `SLUS_000.01` | ✅ | 123 / 123 functions, 24,428 / 24,428 bytes | 123 / 123 functions |
+| loader | `X/LOADER.EXE` | ✅ | 589 / 589 functions, 134,648 / 134,648 bytes | 589 / 589 functions |
 | movie | `X/MOVIE.EXE` | ✅ | 384 / 384 functions, 87,704 / 87,704 bytes | 384 / 384 functions |
-| game | `X/GAME.EXE` | ✅ | 1,106 / 1,106 functions, 378,144 / 378,144 bytes | 1,090 / 1,106 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 931 / 931 functions, 286,392 / 286,392 bytes | 914 / 931 functions |
-| stop | `X/STOP.EXE` | ✅ | 636 / 636 functions, 131,524 / 131,524 bytes | 632 / 636 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 1,078 / 1,078 functions, 295,504 / 295,504 bytes | 1,002 / 1,078 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 809 / 809 functions, 195,460 / 195,460 bytes | 805 / 809 functions |
+| game | `X/GAME.EXE` | ✅ | 1,106 / 1,106 functions, 378,144 / 378,144 bytes | 1,106 / 1,106 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 931 / 931 functions, 286,392 / 286,392 bytes | 931 / 931 functions |
+| stop | `X/STOP.EXE` | ✅ | 636 / 636 functions, 131,524 / 131,524 bytes | 636 / 636 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 1,078 / 1,078 functions, 295,504 / 295,504 bytes | 1,078 / 1,078 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 809 / 809 functions, 195,460 / 195,460 bytes | 809 / 809 functions |
 
 Run `make report` to verify all eight programs and refresh both this table
 and [the US progress report](progress/SLUS_000.01.json). Commit both updates

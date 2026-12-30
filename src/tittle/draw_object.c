@@ -13,7 +13,7 @@ typedef struct { int fields[3], count; TitleRow *rows; } TitleList;
 extern int gMenuScriptError, gTitleBuffer;
 extern SelectionOT gTitleOT[];
 extern void GsSortLine(TitleLine *, SelectionOT *, int);
-extern short func_80032BF8(short, short, const char *);
+extern short drawMenuText(short, short, const char *);
 extern void GsSortSprite(TitleSprite *, SelectionOT *, int);
 extern void gsSortRotatedSprite(TitleSprite *, SelectionOT *, int);
 
@@ -38,7 +38,7 @@ void drawTitleObject(MenuObject *obj) {
         if (obj->count <= 0) break;
         for (;;) {
             if (text[i].flags & 4)
-                func_80032BF8(obj->offsetX / 256 + text[i].x * 16,
+                drawMenuText(obj->offsetX / 256 + text[i].x * 16,
                               obj->offsetY / 256 + text[i].y * 16, text[i].text);
             if (++i >= obj->count) return;
             __asm__(""); /* FAKE(asm): keep indexing in the jump delay slot */
@@ -46,7 +46,7 @@ void drawTitleObject(MenuObject *obj) {
         break;
     case 7:
         caption = obj->parts;
-        func_80032BF8(obj->offsetX / 256 + caption->x * 16,
+        drawMenuText(obj->offsetX / 256 + caption->x * 16,
                       obj->offsetY / 256 + caption->y * 16, caption->text);
         break;
     case 4:

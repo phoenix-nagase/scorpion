@@ -5,10 +5,10 @@ u16 **gShopStage;
 extern volatile u16 gScorePortPressed[], gSelectionPadHeld[];
 extern unsigned gSelectionFrames;
 extern u16 gShopTextTop[], gShopTextBottom[];
-extern void func_80028160(int, int, u16 *);
+extern void drawMenuText(int, int, u16 *);
 extern void initSelectionLabels(void);
 
-int func_80037FD0(void) {
+int stepShopText(void) {
     int i;
     int pad[1]; /* FAKE(pad): retain text workspace */
     switch (gShopModeLocal) {
@@ -26,8 +26,8 @@ int func_80037FD0(void) {
         gShopTextBottom[0] = 0;
         break;
     case 1:
-        func_80028160(({ register int x __asm__("$4") = 32; x; }), 400, gShopTextTop); /* FAKE(asm): set x separately for each text line */
-        func_80028160(({ register int x __asm__("$4") = 32; x; }), 416, gShopTextBottom); /* FAKE(asm): set x separately for each text line */
+        drawMenuText(({ register int x __asm__("$4") = 32; x; }), 400, gShopTextTop); /* FAKE(asm): set x separately for each text line */
+        drawMenuText(({ register int x __asm__("$4") = 32; x; }), 416, gShopTextBottom); /* FAKE(asm): set x separately for each text line */
         if (gSelectionPadHeld[0] & 0x20) { register int skip __asm__("$2") = 1; gShopTextFast = skip; } /* FAKE(asm): keep fast-forward value local */
         if (gShopTextRow >= 2) {
             gShopTextDelay = 88;
@@ -50,8 +50,8 @@ int func_80037FD0(void) {
         }
         break;
     case 2:
-        func_80028160(({ register int x __asm__("$4") = 32; x; }), 400, gShopTextTop); /* FAKE(asm): set x separately for each text line */
-        func_80028160(({ register int x __asm__("$4") = 32; x; }), 416, gShopTextBottom); /* FAKE(asm): set x separately for each text line */
+        drawMenuText(({ register int x __asm__("$4") = 32; x; }), 400, gShopTextTop); /* FAKE(asm): set x separately for each text line */
+        drawMenuText(({ register int x __asm__("$4") = 32; x; }), 416, gShopTextBottom); /* FAKE(asm): set x separately for each text line */
         if (--gShopTextDelay < 0 || gScorePortPressed[0] & 0x20 || gSelectionPadHeld[0] & 0x800) {
             gShopTextFast = 0;
             gShopTextIndex += 2;

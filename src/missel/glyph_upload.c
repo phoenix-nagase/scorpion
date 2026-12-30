@@ -1,11 +1,11 @@
 #include "../tittle/title_sprite.h"
 
-extern u16 *func_80040D94(unsigned);
+extern u16 *biosKrom2RawAdd(unsigned);
 u16 *gSelectionLabelBuffer;
 extern u16 gSelectionLabelCodes[];
 
 u16 *lookupLabelGlyph(u8 *str) {
-    return func_80040D94(str[1] | (str[0] << 8));
+    return biosKrom2RawAdd(str[1] | (str[0] << 8));
 }
 
 u16 *expandLabelGlyph(u16 *out, u16 row, u8 color) {

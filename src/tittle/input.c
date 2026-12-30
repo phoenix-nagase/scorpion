@@ -2,7 +2,7 @@
 
 extern unsigned gMenuPadHeld, gMenuPadEvents, gMenuPadPressed;
 extern unsigned gTitlePadRepeat;
-extern void func_8003395C(void);
+extern void readTitleMenuPads(void);
 extern u8 gTitleGlyphBuffer[];
 extern short gTitleTextWidth;
 extern void expandMenuGlyph(u8 *, int);
@@ -11,7 +11,7 @@ void titleStubA(void) {}
 
 void titleStubB(void) {}
 int updateTitlePad(void) {
-    func_8003395C();
+    readTitleMenuPads();
     gMenuPadPressed = 0;
     if (gMenuPadEvents) {
         gMenuPadPressed = gMenuPadEvents;

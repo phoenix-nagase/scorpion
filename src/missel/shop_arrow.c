@@ -7,7 +7,7 @@ extern int *gSelectionState;
 extern void destroyMenuGroup(SelectionTask *);
 typedef struct { int data[5]; TitleSprite *sprite; } ShopArrow;
 
-void func_80036998(SelectionTask *task) {
+void updateShopArrow(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     TitleSprite *sprite = ((ShopArrow *)g->base.nodes)->sprite;
     unsigned phase;

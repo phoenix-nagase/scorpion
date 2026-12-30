@@ -1,6 +1,6 @@
 #include "wheel_motion.h"
 
-void func_80035B34(SelectionTask *task) {
+void blinkShopWheel(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     g->origin = gShopParent->position;
     if (gSelectionFrames % 28 < 14) task->visible = 1;

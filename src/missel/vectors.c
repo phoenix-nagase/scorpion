@@ -35,7 +35,7 @@ void divideMissionVector(MissionVector *vector, int divisor) {
 }
 
 extern void GsMapModelingData(unsigned int *);
-extern void *func_800475F8(MissionModel *, void *);
+extern void *gsBuildModelPackets(MissionModel *, void *);
 
 void narrowMissionVector(const MissionVector *src, MissionShortVector *dst) {
     dst->x = src->x;
@@ -57,7 +57,7 @@ unsigned int linkMissionModels(MissionMesh *mesh, MissionModel *models) {
 void *processMissionModels(unsigned int count, MissionModel *models, void *cursor) {
     unsigned int i;
     for (i = 0; i < count; i++) {
-        cursor = func_800475F8(models, cursor);
+        cursor = gsBuildModelPackets(models, cursor);
         models++;
     }
     return cursor;

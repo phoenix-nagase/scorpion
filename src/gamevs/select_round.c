@@ -5,7 +5,7 @@ extern RoundConfig gRoundConfig;
 extern int gPreviousChoices[], gPlayerModes[], gDiscState0, gDiscState1;
 extern int gVersusSelections[], gVsGaugeLevels[], gHighlightedChoice, gStartPlayer;
 extern int gTintCounter, gPressedButtons, gFlightButtons, gTextTableIndex;
-extern u8 gSelectionQuads[][36], gPlayerFlights[], gTextOrderTables[], D_80089830[];
+extern u8 gSelectionQuads[][36], gPlayerFlights[], gTextOrderTables[], gVersusPacketsA[];
 extern char gVsRoundText[];
 extern u8 *gAimTable;
 
@@ -111,7 +111,7 @@ int selectVersusRound(void) {
         tmp = value << 2;
         tmp = (tmp + value) << 2;
         gAimTable = (u8 *)(tmp + (int)tables);
-        gsSetWorkBase((u8 *)((value << 17) + (int)D_80089830));
+        gsSetWorkBase((u8 *)((value << 17) + (int)gVersusPacketsA));
         value = gTextTableIndex;
         a0 = 0;
         a1 = 0;

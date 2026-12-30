@@ -3,7 +3,7 @@
 typedef struct { u16 count; TitleSprite glyphs[1024]; } CharacterList;
 extern CharacterList gTitleCharacters;
 
-short func_80032BF8(short x, short y, const char *text) {
+short drawMenuText(short x, short y, const char *text) {
     u16 index = gTitleCharacters.count;
     u16 count = 0;
     int c;
@@ -60,5 +60,5 @@ short drawMenuDecimal(int x, int y, int value, u16 digits, u16 flags) {
     if (flags & 2) {
         *--p = original < 0 ? '-' : '+';
     }
-    return (short)func_80032BF8((short)x, (short)y, p);
+    return (short)drawMenuText((short)x, (short)y, p);
 }

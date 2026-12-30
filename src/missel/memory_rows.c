@@ -2,7 +2,7 @@
 
 extern int drawMenuHex(u16, u16, unsigned, int);
 
-void func_8002D520(unsigned addr, u16 mode, u16 rows, u16 left, u16 y) {
+void drawMemoryRows(unsigned addr, u16 mode, u16 rows, u16 left, u16 y) {
     u8 *bytes = (u8 *)addr;
     u16 *halves = (u16 *)(addr & ~1);
     u32 *words = (u32 *)(addr & ~3);

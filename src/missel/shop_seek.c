@@ -17,7 +17,7 @@ extern void fillMapSteps(short *, int, int, int);
     moved = 1; \
     old = task->state[1]
 
-void func_80034B3C(SelectionTask *task) {
+void updateShopSeek(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     SelectionSpriteGroup *target;
     int i, moved;

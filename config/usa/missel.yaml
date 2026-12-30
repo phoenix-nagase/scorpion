@@ -575,4 +575,6 @@ segments:
       - { start: 0x66E64, type: .sdata, name: missel/display, linker_section_order: .data }
       - [0x66E68, data, display_end]
       - { start: 0x66ED4, type: bss, vram: 0x80089ED4 }
+      - { start: 0x66ED4, type: .bss, name: missel/scene, vram: 0x800A7EB0 }
+      - { start: 0x66ED4, type: bss, name: tags_tail, vram: 0x800B7EB0 }
   - [0x67000]

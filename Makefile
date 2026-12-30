@@ -87,7 +87,7 @@ HOST_CC ?= cc
 HOST_CFLAGS ?= -O2 -Wall -Wextra -Werror
 test-gameplay:
 	@mkdir -p $(BUILD)/tests
-	@set -e; for p in game gamevs resources voice; do \
+	@set -e; for p in game gamevs resources voice movie; do \
 	    $(HOST_CC) -std=c11 -Iinclude $(HOST_CFLAGS) -UNDEBUG tests/$$p.c -o $(BUILD)/tests/$$p; \
 	    $(BUILD)/tests/$$p; \
 	done
@@ -108,6 +108,8 @@ $(BUILD)/src/missel/vectors.c.o $(BUILD)/src/shared/fixed_atan2.c.o $(BUILD)/src
 
 # maspsx makes these uninitialized variables local. Export them for the
 # assembly objects that still reference them.
+$(addprefix $(BUILD)/src/movie/,main.c.o play.c.o stream.c.o): src/movie/movie.h
+$(BUILD)/src/movie/stream.c.o: EXPORT_SYMBOL := gMovieDisplay
 $(BUILD)/src/disc_queue.c.o: EXPORT_SYMBOL := gReadUnknown
 $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 
@@ -687,8 +689,12 @@ COMMON_G8 := loader/index_files loader/project_actors movie/play movie/main \
              loader/flight_init
 $(COMMON_G8:%=$(BUILD)/src/%.c.o): SDATA_G := 8
 
+$(BUILD)/src/movie/play.c.o: tools/gpextern.py
+$(BUILD)/src/movie/play.c.o: GP_EXTERNS := gMoviePosition gMovieOutput gMovieFrameLimit gMovieStatus
+
 # These objects own storage at fixed offsets in their local BSS.
-LOCAL_BSS := disc_queue loader/dispatch shared/disc_directory shared/disc_search
+LOCAL_BSS := game/frame_update gamevs/clear_buffers gamevs/select_screen missel/scene tittle/frame tittle/characters \
+             movie/main movie/stream disc_queue loader/dispatch shared/disc_directory shared/disc_search
 $(LOCAL_BSS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS = --aspsx-version=2.21 -G$(SDATA_G)
 
 $(BUILD)/src/shared/root_counter.c.o: MASPSXFLAGS := --aspsx-version=2.60 -G0
@@ -816,6 +822,7 @@ build: $(EXES)
 
 verify: build
 	@$(PYTHON) tools/verify.py $(REGION) --require-all
+	@$(PYTHON) scripts/check_bss.py $(CROSS)nm $(REGION) $(PROGRAMS)
 
 progress:
 	@$(PYTHON) tools/progress.py $(REGION)

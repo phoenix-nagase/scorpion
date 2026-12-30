@@ -12,7 +12,7 @@ extern SelectionItem *gSelectionItemList[];
 extern void *gMissionWords[][5];
 extern int gSelectionFrame;
 void *gSelectionModelScratch;
-extern void func_8004A138(void *, TaskMatrix *, TaskMatrix *);
+extern void gsGetWorldAndScreenMatrices(void *, TaskMatrix *, TaskMatrix *);
 extern void gsSetTransform(TaskMatrix *), gsTransformLight(TaskMatrix *);
 extern void gsSortLinkedObject(void *, void *, int, void *);
 extern void gsSortRotatedSprite(void *, void *, u16);
@@ -22,7 +22,7 @@ extern void gsSortBox(void *, void *, u16);
 void sortMenuModel(SelectionItem *item) {
     TaskMatrix transform, light;
     void **model = item->object;
-    func_8004A138(model[1], &light, &transform);
+    gsGetWorldAndScreenMatrices(model[1], &light, &transform);
     gsTransformLight(&light);
     gsSetTransform(&transform);
     gsSortLinkedObject(model, gMissionWords[gSelectionFrame][item->flags], 2, gSelectionModelScratch);

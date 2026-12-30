@@ -63,8 +63,10 @@ checks two signature words, updates the display rectangles when the
 dimensions change and centers the image. The callback advances the
 slice horizontally and switches output buffers after the final slice.
 
-The stream unit uses -O2 -G8 and owns 44 bytes of small data starting
-at 0x8004D138. The disc position immediately before them remains external.
+The stream unit uses -O2 -G8 and owns 56 bytes of small data starting
+at 0x8004D12C. The two mix settings occupy eight bytes. The four-byte
+disc position follows at 0x8004D134. Playback writes the minute, second
+and frame fields before the stream code seeks to that position.
 The main dispatcher configures the stream and playback buffers and
 selects the controller skip mask. The exact callback signature needs
 further review.

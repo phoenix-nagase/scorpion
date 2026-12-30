@@ -4,8 +4,8 @@
 int gStockState;
 extern void destroyMenuGroup(SelectionTask *);
 extern unsigned gSelectionFrames;
-extern void func_8003F638(int, short, short, short, short, short, short, short, int, u8);
-extern void func_8003F680(int, int, char *);
+extern void setSelectionFont(int, short, short, short, short, short, short, short, int, u8);
+extern void drawSelectionString(int, int, char *);
 extern char gStockFullMessage[];
 
 void updateStockFull(SelectionTask *task) {
@@ -35,8 +35,8 @@ void updateStockFull(SelectionTask *task) {
             rect[12] = (u8)task->state[0] * color / 128;
             rect[13] = (u8)task->state[1] * color / 128;
             rect[14] = (u8)task->state[2] * color / 128;
-            func_8003F638(27, 96, 144, 16, 16, 320, 496, 4096, 0, 127);
-            func_8003F680(g->start.x + 60, g->start.y + 6, gStockFullMessage);
+            setSelectionFont(27, 96, 144, 16, 16, 320, 496, 4096, 0, 127);
+            drawSelectionString(g->start.x + 60, g->start.y + 6, gStockFullMessage);
         } else {
             rect[12] = task->state[0];
             rect[13] = task->state[1];

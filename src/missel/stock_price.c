@@ -5,13 +5,13 @@ int gStockState, gStockChanged, gStockIndex, gStockTimer, gStockConfirm;
 extern unsigned gSelectionFrames;
 extern void destroyMenuGroup(SelectionTask *);
 extern void playSelectionSound(int, int);
-extern void func_8003F638(int, int, int, int, int, int, int, int, int, int);
-extern void func_8003F8B0(int, int, int, int, int);
+extern void setSelectionFont(int, int, int, int, int, int, int, int, int, int);
+extern void drawSelectionDecimal(int, int, int, int, int);
 
-#define COLOR(id) func_8003F638(27, 64, 112, 12, 16, 320, id, 4096, 0, 127)
-#define PRICE(y, v) func_8003F8B0(task->state[0] + 128, task->state[1] + y, (v) * 100, 9, 0)
+#define COLOR(id) setSelectionFont(27, 64, 112, 12, 16, 320, id, 4096, 0, 127)
+#define PRICE(y, v) drawSelectionDecimal(task->state[0] + 128, task->state[1] + y, (v) * 100, 9, 0)
 
-void func_8003A0A4(SelectionTask *task) {
+void updateStockPrice(SelectionTask *task) {
     SelectionSpriteGroup *group = (SelectionSpriteGroup *)task->groups;
     if (gStockState == 2 || gStockChanged || (((volatile CampaignState *)gSelectionState)->progress[4] & 0x40000) /* FAKE(expr): keep campaign loads in their branch */
         || (gStockOwned == 1 && STOCK(gStockIndex).kind == 1) || gStockTimer >= 150) {

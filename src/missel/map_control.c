@@ -23,7 +23,7 @@ extern void playSelectionSound(int, int), destroyMenuGroup(SelectionTask *), upd
         break; \
     }
 
-void func_8002F63C(SelectionTask *task) {
+void updateMapRoute(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     int site, status, i, count;
     gMapSourceChanged = 0;

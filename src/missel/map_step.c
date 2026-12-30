@@ -9,7 +9,7 @@ extern void stopSequence(short), setSequenceVolume(short, int, int), fadeSequenc
 
 extern int gSelectionMusicRequest;
 int gMapStep, gMapDelay, gMapResult;
-extern void func_8003102C(void);
+extern void initSelectionMap(void);
 extern int updateMapChoice(void);
 
 #define RESET_VIEWS() \
@@ -22,7 +22,7 @@ extern int updateMapChoice(void);
         gMapViews[1].width = 640; \
         gMapViews[1].height = 480
 
-int func_8003191C(void) {
+int stepSelectionMap(void) {
     if (gMapResult) {
         int result = gMapResult;
         if (!gMapDelay) gMapDelay = 8;
@@ -34,7 +34,7 @@ int func_8003191C(void) {
     switch (gMapStep) {
     case 0:
         gMapStep++;
-        func_8003102C();
+        initSelectionMap();
         VIEW.x = 8;
         VIEW.y = 32;
         VIEW.width = 624;

@@ -2,8 +2,8 @@
 
 int gShopState, gShopExit, gShopPhase, gShopChoice;
 extern void destroyMenuGroup(SelectionTask *);
-extern void func_8003F638(int, short, short, short, short, short, short, short, int, u8);
-extern short func_8003F8B0(int, int, int, u16, u16);
+extern void setSelectionFont(int, short, short, short, short, short, short, short, int, u8);
+extern short drawSelectionDecimal(int, int, int, u16, u16);
 
 #define OPEN_OFFER() \
     case 0: \
@@ -31,5 +31,5 @@ extern short func_8003F8B0(int, int, int, u16, u16);
         break
 
 #define OFFER_PRICE() \
-    func_8003F638(27, 64, 112, 12, 16, 320, 496, 4096, 0, 127); \
-    func_8003F8B0((short)task->state[0] + 128, (short)task->state[1] + 73, task->state[2] * 100, 9, 0)
+    setSelectionFont(27, 64, 112, 12, 16, 320, 496, 4096, 0, 127); \
+    drawSelectionDecimal((short)task->state[0] + 128, (short)task->state[1] + 73, task->state[2] * 100, 9, 0)

@@ -25,7 +25,7 @@ extern SiteDescription gMapSiteDescriptions[];
     images[slot] = gFileCursor; \
     gFileCursor = unpackSelection(gSelectionPartsA[index], gFileCursor)
 
-void func_8003102C(void) {
+void initSelectionMap(void) {
     u8 *images[8];
     int i, j, count, site; unsigned status;
     DrawSync(0);

@@ -1,6 +1,6 @@
 #include "wheel_motion.h"
 
-void func_80035788(SelectionTask *task) {
+void openShopWheel(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     g->origin = gShopParent->position;
     if (task->flags >= 2) {

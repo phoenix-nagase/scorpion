@@ -4,17 +4,17 @@
 int gShopState, gShopExit, gShopPhase, gShopChoice;
 extern unsigned gSelectionFrames;
 extern void playSelectionSound(int, int), destroyMenuGroup(SelectionTask *);
-extern void func_8003F638(int, short, short, short, short, short, short, short, int, u8);
-extern short func_8003F8B0(int, int, int, u16, u16);
+extern void setSelectionFont(int, short, short, short, short, short, short, short, int, u8);
+extern short drawSelectionDecimal(int, int, int, u16, u16);
 typedef struct { int fields[5]; TitleSprite *sprite; int tail[2]; } ShopDigit;
 #define COLOR(value) \
     (*slot)->r = value; \
     (*slot)->g = value; \
     (*slot)->b = value
-#define FONT(line) func_8003F638(27, 64, 112, 12, 16, 320, line, 4096, 0, 127)
-#define PRICE(y, n) func_8003F8B0(task->state[0] + 128, task->state[1] + y, (n) * 100, 9, 0)
+#define FONT(line) setSelectionFont(27, 64, 112, 12, 16, 320, line, 4096, 0, 127)
+#define PRICE(y, n) drawSelectionDecimal(task->state[0] + 128, task->state[1] + y, (n) * 100, 9, 0)
 
-void func_80033F30(SelectionTask *task) {
+void updateShopPrice(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     ShopDigit *nodes;
     u8 pad[16]; /* FAKE(pad): retain price workspace */

@@ -1,6 +1,6 @@
 #include "stock.h"
 
-extern void func_80039C64(void);
+extern void applyStockList(void);
 
 int tradeSelectionStock(int i) {
     switch (STOCK(i).kind) {
@@ -27,6 +27,6 @@ int tradeSelectionStock(int i) {
     default:
         return 0;
     }
-    func_80039C64();
+    applyStockList();
     return 1;
 }

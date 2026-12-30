@@ -5,7 +5,7 @@ typedef struct {
 } TitleHexDigits;
 
 extern TitleHexDigits gTitleHexDigits;
-s16 func_80032BF8(s16, s16, const char *);
+s16 drawMenuText(s16, s16, const char *);
 
 s16 printTitleHex(s16 x, s16 y, int value, u16 width) {
     char buf[16];
@@ -22,5 +22,5 @@ s16 printTitleHex(s16 x, s16 y, int value, u16 width) {
         *--p = hex.digits[value & 15];
         value >>= 4;
     }
-    return func_80032BF8(x, y, p);
+    return drawMenuText(x, y, p);
 }

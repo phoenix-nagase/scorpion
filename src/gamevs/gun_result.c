@@ -1,3 +1,3 @@
-int func_8002E8F4(void) {
+int versusReturnZero(void) {
     return 0;
 }

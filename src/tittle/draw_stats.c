@@ -5,7 +5,7 @@ extern int gTitleScanline, gTitleMaxScanline, gMenuScriptError, gTitleTimer;
 extern char gTitleScanSeparator[], gTitleTimerSeparator[];
 extern short drawMenuDecimal(int, int, int, u16, u16);
 extern short printTitleHex(short, short, int, u16);
-extern short func_80032BF8(short, short, const char *);
+extern short drawMenuText(short, short, const char *);
 extern void drawTitleFont(void);
 
 void drawTitleStats(void) {
@@ -43,14 +43,14 @@ void drawTitleStats(void) {
     x += 48;
     drawMenuDecimal((short)x, (short)y, gTitleScanline / 221 % 100, 2, 0);
     x += 32;
-    func_80032BF8(x, y, gTitleScanSeparator);
+    drawMenuText(x, y, gTitleScanSeparator);
     x += 16;
     drawMenuDecimal((short)x, (short)y, gTitleScanline % 221 % 1000, 3, 1);
     y += 16;
     x = 64;
     drawMenuDecimal((short)x, (short)y, gTitleMaxScanline / 221 % 100, 2, 0);
     x += 32;
-    func_80032BF8(x, y, gTitleScanSeparator);
+    drawMenuText(x, y, gTitleScanSeparator);
     x += 16;
     drawMenuDecimal((short)x, (short)y, gTitleMaxScanline % 221 % 1000, 3, 1);
     y += 16;
@@ -61,11 +61,11 @@ void drawTitleStats(void) {
     x = 16;
     drawMenuDecimal((short)x, (short)y, gTitleTimer / 3600, 4, 0);
     x += 64;
-    func_80032BF8(x, y, gTitleTimerSeparator);
+    drawMenuText(x, y, gTitleTimerSeparator);
     x += 16;
     drawMenuDecimal((short)x, (short)y, gTitleTimer / 60 % 60, 2, 1);
     x += 32;
-    func_80032BF8(x, y, gTitleTimerSeparator);
+    drawMenuText(x, y, gTitleTimerSeparator);
     x += 16;
     drawMenuDecimal((short)x, (short)y, gTitleTimer / 6 % 10, 1, 0);
     drawTitleFont();

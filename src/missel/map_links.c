@@ -7,7 +7,7 @@ extern unsigned gSelectionFrames;
 extern u8 gMapVisibleSites[], gMapVisibleLinks[], gSelectionMapLinkStatus[];
 extern void destroyMenuGroup(SelectionTask *);
 
-void func_8002FE3C(SelectionTask *task) {
+void updateMapLink(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     g->position.x = gMapOffsetX + task->state[0];
     g->position.y = gMapOffsetY + task->state[1];

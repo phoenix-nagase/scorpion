@@ -25,7 +25,7 @@ extern u8 D_8008CD60;
 extern s32 gPauseTime;
 extern u8 D_8009F240;
 extern u8 D_8009F26C;
-extern u8 D_800A4F30;
+extern u8 gFlightPackets[2][0x20000];
 extern void *gSceneTable;
 extern void *gAimTable;
 extern void *gGlyphOrderTable;
@@ -45,7 +45,7 @@ void drawPauseFrame(void) {
 
     buffer = gsActiveBuffer();
     gTextTableIndex = buffer;
-    gsSetWorkBase((buffer << 0x11) + &D_800A4F30);
+    gsSetWorkBase(gFlightPackets[buffer]);
     stride = gTextTableIndex * 0x14;
     gAimTable = stride + &gTextOrderTables;
     gSceneTable = stride + &D_8009F240;

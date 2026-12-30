@@ -21,7 +21,7 @@ void bootPrintf(const char *, ...);
 #define SHADE4(a, b, c, d) SHADE3(a, b, c); PUT(d, 2); PUT(p[4], 1)
 #define DOUBLE_PACKET(words, emit) { emit; q++; emit; p += (words); }
 
-void *func_800475F8(MissionModel *model, void *arena) {
+void *gsBuildModelPackets(MissionModel *model, void *arena) {
     u8 mode = 0, previous;
     u32 *q = arena;
     register u32 *header __asm__("$20") = q; /* FAKE(asm): retain the run header in s4 */

@@ -7,14 +7,14 @@ extern int gTwistCenters[], gTwistUpperRanges[], gTwistLowerRanges[];
 extern int gThrottleInput[], gBrakeInput[], gRollInput[], gPitchInput[], gYawInput[];
 extern u8 gPadAxes[], gSecondPadAxes[], gPlayerFlights[];
 extern void startGunBurst(void *), launchMissile(void *);
-extern int func_8002E374(void *);
-extern int func_8002E380(void *);
-extern int func_8002E390(void *);
-extern int func_8002E39C(void *);
-extern int func_8002E3AC(void *);
-extern int func_8002E3B8(void *);
-extern int func_8002E3D8(void *);
-extern int func_8002E3C8(void *);
+extern int setPitchInputMin(void *);
+extern int setPitchInputMax(void *);
+extern int setRollInputMin(void *);
+extern int setRollInputMax(void *);
+extern int setYawInputMin(void *);
+extern int setYawInputMax(void *);
+extern int applyDigitalBrake(void *);
+extern int applyDigitalThrottle(void *);
 
 #define FIELD(array) (*(int *)((int)(array) + value))
 
@@ -50,7 +50,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E374((void *)(a + value));
+        setPitchInputMin((void *)(a + value));
     }
     value = gFlightControls[slot * 14 + 1];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -58,7 +58,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E380((void *)(a + value));
+        setPitchInputMax((void *)(a + value));
     }
     value = gFlightControls[slot * 14 + 2];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -66,7 +66,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E390((void *)(a + value));
+        setRollInputMin((void *)(a + value));
     }
     value = gFlightControls[slot * 14 + 3];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -74,7 +74,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E39C((void *)(a + value));
+        setRollInputMax((void *)(a + value));
     }
     value = gFlightControls[slot * 14 + 4];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -82,7 +82,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E3AC((void *)(a + value));
+        setYawInputMin((void *)(a + value));
     }
     value = gFlightControls[slot * 14 + 5];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -90,7 +90,7 @@ int readPlayerFlightInput(int player) {
         a = slot * 968;
         value = (int)gPlayerFlights;
         __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-        func_8002E3B8((void *)(a + value));
+        setYawInputMax((void *)(a + value));
     }
     value = gFlightBindings[slot * 14];
     __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -205,7 +205,7 @@ yaw:
             a = slot * 968;
             value = (int)gPlayerFlights;
             __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-            func_8002E3D8((void *)(a + value));
+            applyDigitalBrake((void *)(a + value));
         }
         value = gFlightControls[slot * 14 + 7];
         __asm__("" : "=r"(slot) : "0"(slot)); /* FAKE(asm): preserve load and argument order */
@@ -213,7 +213,7 @@ yaw:
             a = slot * 968;
             value = (int)gPlayerFlights;
             __asm__("" : "=r"(value) : "0"(value)); /* FAKE(asm): preserve load and argument order */
-            func_8002E3C8((void *)(a + value));
+            applyDigitalThrottle((void *)(a + value));
         }
     }
     return 0;

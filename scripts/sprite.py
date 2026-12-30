@@ -41,7 +41,7 @@ def schedule(text, name, pattern, replacement):
 
 def prepare(text):
     text = schedule(text, "gsSortRotatedSprite", FAST_PATH, r"\g<head>\g<load>\g<store>")
-    return schedule(text, "func_800475F8", PACKET_LOOP, r"\g<head>\g<load>\g<step>")
+    return schedule(text, "gsBuildModelPackets", PACKET_LOOP, r"\g<head>\g<load>\g<step>")
 
 
 if __name__ == '__main__':

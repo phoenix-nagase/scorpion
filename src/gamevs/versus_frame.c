@@ -3,7 +3,7 @@
 extern int gCueDisabled, gPressedButtons, D_80074588, gTextTableIndex;
 extern int gTintCounter, gRoundDelay, gVsCenterX, gVsScale;
 extern s16 gGsCenter[];
-extern u8 gTextOrderTables[], D_80089830[];
+extern u8 gTextOrderTables[], gVersusPacketsA[];
 extern u8 *gAimTable;
 
 void restoreFlightVolume(void);
@@ -87,7 +87,7 @@ void updateVersusFrame(void) {
         tables = gTextOrderTables;
         gAimTable = (u8 *)(tmp + (int)tables);
         __asm__ volatile("" : : : "memory", "$4"); /* FAKE(asm): reload object fields */
-        gsSetWorkBase((u8 *)((value << 17) + (int)D_80089830));
+        gsSetWorkBase((u8 *)((value << 17) + (int)gVersusPacketsA));
         queueVersusView(gAimTable, 0);
         drawRoundTiles(0);
         drawFlightHud(0);

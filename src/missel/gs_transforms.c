@@ -17,7 +17,7 @@ extern GsAxisMatrix gGsViewMatrix;
 void gsComposeLeft(GsAxisMatrix *, GsAxisMatrix *);
 void gsComposeRight(GsAxisMatrix *, GsAxisMatrix *);
 
-void func_8004A138(GsCoord *coord, GsAxisMatrix *out, GsAxisMatrix *screen) {
+void gsGetWorldAndScreenMatrices(GsCoord *coord, GsAxisMatrix *out, GsAxisMatrix *screen) {
     int depth = 0;
     int dirty = 100;
 

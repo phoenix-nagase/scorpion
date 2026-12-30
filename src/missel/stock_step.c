@@ -2,10 +2,10 @@
 
 extern int gSelectionMusicRequest;
 int gStockStep, gStockDelay, gStockResult;
-extern void func_8003BA14(void);
-extern int func_8003C284(void);
+extern void initStockMenu(void);
+extern int handleStockInput(void);
 
-int func_8003CDD8(void) {
+int stepStockMenu(void) {
     if (gStockResult) {
         int result = gStockResult;
         if (!gStockDelay) gStockDelay = 8;
@@ -17,10 +17,10 @@ int func_8003CDD8(void) {
     switch (gStockStep) {
     case 0:
         gStockStep++;
-        func_8003BA14();
+        initStockMenu();
         break;
     case 1:
-        gStockStep += func_8003C284();
+        gStockStep += handleStockInput();
         break;
     case 2:
         gStockStep = 0;

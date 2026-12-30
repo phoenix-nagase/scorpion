@@ -11,7 +11,7 @@ extern int gScoreWaitState, gScoreWaitFrames, gScoreFileState, gScoreCount, gSco
 extern const char gScoreAccessLabel[], gScoreFileError[], gScoreReadError[], gScoreCardLabel3[], gScoreCardLabel4[];
 extern const char gScoreCardError[], gScoreCardLabel17[], gScoreCardLabel18[], gScoreCardPrompt[], gScoreChangedText[];
 extern const char gScoreWriteError[], gScorePadHint4[];
-extern void func_80032BF8(int, int, const char *);
+extern void drawMenuText(int, int, const char *);
 extern int bootPrintf(const char *, ...);
 extern int prepareSaveFile(void *);
 extern int readSaveFile(void *);
@@ -51,7 +51,7 @@ int updateScoreFile(int writing) {
     gTitleTextSprite.attr = 0x80000000;
     switch (gScoreFileState) {
     case -1:
-        func_80032BF8(224, 200, gScoreAccessLabel);
+        drawMenuText(224, 200, gScoreAccessLabel);
         if (waitScoreFrames(10, 0)) {
             result = prepareSaveFile(&gScoreFile);
             gScoreFileState = 1;
@@ -67,7 +67,7 @@ int updateScoreFile(int writing) {
             gScoreFileState = 18;
             break;
         }
-        func_80032BF8(224, 200, gScoreAccessLabel);
+        drawMenuText(224, 200, gScoreAccessLabel);
         if (waitScoreFrames(10, 0)) {
             gScoreFileState++;
             result = readSaveFile(&gScoreFile);
@@ -86,11 +86,11 @@ int updateScoreFile(int writing) {
         break;
     case 3:
         if (waitScoreFrames(360, 0x820)) gScoreFileState = 23;
-        else func_80032BF8(192, 200, gScoreCardLabel3);
+        else drawMenuText(192, 200, gScoreCardLabel3);
         break;
     case 4:
         if (waitScoreFrames(180, 0)) gScoreFileState = 19;
-        else func_80032BF8(192, 200, gScoreCardLabel4);
+        else drawMenuText(192, 200, gScoreCardLabel4);
         break;
     case 2:
     case 5:
@@ -99,18 +99,18 @@ int updateScoreFile(int writing) {
     case 8:
     case 9:
         if (waitScoreFrames(360, 0x820)) gScoreFileState = 23;
-        else func_80032BF8(176, 200, gScoreCardError);
+        else drawMenuText(176, 200, gScoreCardError);
         break;
     case 17:
         if (waitScoreFrames(360, 0x820)) gScoreFileState = 23;
-        else func_80032BF8(128, 200, gScoreCardLabel17);
+        else drawMenuText(128, 200, gScoreCardLabel17);
         break;
     case 18:
         if (waitScoreFrames(360, 0x820)) gScoreFileState = 23;
-        else func_80032BF8(192, 200, gScoreCardLabel18);
+        else drawMenuText(192, 200, gScoreCardLabel18);
         break;
     case 19:
-        func_80032BF8(144, 200, gScoreCardPrompt);
+        drawMenuText(144, 200, gScoreCardPrompt);
         result = updateTitleConfirmation();
         if (result == 1) gScoreFileState = -1;
         if (result == 2) gScoreFileState = 23;
@@ -128,7 +128,7 @@ int updateScoreFile(int writing) {
         }
         switch (writing) {
         case 0:
-            func_80032BF8(224, 200, gScoreAccessLabel);
+            drawMenuText(224, 200, gScoreAccessLabel);
             if (waitScoreFrames(1, 0)) {
                 result = readSaveFile(&gScoreFileCheck);
                 if (result < 0) {
@@ -150,7 +150,7 @@ int updateScoreFile(int writing) {
             }
             break;
         case 1:
-            func_80032BF8(224, 200, gScoreAccessLabel);
+            drawMenuText(224, 200, gScoreAccessLabel);
             if (waitScoreFrames(1, 0)) {
                 result = readSaveFile(&gScoreFileCheck);
                 if (result < 0) {

@@ -6,7 +6,7 @@ extern unsigned gMenuPadHeld;
 extern MenuEntry gTitleLabelList[];
 extern char gTitleProgressText[], gTitleStartText[], gTitleAltStartText[];
 extern TitleSound gTitleUnlockSound;
-extern short func_80032BF8(short, short, const char *);
+extern short drawMenuText(short, short, const char *);
 extern void stopSequence(short);
 #define SOUND(e) playPackedCue(e.a, e.b, 127, 127)
 
@@ -17,7 +17,7 @@ int updateTitleMenu(MenuObject *obj) {
         if (gSharedState->progress[4] & 0x20000) gTitleProgressText[8] = '1'; else gTitleProgressText[8] = '0';
         if (gSharedState->progress[4] & 0x40000) gTitleProgressText[7] = '1'; else gTitleProgressText[7] = '0';
         if (gSharedState->progress[4] & 0x80000) gTitleProgressText[6] = '1'; else gTitleProgressText[6] = '0';
-        func_80032BF8(448, 32, gTitleProgressText);
+        drawMenuText(448, 32, gTitleProgressText);
     }
     switch (gTitleOptionState) {
     case 0:
@@ -27,8 +27,8 @@ int updateTitleMenu(MenuObject *obj) {
         gTitleLabelList[5].flags &= ~4;
         gTitleLabelList[6].flags &= ~4;
         gTitleLabelList[7].flags &= ~4;
-        if (gSharedState->flags[0]) func_80032BF8(370, 334, gTitleStartText);
-        else func_80032BF8(370, 334, gTitleAltStartText);
+        if (gSharedState->flags[0]) drawMenuText(370, 334, gTitleStartText);
+        else drawMenuText(370, 334, gTitleAltStartText);
         if (!(gMenuPadHeld & 0xF9FFF9FF)) {
             if (++gTitleMenuState >= 5400) {
                 int *state = (int *)gSharedState;

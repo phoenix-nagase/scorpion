@@ -1,3 +1,3 @@
-int func_800279B4(void) {
+int loaderReturnOne(void) {
     return 1;
 }

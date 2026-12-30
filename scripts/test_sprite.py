@@ -20,17 +20,17 @@ class SpriteTest(unittest.TestCase):
         self.assertEqual(prepare(expected), expected)
 
     def test_model_packet_loop(self):
-        head = "\t.ent\tfunc_800475F8\n\tlw\t$6,32($sp)\n$L4:\n"
+        head = "\t.ent\tgsBuildModelPackets\n\tlw\t$6,32($sp)\n$L4:\n"
         step = "\taddu\t$6,$6,1\n"
         load = "\tlw\t$7,16($sp)\n"
-        tail = "\t#nop\n\tsltu\t$2,$6,$7\n\t.end\tfunc_800475F8\n"
+        tail = "\t#nop\n\tsltu\t$2,$6,$7\n\t.end\tgsBuildModelPackets\n"
         source = head + step + load + tail
         expected = head + load + step + tail
         self.assertEqual(prepare(source), expected)
         for other in (expected, source.replace('$7,16', '$6,16'),
                       source.replace('16($sp)', '16($6)'),
                       source.replace('$L4:', '$L4:\n$L5:'),
-                      source.replace('func_800475F8', 'other')):
+                      source.replace('gsBuildModelPackets', 'other')):
             self.assertEqual(prepare(other), other)
 
     def test_reject_other_contexts(self):

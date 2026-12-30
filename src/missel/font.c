@@ -13,7 +13,7 @@ u8 gTitleFontColor;
 extern u16 gTitleGlyphCount;
 extern TitleSprite gTitleGlyphs[];
 
-void func_8003F638(int page, short u, short v, short w, short h, short cx, short cy, short scale, int rotation, u8 color) {
+void setSelectionFont(int page, short u, short v, short w, short h, short cx, short cy, short scale, int rotation, u8 color) {
     gTitleFontPage = page;
     gTitleFontClutX = cx;
     gTitleFontClutY = cy;
@@ -26,7 +26,7 @@ void func_8003F638(int page, short u, short v, short w, short h, short cx, short
     gTitleFontColor = color;
 }
 
-u16 func_8003F680(short x, short y, const char *text) {
+u16 drawSelectionString(short x, short y, const char *text) {
     u16 index = gTitleGlyphCount;
     u16 count = 0;
     int c;
@@ -61,7 +61,7 @@ u16 func_8003F680(short x, short y, const char *text) {
     return count;
 }
 
-short func_8003F8B0(int x, int y, int value, u16 digits, u16 flags) {
+short drawSelectionDecimal(int x, int y, int value, u16 digits, u16 flags) {
     char buffer[10];
     char *p;
     int original;
@@ -90,5 +90,5 @@ short func_8003F8B0(int x, int y, int value, u16 digits, u16 flags) {
     if (flags & 2) {
         *--p = original < 0 ? '-' : '+';
     }
-    return func_8003F680((short)x, (short)y, p);
+    return drawSelectionString((short)x, (short)y, p);
 }

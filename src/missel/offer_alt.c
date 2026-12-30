@@ -3,7 +3,7 @@
 int gShopSlot;
 extern int gShopLastSlot, gShopLastPhase;
 
-void func_80036498(SelectionTask *task) {
+void updateShopSlotOffer(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups; /* FAKE(var): used by OPEN_OFFER */
     if (gShopState == 2 || gShopExit || gShopSlot == 127) {
         destroyMenuGroup(task);

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern int gTextTableIndex, gWarningTimer, gEngineVoice, gAimTable;
-extern u8 gTextOrderTables[], gEffects[], D_800A4F30[], gTransitionImage[];
+extern u8 gTextOrderTables[], gEffects[], gFlightPackets[][0x20000], gTransitionImage[];
 extern void MoveImage(s16 *, int, int), loadTexture(int), gsSetWorkBase(int);
 extern u8 *unpackFlight(u8 *, u8 *);
 extern int GetTPage(int, int, int, int), gsActiveBuffer(void), readSoundCounter(int);
@@ -109,7 +109,7 @@ page:
             value = gsActiveBuffer();
             gTextTableIndex = value;
             value <<= 17;
-            a = (int)D_800A4F30;
+            a = (int)gFlightPackets;
             gsSetWorkBase(value + a);
             value = gTextTableIndex;
             a = 0;

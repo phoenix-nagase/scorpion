@@ -4,7 +4,7 @@ extern void expandMenuGlyph(u8 *, int);
 extern u32 gTitlePalette[], gTitlePaletteA[], gTitlePaletteB[];
 extern u8 gTitleCharBuffer[2048];
 extern const u8 *gTitleCharLines[], *gTitleCharRows[];
-extern u8 gTitleCharBitmap[][16][120];
+u8 gTitleCharBitmap[12][16][120];
 
 void uploadTitlePalette(void) {
     GpuRect rect;

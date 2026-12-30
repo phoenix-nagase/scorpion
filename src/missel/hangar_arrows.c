@@ -7,11 +7,11 @@ extern unsigned gSelectionFrames;
 extern int *gSelectionState;
 typedef struct { int head[2]; MissionPoint point; int data[2]; TitleSprite *sprite; } NavArrow;
 
-void func_80038ADC(SelectionTask *task) {
+void removeStaleHangarGroup(SelectionTask *task) {
     if (gHangarChanged || gHangarState == 2) destroyMenuGroup(task);
 }
 
-void func_80038B14(SelectionTask *task) {
+void updateHangarArrow(SelectionTask *task) {
     NavArrow *node = (NavArrow *)task->groups->nodes;
     switch (task->flags) {
     case 0:

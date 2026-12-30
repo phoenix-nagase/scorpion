@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-#include "cd.h"
+#include "file_entry.h"
 
 typedef struct DiscFile {
     DiscPos pos;
@@ -16,15 +16,6 @@ typedef struct BootFile {
     u32 value;
     u8 type;
 } BootFile;
-
-typedef struct FileEntry {
-    u16 index;
-    u16 unk2;
-    u8 type;
-    u16 sectors;
-    u32 value;
-    DiscPos pos;
-} FileEntry;
 
 typedef struct {
     volatile int program; /* FAKE(expr): retain the full word read before narrowing to u16 */

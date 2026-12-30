@@ -48,14 +48,14 @@ int gStockDirection, gStockChanged, gStockTimer, gStockLastIndex, gStockIndex;
 short gStockCallbackCE8, gStockCallbackCF4, gStockCallbackCF8, gStockCallbackCFC;
 short gStockCallbackD00, gStockCallbackD04, gStockCallbackD34, gStockCallbackD38;
 extern int gStockEntries[][3];
-extern void func_80039AA8(void);
+extern void buildStockList(void);
 extern u8 gStockBaseGroup[], gStockBaseSprite[], gStockHeadingGroup[], gStockHeadingSprite[], gStockListGroup[], gStockListSprites[];
 extern u8 gStockCursorGroup[], gStockArrowGroup[], gStockArrowSprite[], gStockGaugeGroup[], gStockGaugeSprite[], gStockPanelGroup[];
 extern u8 gStockPanelIcons[], gStockBoxGroup[], gStockBoxShape[], gStockActionGroup[], gStockActionLeft[], gStockActionCenter[], gStockActionRight[], gStockPlaylist[];
 
 #define ACTIVE gStockEntries[gStockIndex][1]
 
-void func_8003BA14(void) {
+void initStockMenu(void) {
     u8 *images[4];
     int i;
     register int index __asm__("$3"), progress __asm__("$2"); /* FAKE(asm): keep campaign fields in load order */
@@ -92,7 +92,7 @@ void func_8003BA14(void) {
     gStockIndex = index;
     __asm__(""); /* FAKE(asm): keep progress test after assignment */
     if (progress & 0x40000) gStockLimit = 16;
-    func_80039AA8();
+    buildStockList();
     task = createMenuSpriteGroup(gStockCallbackCE8, gStockBaseGroup, 1, gStockBaseSprite);
     task->priority = 10;
     task->state[0] = 1;

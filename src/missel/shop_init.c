@@ -42,7 +42,7 @@ extern void gsSetParallelLight(int, void *), scaleMissionColor(int, int, int);
 #define UPLOAD(n) uploadSelectionTextures(images, n); DrawSync(0)
 #define BACKDROP() gSelectionBackdrop[0] = 0; gSelectionBackdrop[1] = 0; gSelectionBackdrop[2] = 0
 
-void func_800374CC(void) {
+void initShop(void) {
     u8 *images[4];
     unsigned i;
     register SelectionTask *parent __asm__("$18"); /* FAKE(asm): preserve parent across both box allocations */

@@ -746,4 +746,6 @@ segments:
       - [0x68308, .data, shared/clear_interrupt]
       - [0x6936C, data, interrupt_tail]
       - { start: 0x69F2C, type: bss, vram: 0x8008CF2C }
+      - { start: 0x69F2C, type: .bss, name: game/frame_update, vram: 0x800A4F30 }
+      - { start: 0x69F2C, type: bss, name: frame_tail, vram: 0x800E4F30 }
   - [0x6A000]

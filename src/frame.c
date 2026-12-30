@@ -11,5 +11,5 @@ void waitFrame(void) {
     gFrameCount++;
 }
 
-void func_80013AE4(void) {
+void bootPreExecHook(void) {
 }

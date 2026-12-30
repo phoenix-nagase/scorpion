@@ -5,10 +5,10 @@ extern int gSelectionMusicRequest;
 int gHangarStep, gHangarDelay, gHangarResult;
 typedef struct { int id, field, price; } HangarItem;
 extern HangarItem gHangarItems[];
-extern void func_80038D30(void);
-extern int func_800393B4(void);
+extern void initHangar(void);
+extern int handleHangarInput(void);
 
-int func_80039914(void) {
+int stepHangar(void) {
     if (gHangarResult) {
         int result = gHangarResult;
         if (!gHangarDelay) gHangarDelay = 8;
@@ -20,10 +20,10 @@ int func_80039914(void) {
     switch (gHangarStep) {
     case 0:
         gHangarStep++;
-        func_80038D30();
+        initHangar();
         break;
     case 1:
-        gHangarStep += func_800393B4();
+        gHangarStep += handleHangarInput();
         break;
     case 2:
         gHangarStep = 0;

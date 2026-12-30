@@ -1,9 +1,9 @@
-extern void func_8002674C(void);
+extern void readStopMenuPads(void);
 extern int gStopPadRepeat, gStopPadPressed, gStopPadHeld;
 extern unsigned gStopRepeatFrames;
 
 int repeatStopPad(void) {
-    func_8002674C();
+    readStopMenuPads();
     gStopPadRepeat = 0;
     if (gStopPadPressed) {
         gStopPadRepeat = gStopPadPressed;

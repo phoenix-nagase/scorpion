@@ -242,7 +242,7 @@ For example, this probe resolves all 78 relocated words after a build.
 .venv/bin/python tools/trycc.py -p game -O2 -G8 src/shared/gs_triangles.c 0x8005AC90 1752 --section-base .rodata=0x80023F30
 ```
 
-The four units listed in `LOCAL_BSS` supply storage in their own sections.
+The units listed in `LOCAL_BSS` supply storage in their own sections.
 Their build omits the common flag. Verify the linked addresses after
 changing those sections.
 
@@ -447,3 +447,27 @@ but removes its function type and size. A stale address or changed
 instruction fails the split. These 232 bytes stay in the image outside
 the code totals, just like the alignment words between BIOS wrappers.
 Run `make split` before `make report` after changing these boundaries.
+
+### Checking recovered storage
+
+The executable omits the zero-filled sections. `make verify` also runs
+`scripts/check_bss.py` to compare linked BSS addresses against the US
+symbol pins. The script requires both the recovered buffers and the
+next known symbol in each group. For example, reversing the MISSEL tag
+arrays leaves the same overall size but swaps their addresses.
+
+| Program | First byte | End, exclusive | Use |
+| --- | --- | --- | --- |
+| MOVIE | 0x8004D1B8 | 0x800B2BDC | Two 160 KiB decoder inputs, 24 × 240 output words, 32 sectors and the 36-byte display state |
+| GAME | 0x800A4F30 | 0x800E4F30 | Two 128 KiB packet buffers selected by the active buffer index |
+| GAMEVS | 0x80074A58 | 0x8007CA58 | Four ordering tables of 2,048 tags |
+| GAMEVS | 0x80089830 | 0x800C9830 | Two 128 KiB packet buffers |
+| MISSEL | 0x800A7EB0 | 0x800B7EB0 | Two pairs of 4,096-entry ordering tables |
+| TITTLE | 0x80136598 | 0x8013BF98 | Twelve pages of sixteen 120-byte glyph bitmaps |
+| TITTLE | 0x8013FD34 | 0x80142C14 | Two 6,000-byte packet buffers |
+
+GAME's data contains two words that splat resolves inside the second
+packet buffer. The linker keeps both interior aliases relative to
+`gFlightPackets`. Whether the words are intentional pointers is unknown.
+The MOVIE playback object uses `GP_EXTERNS` for the stream globals so
+accesses to the fields of `DiscPos` use the original short addressing.

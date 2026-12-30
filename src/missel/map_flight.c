@@ -15,7 +15,7 @@ extern MapFocusSite gSelectionMapSites[];
     fillMapSteps(gMapPathX, 30, gSelectionMapSites[a].position.x, gSelectionMapSites[b].position.x); \
     fillMapSteps(gMapPathY, 30, gSelectionMapSites[a].position.y, gSelectionMapSites[b].position.y)
 
-void func_80030998(SelectionTask *task) {
+void updateMapFlight(SelectionTask *task) {
     SelectionSpriteGroup *g = (SelectionSpriteGroup *)task->groups;
     SelectionSpriteGroup *target;
     switch (task->flags) {

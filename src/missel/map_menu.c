@@ -10,7 +10,7 @@ typedef struct { int fields[5]; TitleSprite *sprite; int tail[2]; } MapChoice;
 #define PRESS_OK() if (gScorePortPressed[0] & 0x820) { playSelectionSound(1, 0); gMapPhase = 1; }
 #define OPEN_MENU() { playSelectionSound(4, 0); gMapPhase = 3; gMapAction = 3; goto opened; } /* FAKE(goto): skip cancel on open */
 
-void func_8002E4CC(SelectionTask *task) {
+void updateMapMenu(SelectionTask *task) {
     MapChoice *nodes, *current;
     TitleSprite *sprite;
     unsigned i, phase;

@@ -6,7 +6,7 @@ int gStockState;
 extern void destroyMenuGroup(SelectionTask *);
 
 typedef struct { int data[5]; TitleSprite *sprite; int fields[2]; } StockCountNode;
-void func_8003A668(SelectionTask *task) {
+void updateStockCount(SelectionTask *task) {
     SelectionGroup *group = task->groups;
     StockCountNode *nodes;
     int i;

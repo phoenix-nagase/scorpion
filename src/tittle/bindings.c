@@ -43,7 +43,7 @@ int updateTitleBindings(MenuObject *obj) {
         ADVANCE();
     } else if (gMenuPadEvents & 0x00100010) {
         playPackedCue(gTitleExitSound.a, gTitleExitSound.b, 127, 127);
-        func_80024E3C(gTitleOptionPlayer, 1, 1);
+        resetControllerBindings(gTitleOptionPlayer, 1, 1);
     }
     if (obj->unknown == 0) selected = 0;
     else selected = obj->unknown + 1;

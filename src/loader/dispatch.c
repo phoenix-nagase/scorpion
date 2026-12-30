@@ -96,7 +96,7 @@ void drawLoaderTables(void) {
     DrawOTag(tables->last + 1);
 }
 
-void func_80024310(void) {
+void loaderPreSyncHook(void) {
 }
 
 int main(void) {
@@ -112,7 +112,7 @@ int main(void) {
         flushLoaderText();
         updateLoaderResources();
         updateDiscQueue();
-        func_80024310();
+        loaderPreSyncHook();
         DrawSync(0);
         VSync(0);
         presentLoaderFrame();

@@ -8,7 +8,7 @@ extern HangarItem gHangarItems[];
 int gShopState, gShopReceiptDelay, gShopPhase, gShopChoice, gShopPage, gShopPages;
 #define ITEM gHangarItems[gSelectionState->otherIds[gSelectionState->otherIndex]]
 
-void func_80034728(void) {
+void handleShopInput(void) {
     if (gShopState == 4) {
         if (gScorePortPressed[0] & 0x820) gShopReceiptDelay = 0;
         if (--gShopReceiptDelay < 0) gShopState = 1;

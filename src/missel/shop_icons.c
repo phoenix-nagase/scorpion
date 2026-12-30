@@ -8,7 +8,7 @@ short gShopCallbackC58, gShopCallbackC4C, gShopCallbackC50, gShopCallbackC54;
 extern int gShopGrades[], gShopPrices[];
 extern SelectionTask *gSelectionWidgets[];
 
-SelectionTask *func_80036EB0(int icon, int index, int slot, int a, int b) {
+SelectionTask *createShopIcon(int icon, int index, int slot, int a, int b) {
     SelectionTask *task;
     if (icon < 93) {
         if (icon == 2) {
@@ -38,7 +38,7 @@ SelectionTask *func_80036EB0(int icon, int index, int slot, int a, int b) {
     return task;
 }
 
-SelectionTask *func_8003703C(int index) {
+SelectionTask *createShopIndicator(int index) {
     SelectionTask *task = createMenuSpriteGroup(gShopCallbackC54, gSelectionWheelBody, 1, gShopIndicatorPart);
     task->priority = 30;
     task->state[3] = (int)gSelectionWidgets[index]->groups;

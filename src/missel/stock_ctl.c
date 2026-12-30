@@ -25,7 +25,7 @@ extern int gStockSteps[][6], gStockPreviewSteps[][6];
         else gStockAction = 1; \
     }
 #define ITEM STOCK(gStockIndex)
-int func_8003C284(void) {
+int handleStockInput(void) {
     gStockChanged = 0;
     gShopLastPhase = gStockTimer;
     gShopLastSlot = gStockIndex;

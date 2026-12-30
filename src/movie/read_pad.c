@@ -1,7 +1,9 @@
 #include "types.h"
 
 extern u8 gMoviePadOne, gMoviePadTwo, gMoviePadOneHi, gMoviePadOneLo, gMoviePadTwoHi, gMoviePadTwoLo;
-extern int *gMoviePadIO;
+int *gMoviePadIO = (int *)0x1F801070;
+char gMoviePadInitError[32] = "PadInit: unsupported mode %d\n";
+char gMoviePadCheckError[32] = "PadStatus: unsupported mode %d\n";
 
 __asm__(".set noat"); /* FAKE(asm): use register 1 for controller masks and comparisons. */
 int readMoviePad(int index) {

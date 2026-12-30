@@ -1,14 +1,14 @@
 #include "scene.h"
 
 int gSelectionPadLock;
-extern void initSelectionCharacters(void), initSelectionLabels(void), func_80029580(void), resetSelectionObjects(void);
+extern void initSelectionCharacters(void), initSelectionLabels(void), initSelectionTimingBars(void), resetSelectionObjects(void);
 extern void copyMissionWords(int, int, SelectionOT **);
 
 void setupSelectionMenu(void) {
     SelectionOT *tables[2];
     initSelectionCharacters();
     initSelectionLabels();
-    func_80029580();
+    initSelectionTimingBars();
     resetSelectionObjects();
     gSelectionPadLock = 0;
     tables[0] = &gSelectionTableA[0];

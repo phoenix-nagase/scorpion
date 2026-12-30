@@ -1,6 +1,6 @@
 #include "stock.h"
 
-void func_80039AA8(void) {
+void buildStockList(void) {
     int pad[4]; /* FAKE(pad): retain list workspace */
     register CampaignState *ptr __asm__("$2"); /* FAKE(asm): keep the count pointer in v0 */
     int n;
