@@ -27,7 +27,7 @@ void func_80029FDC(SelectionModelNode *node) {
         coord->matrix.t[1] = pos.y;
         coord->matrix.t[2] = pos.z;
         gteScaleColumns(&coord->matrix, &scale);
-        func_80054EB0(&angles, &coord->matrix);
+        buildViewRotation(&angles, &coord->matrix);
         node->coord->dirty = 0;
     }
 }
@@ -147,7 +147,7 @@ void func_8002A570(SelectionSpriteGroup *g) {
     y = -g->pivot.y;
     g->rotation += g->spin;
     gSelectionProjectionAngles.z = g->rotation / 360;
-    func_80054EB0(&gSelectionProjectionAngles, &matrix);
+    buildViewRotation(&gSelectionProjectionAngles, &matrix);
     gSelectionScale.x = g->scale.x;
     gSelectionScale.y = g->scale.y;
     gteScaleColumns(&matrix, &gSelectionScale);

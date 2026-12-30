@@ -56,7 +56,7 @@ extern void narrowMissionVector(const SelectionVector *, SelectionAngles *);
 extern void addMissionPoint(MissionPoint *, const MissionPoint *);
 extern void subtractMissionPoint(MissionPoint *, const MissionPoint *);
 extern void gteScaleColumns(TaskMatrix *, SelectionVector *);
-extern void func_80054EB0(SelectionAngles *, TaskMatrix *);
+extern void buildViewRotation(SelectionAngles *, TaskMatrix *);
 extern void SetTransMatrix(TaskMatrix *), gsLoadRotation(TaskMatrix *);
 
 #endif

@@ -123,7 +123,8 @@ O1_UNITS := game/init_mission_world gamevs/init_versus_world game/map_models gam
             gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
             game/missile_hit game/shot_hit game/spin_crash game/crash_pilot \
             game/run_action game/run_ranged_action game/aim_orbit game/orbit_attack \
-            game/weave_pilot \
+            game/weave_pilot game/prepare_two game/track_bank_left game/point_pilot \
+            game/follow_altitude game/choose_pursuit game/attack_pass \
             game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
@@ -245,7 +246,8 @@ SCHEDULED_UNITS := game/map_models game/init_wingman game/stage_palettes game/de
             gamevs/vs_stats gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
             game/missile_hit game/shot_hit game/spin_crash game/crash_pilot \
             game/run_action game/run_ranged_action game/aim_orbit game/orbit_attack \
-            game/weave_pilot \
+            game/weave_pilot game/prepare_two game/track_bank_left game/point_pilot \
+            game/follow_altitude game/choose_pursuit game/attack_pass \
             game/speed_tape game/altitude_tape game/reticle_lines gamevs/reticle_lines \
             game/debug_flight game/side_flight game/cue_panel game/hud_marker \
             game/hud_target game/health_panel gamevs/speed_display gamevs/altitude_display \
@@ -274,11 +276,12 @@ $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
 O2_UNITS := missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
-            missel/stock_price missel/stock_view shared/gte_set shared/gte_get \
-            shared/gte_io shared/project shared/gte_transform shared/gte_depth3 \
-            shared/gte_square shared/gte_light shared/gte_depth shared/gte_cross \
-            shared/gte_matrix shared/gte_blend shared/gte_interpolate shared/gte_apply \
-            shared/gte_scale shared/gte_init \
+            missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
+            shared/gte_set shared/gte_get shared/gte_io shared/project \
+            shared/gte_transform shared/gte_depth3 shared/gte_square shared/gte_light \
+            shared/gte_depth shared/gte_cross shared/gte_matrix shared/gte_blend \
+            shared/gte_interpolate shared/gte_apply shared/gte_scale shared/gte_init \
+            shared/cordic shared/transpose shared/euler \
             missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \
@@ -409,7 +412,8 @@ EPILOGUE_UNITS := game/init_mission_world gamevs/init_versus_world game/map_mode
             gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
             gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
             game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
-            game/orbit_attack game/weave_pilot \
+            game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
+            game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
             game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
@@ -472,7 +476,8 @@ PROLOGUE_UNITS := game/map_models game/init_wingman game/stage_palettes game/deb
             gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
             gamevs/vs_shot_hit game/missile_hit game/shot_hit game/spin_crash \
             game/crash_pilot game/run_action game/run_ranged_action game/aim_orbit \
-            game/orbit_attack game/weave_pilot \
+            game/orbit_attack game/weave_pilot game/prepare_two game/track_bank_left \
+            game/point_pilot game/follow_altitude game/choose_pursuit game/attack_pass \
             gamevs/hud_number game/hud_target game/health_panel gamevs/speed_display \
             gamevs/altitude_display game/aim_warning game/hud_gauge game/update_sound_cue \
             game/prepare_tracking game/turns game/turn_maneuver game/try_split_s \
@@ -503,7 +508,8 @@ EXPAND_UNITS := game/mission_object game/view_angles game/check_terrain gamevs/c
             gamevs/compute_velocity game/draw_player_model game/stage_palettes game/flight_input \
             gamevs/flight_input gamevs/vs_missile_hit gamevs/vs_shot_hit game/missile_hit \
             game/shot_hit game/spin_crash game/crash_pilot game/run_action \
-            game/run_ranged_action game/weave_pilot \
+            game/run_ranged_action game/weave_pilot game/track_bank_left game/point_pilot \
+            game/follow_altitude game/choose_pursuit game/attack_pass \
             game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud_number \
             gamevs/place_terrain game/speed_tape game/altitude_tape game/target_line \
             gamevs/target_line game/create_debris game/scatter_debris game/flight_hud \
@@ -518,7 +524,7 @@ EXPAND_UNITS := game/mission_object game/view_angles game/check_terrain gamevs/c
 $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
 COMMON_G4 := missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
-            missel/stock_price missel/stock_view \
+            missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
             missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \

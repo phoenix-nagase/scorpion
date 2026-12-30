@@ -2,14 +2,14 @@
 
 extern SelectionTransform gSelectionTransforms[];
 extern SelectionMatrix gGsIdentityMatrix;
-extern void func_80054EB0(short *, SelectionMatrix *);
+extern void buildViewRotation(short *, SelectionMatrix *);
 extern void gteScaleColumns(SelectionMatrix *, int *);
 extern void TransMatrix(SelectionMatrix *, int *);
 
 void setupSelectionView(int view) {
     int i = gSelectionViews[view].transform;
     gSelectionTransforms[i].coord.matrix = gGsIdentityMatrix;
-    func_80054EB0(gSelectionTransforms[i].angle, &gSelectionTransforms[i].coord.matrix);
+    buildViewRotation(gSelectionTransforms[i].angle, &gSelectionTransforms[i].coord.matrix);
     gteScaleColumns(&gSelectionTransforms[i].coord.matrix, gSelectionTransforms[i].scale);
     TransMatrix(&gSelectionTransforms[i].coord.matrix, gSelectionTransforms[i].position);
     gSelectionTransforms[i].coord.flags = 0;

@@ -377,3 +377,10 @@ the assembly build. Callers control the delay slots. In particular, a
 read of register 31 between two blend commands keeps the original timing
 even though the caller discards the result. The far color uses control
 registers 21 through 23, separate from the background at 13 through 15.
+
+The Euler routines beginning at 0x80032CF8 use a packed sine and cosine
+table. Its address varies by program. Each lookup wraps to a 12-bit
+angle. The routines round down after individual products, so combining
+two products before shifting can change the result. The rotations about
+a single axis beginning at 0x8003349C instead shift after combining the
+two products.

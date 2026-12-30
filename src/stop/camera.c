@@ -29,7 +29,7 @@ extern int gsSetView(void *);
 extern void func_8002E02C(int);
 extern void TransMatrix(int *, ViewPoint *);
 extern void SetTransMatrix(int *);
-extern void func_80031D68(ViewAngle *, int *);
+extern void buildViewRotation(ViewAngle *, int *);
 extern void gsLoadRotation(int *);
 extern void gsSetParallelLight(int, MenuLight *);
 extern void func_8002D9D4(int, int, int);
@@ -69,7 +69,7 @@ void initMenuCamera(void) {
     TransMatrix(matrix, &origin);
     SetTransMatrix(matrix);
     rotation.x = rotation.y = rotation.z = 0;
-    func_80031D68(&rotation, matrix);
+    buildViewRotation(&rotation, matrix);
     gsLoadRotation(matrix);
 }
 
