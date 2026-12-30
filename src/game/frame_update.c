@@ -3,7 +3,7 @@
 extern void queueMissionScene(void);
 extern void func_80029AA8(void);
 extern void drawPlayerModel(void);
-extern void func_8002D42C(void);
+extern void placeTerrain(void);
 extern void func_8002E4A4(void);
 extern void func_8002E94C(void);
 extern void updateStagePalettes(void);
@@ -54,7 +54,7 @@ void updateMissionFrame(void) {
     func_80038420();
     updateEffects();
     func_80029AA8();
-    func_8002D42C();
+    placeTerrain();
     func_8002E94C();
     func_8002E4A4();
     tickCueTimer();

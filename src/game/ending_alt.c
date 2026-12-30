@@ -2,7 +2,7 @@
 
 extern void drawGlyphQueue(void);
 extern void drawWarningTiles(int);
-extern void drawEndingStep(s32, int);
+extern int drawEndingStep(s32, int);
 extern void resetMissionObjects(void);
 extern s32 gEndingTimer;
 extern s32 gEndingStep;

@@ -10,15 +10,15 @@ extern void drawPauseFrame(void);
 extern void drawTrailWarning(void);
 extern void runWarningLoop(void);
 extern void runEndingLoop(void);
-extern void func_80026368(void);
+extern void runAltEnding(void);
 extern void runEndingFade(void);
 extern s32 func_800272D8(void);
 extern s32 func_800274C4(void);
 extern void muteFlight(void);
 extern void restoreFlightVolume(void);
-extern void func_80027958(void);
+extern void initEndingText(void);
 extern void initMissionScreen(void);
-extern void func_80027E3C(void);
+extern void initHorizonPolys(void);
 extern void initWingman(void);
 extern void initMissionWorld(void);
 extern void initPilotLimits(void);
@@ -80,7 +80,7 @@ s32 runMission(void) {
     gTrailFrame = 0;
     gCueDisabled = 1;
     initMissionScreen();
-    func_80027E3C();
+    initHorizonPolys();
     initMissionWorld();
     SetDispMask(1);
     initView();
@@ -152,7 +152,7 @@ s32 runMission(void) {
     }
     countDestroyedTargets();
     initGlyphQueue();
-    func_80027958();
+    initEndingText();
     switch (gMissionMode) {
     case 1:
         runWarningLoop();
@@ -169,7 +169,7 @@ s32 runMission(void) {
         gMissionField13C += D_8009F344;
         break;
     case 3:
-        func_80026368();
+        runAltEnding();
         gMissionField13C += D_8009F344;
         break;
     }

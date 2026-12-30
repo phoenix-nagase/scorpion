@@ -345,3 +345,20 @@ branch destinations around the signed splits. The compiler jumps to
 a redundant shift that the original branch skips. GAME 0x80047148
 also remains in assembly pending instruction scheduling and common
 subexpression elimination work.
+
+### Packet scheduling and branch slots
+
+The shared GTE packet loops read one face ahead. The empty-batch test
+still loads the ordering table base. `scripts/packet.py` puts that load
+in the branch slot only when both successors leave enough time for it.
+The same pass preserves the two-way winding test used by the SDK. The
+first normal loads on either outcome in the lit variants. For the
+visibility tests and triangle emitters, turn off delayed branch filling
+and shorten jumps that lead directly to a leaf return.
+
+The terrain and heading code uses `scripts/slot.py` after the frame
+passes. It checks register use on both paths before moving a constant
+into a comparison's branch slot. Run `scripts/test_slot.py` and
+`scripts/test_packet.py` with Python when editing the passes. Always
+check the complete images as well, since probes can leave relocations
+unverified.

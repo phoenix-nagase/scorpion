@@ -30,6 +30,24 @@ class PrologueTest(unittest.TestCase):
             changed = source.replace(old, new)
             self.assertEqual(prepare(changed), changed)
 
+    def test_flag_comparison(self):
+        setup = " #APP\n #NO_APP\n\tli\t$3,0x00000001\t# 1\n"
+        for op in ("beq", "bne"):
+            branch = f"\t{op}\t$2,$3,$L8\n"
+            prefix = self.head + self.ra + self.save1
+            source = prefix + self.save0 + setup + branch
+            expected = (prefix + setup + "\t.set\tnoreorder\n" + branch +
+                        self.save0 + "\t.set\treorder\n")
+            self.assertEqual(prepare(source), expected)
+            self.assertEqual(prepare(expected), expected)
+            for old, new in ((op, op + "l"), ("$3", "$2"), ("$3", "$16"),
+                             ("$2,$3", "$2,$4"), ("00000001", "00010001"),
+                             ("16(", "20("), ("16(", "32("), ("16(", "12("),
+                             ("16(", "17("), ("$16,", "$17,"), ("32\n", "32768\n"),
+                             (" #APP\n", " #APP\n\tnop\n"), (setup, "$L6:\n" + setup)):
+                changed = source.replace(old, new)
+                self.assertEqual(prepare(changed), changed)
+
     def test_move_to_slot(self):
         expected = self.head + self.ra + self.save1 + self.save0 + self.branch + self.copy + self.tail
         self.assertEqual(prepare(self.source), expected)

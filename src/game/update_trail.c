@@ -1,0 +1,1 @@
+void updateTrailEffect(void *effect) {}

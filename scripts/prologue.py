@@ -97,7 +97,37 @@ def schedule_remainder(match):
     return match['head'] + match['first'] + match['math'] + match['saves']
 
 
+# A branch comparing an entry flag to an immediate always executes its
+# delay slot. Only move a private frame save over an empty constraint
+# and a constant load into a different, caller-saved register.
+FLAG_TEST = re.compile(
+    r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n"
+    r"\tlw\t\$(?P<flag>[23]),[A-Za-z_]\w*\n"
+    rf"\tsubu\t\$sp,\$sp,(?P<size>{OFFSET})\n)"
+    rf"(?P<saves>(?:{SAVE})+)(?P<slot>{SAVE})"
+    r"(?P<setup> #APP\n #NO_APP\n"
+    r"\tli\t\$(?P<literal>[23]),0x0000[0-9a-fA-F]{4}[ \t]*(?:#[^\n]*)?\n)"
+    r"(?P<branch>\tb(?:eq|ne)\t\$(?P=flag),\$(?P=literal),\$L\d+\n)"
+)
+
+
+def schedule_flag_test(match):
+    size = int(match['size'])
+    if size > 32767 or size % 8 or match['flag'] == match['literal']:
+        return match[0]
+    regs, slots = set(), set()
+    for line in (match['saves'] + match['slot']).splitlines():
+        reg, slot = map(int, re.findall(r'\d+', line))
+        if slot % 4 or not 16 <= slot < size or reg in regs or slot in slots:
+            return match[0]
+        regs.add(reg)
+        slots.add(slot)
+    return (match['head'] + match['saves'] + match['setup'] +
+            "\t.set\tnoreorder\n" + match['branch'] + match['slot'] + "\t.set\treorder\n")
+
+
 def prepare(text):
+    text = FLAG_TEST.sub(schedule_flag_test, text)
     text = REMAINDER.sub(schedule_remainder, text)
 
     def schedule(match):
