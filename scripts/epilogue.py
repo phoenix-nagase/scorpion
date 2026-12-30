@@ -18,6 +18,7 @@ RETURN = re.compile(
 # The values and base must be separate scratch registers, never $31.
 GLOBAL_TAIL = re.compile(
     r"(?m)^([ \t]*la[ \t]+\$(?P<base>[2-9]|1[0-5]),[A-Za-z_]\w*(?:[+-]\d+)?\n"
+    r"(?: #APP\n #NO_APP\n)?"  # An empty register constraint after la emits no instructions.
     r"(?:[ \t]*li[ \t]+\$(?!(?P=base),)(?:[2-9]|1[0-5]),[^\n]+\n"
     r"|[ \t]*s[bhw][ \t]+\$(?:[0-9]|1[0-5]),-?\d{1,4}\(\$(?P=base)\)\n)*)"
     r"(?P<store>[ \t]*s[bhw][ \t]+\$(?:[0-9]|1[0-5]),-?\d{1,4}\(\$(?P=base)\)\n)"

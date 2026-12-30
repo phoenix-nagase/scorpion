@@ -1,21 +1,21 @@
 {
 "measures": {
 "total_code": 1533832,
-"matched_code": 1108624,
+"matched_code": 1137228,
 "total_data": 3450267,
-"matched_data": 59183,
+"matched_data": 59375,
 "total_functions": 5649,
-"matched_functions": 4007,
-"complete_code": 1108624,
-"complete_data": 59183,
-"total_units": 2095,
-"complete_units": 1975,
-"fuzzy_match_percent": 72.2780591355507,
-"matched_code_percent": 72.2780591355507,
-"matched_data_percent": 1.715316524779097,
-"matched_functions_percent": 70.93290847937688,
-"complete_code_percent": 72.2780591355507,
-"complete_data_percent": 1.715316524779097
+"matched_functions": 4059,
+"complete_code": 1137228,
+"complete_data": 59375,
+"total_units": 2150,
+"complete_units": 2027,
+"fuzzy_match_percent": 74.14293090768741,
+"matched_code_percent": 74.14293090768741,
+"matched_data_percent": 1.720881311504298,
+"matched_functions_percent": 71.8534253850239,
+"complete_code_percent": 74.14293090768741,
+"complete_data_percent": 1.720881311504298
 },
 "units": [
 {
@@ -23025,6 +23025,52 @@
 }
 },
 {
+"name": "game/advance_pilot",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1168,
+"matched_code": 1168,
+"matched_code_percent": 100.0,
+"total_data": 92,
+"matched_data": 92,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1168,
+"complete_code_percent": 100.0,
+"complete_data": 92,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 92,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "advancePilot",
+"size": 1168,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147745992
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/advance_pilot.c"
+}
+},
+{
 "name": "game/aim_angles",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -23062,6 +23108,46 @@
 "game"
 ],
 "source_path": "src/game/aim_angles.c"
+}
+},
+{
+"name": "game/aim_at_object",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 176,
+"matched_code": 176,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 176,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "aimAtObject",
+"size": 176,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147739172
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/aim_at_object.c"
 }
 },
 {
@@ -23230,6 +23316,126 @@
 "game"
 ],
 "source_path": "src/game/aim_warning.c"
+}
+},
+{
+"name": "game/aligned_opponent",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 148,
+"matched_code": 148,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 148,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "alignedWithOpponent",
+"size": 148,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725312
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/aligned_opponent.c"
+}
+},
+{
+"name": "game/alternate_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1744,
+"matched_code": 1744,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1744,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "processAlternateFlightControl",
+"size": 1744,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147706252
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/alternate_control.c"
+}
+},
+{
+"name": "game/alternate_speed",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 620,
+"matched_code": 620,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 620,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateAlternateSpeed",
+"size": 620,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147702144
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/alternate_speed.c"
 }
 },
 {
@@ -23430,6 +23636,126 @@
 "game"
 ],
 "source_path": "src/game/attack_target.c"
+}
+},
+{
+"name": "game/bank_left",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 328,
+"matched_code": 328,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 328,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "bankLeft",
+"size": 328,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147740148
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/bank_left.c"
+}
+},
+{
+"name": "game/bank_right",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 308,
+"matched_code": 308,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 308,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "bankRight",
+"size": 308,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147739840
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/bank_right.c"
+}
+},
+{
+"name": "game/bank_toward",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 184,
+"matched_code": 184,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 184,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "bankTowardTarget",
+"size": 184,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147741364
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/bank_toward.c"
 }
 },
 {
@@ -25029,6 +25355,46 @@
 }
 },
 {
+"name": "game/ending_fade",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 304,
+"matched_code": 304,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 304,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawEndingFade",
+"size": 304,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147639548
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/ending_fade.c"
+}
+},
+{
 "name": "game/ending_input",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -25066,6 +25432,86 @@
 "game"
 ],
 "source_path": "src/game/ending_input.c"
+}
+},
+{
+"name": "game/ending_loop",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 236,
+"matched_code": 236,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 236,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runEndingLoop",
+"size": 236,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147639932
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/ending_loop.c"
+}
+},
+{
+"name": "game/fade_loop",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 176,
+"matched_code": 176,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 176,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runEndingFade",
+"size": 176,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147640444
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/fade_loop.c"
 }
 },
 {
@@ -25186,6 +25632,86 @@
 "game"
 ],
 "source_path": "src/game/find_opponent.c"
+}
+},
+{
+"name": "game/finish_flight",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 320,
+"matched_code": 320,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 320,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "finishPlayerFlight",
+"size": 320,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147692456
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/finish_flight.c"
+}
+},
+{
+"name": "game/finish_pilot_turn",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 672,
+"matched_code": 672,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 672,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "finishPilotTurn",
+"size": 672,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147740476
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/finish_pilot_turn.c"
 }
 },
 {
@@ -25666,6 +26192,46 @@
 "game"
 ],
 "source_path": "src/game/flight_turn.c"
+}
+},
+{
+"name": "game/fly_waypoint",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 444,
+"matched_code": 444,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 444,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "flyToWaypoint",
+"size": 444,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147736760
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/fly_waypoint.c"
 }
 },
 {
@@ -26175,6 +26741,46 @@
 }
 },
 {
+"name": "game/head_on",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 248,
+"matched_code": 248,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 248,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "headOnOpponent",
+"size": 248,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725460
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/head_on.c"
+}
+},
+{
 "name": "game/health_panel",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -26415,6 +27021,166 @@
 }
 },
 {
+"name": "game/init_altitude_tape",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 620,
+"matched_code": 620,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 620,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initAltitudeTape",
+"size": 620,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147823444
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_altitude_tape.c"
+}
+},
+{
+"name": "game/init_ammo_display",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 668,
+"matched_code": 668,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 668,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initAmmoDisplay",
+"size": 668,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147824064
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_ammo_display.c"
+}
+},
+{
+"name": "game/init_cue_panel",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 212,
+"matched_code": 212,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 212,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initCuePanel",
+"size": 212,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147819060
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_cue_panel.c"
+}
+},
+{
+"name": "game/init_flight_hud",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 372,
+"matched_code": 372,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 372,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initFlightHud",
+"size": 372,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147818688
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_flight_hud.c"
+}
+},
+{
 "name": "game/init_grid",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -26455,6 +27221,126 @@
 }
 },
 {
+"name": "game/init_heading_tape",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 424,
+"matched_code": 424,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 424,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initHeadingTape",
+"size": 424,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147822368
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_heading_tape.c"
+}
+},
+{
+"name": "game/init_hud_compass",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 536,
+"matched_code": 536,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 536,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initHudCompass",
+"size": 536,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147819496
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_hud_compass.c"
+}
+},
+{
+"name": "game/init_hud_gauge",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 352,
+"matched_code": 352,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 352,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initHudGauge",
+"size": 352,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147820276
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_hud_gauge.c"
+}
+},
+{
 "name": "game/init_ring",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -26492,6 +27378,46 @@
 "game"
 ],
 "source_path": "src/game/init_ring.c"
+}
+},
+{
+"name": "game/init_speed_tape",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 652,
+"matched_code": 652,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 652,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initSpeedTape",
+"size": 652,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147822792
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_speed_tape.c"
 }
 },
 {
@@ -27369,6 +28295,46 @@
 }
 },
 {
+"name": "game/mission_six",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 224,
+"matched_code": 224,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 224,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "doMissionActionSix",
+"size": 224,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147728024
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/mission_six.c"
+}
+},
+{
 "name": "game/mission_three",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -27764,6 +28730,46 @@
 "game"
 ],
 "source_path": "src/game/order.c"
+}
+},
+{
+"name": "game/patrol_square",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 284,
+"matched_code": 284,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 284,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "patrolSquare",
+"size": 284,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147729508
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/patrol_square.c"
 }
 },
 {
@@ -29109,6 +30115,46 @@
 }
 },
 {
+"name": "game/return_center",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 188,
+"matched_code": 188,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 188,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "returnToCenter",
+"size": 188,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147726592
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/return_center.c"
+}
+},
+{
 "name": "game/roll_control",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -29595,6 +30641,86 @@
 }
 },
 {
+"name": "game/spin_down",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 364,
+"matched_code": 364,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 364,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "spinDownPilot",
+"size": 364,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147726228
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/spin_down.c"
+}
+},
+{
+"name": "game/start_pilot_turn",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 284,
+"matched_code": 284,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 284,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "startPilotTurn",
+"size": 284,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147739556
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/start_pilot_turn.c"
+}
+},
+{
 "name": "game/stick_motion",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -29840,6 +30966,46 @@
 "game"
 ],
 "source_path": "src/game/target_line.c"
+}
+},
+{
+"name": "game/target_turn",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 892,
+"matched_code": 892,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 892,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "beginTargetTurn",
+"size": 892,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147741548
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/target_turn.c"
 }
 },
 {
@@ -30091,6 +31257,46 @@
 }
 },
 {
+"name": "game/track_bank_right",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 400,
+"matched_code": 400,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 400,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "trackBankRight",
+"size": 400,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742440
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/track_bank_right.c"
+}
+},
+{
 "name": "game/tracking",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -30184,6 +31390,46 @@
 "game"
 ],
 "source_path": "src/game/trail_object.c"
+}
+},
+{
+"name": "game/trail_warning",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 160,
+"matched_code": 160,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 160,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawTrailWarning",
+"size": 160,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147638624
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/trail_warning.c"
 }
 },
 {
@@ -30752,6 +31998,46 @@
 "game"
 ],
 "source_path": "src/game/update_shadow.c"
+}
+},
+{
+"name": "game/update_tracking",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 632,
+"matched_code": 632,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 632,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateTracking",
+"size": 632,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147738540
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/update_tracking.c"
 }
 },
 {
@@ -42346,13 +43632,13 @@
 "name": "game/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 159040,
+"total_code": 144700,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 382,
+"total_functions": 350,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -42365,43 +43651,11 @@
 "sections": [],
 "functions": [
 {
-"name": "func_80025D60",
-"size": 160,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147638624
-}
-},
-{
-"name": "func_800260FC",
-"size": 304,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147639548
-}
-},
-{
-"name": "func_8002627C",
-"size": 236,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147639932
-}
-},
-{
 "name": "func_80026368",
 "size": 276,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147640168
-}
-},
-{
-"name": "func_8002647C",
-"size": 176,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147640444
 }
 },
 {
@@ -42453,7 +43707,7 @@
 }
 },
 {
-"name": "func_80027A50",
+"name": "drawEndingText",
 "size": 540,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -42733,35 +43987,11 @@
 }
 },
 {
-"name": "finishPlayerFlight",
-"size": 320,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147692456
-}
-},
-{
-"name": "func_80035580",
-"size": 620,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147702144
-}
-},
-{
 "name": "func_800357EC",
 "size": 848,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147702764
-}
-},
-{
-"name": "processAlternateFlightControl",
-"size": 1744,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147706252
 }
 },
 {
@@ -42877,51 +44107,11 @@
 }
 },
 {
-"name": "func_8003B000",
-"size": 148,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725312
-}
-},
-{
-"name": "func_8003B094",
-"size": 248,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725460
-}
-},
-{
 "name": "func_8003B18C",
 "size": 520,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147725708
-}
-},
-{
-"name": "func_8003B394",
-"size": 364,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147726228
-}
-},
-{
-"name": "func_8003B500",
-"size": 188,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147726592
-}
-},
-{
-"name": "doMissionActionSix",
-"size": 224,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147728024
 }
 },
 {
@@ -42941,19 +44131,11 @@
 }
 },
 {
-"name": "func_8003BF10",
+"name": "waitOnePilotFrame",
 "size": 44,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147729168
-}
-},
-{
-"name": "func_8003C064",
-"size": 284,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147729508
 }
 },
 {
@@ -42989,67 +44171,11 @@
 }
 },
 {
-"name": "func_8003DCB8",
-"size": 444,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147736760
-}
-},
-{
 "name": "followAltitude",
 "size": 428,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147737536
-}
-},
-{
-"name": "updateTracking",
-"size": 632,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147738540
-}
-},
-{
-"name": "aimAtObject",
-"size": 176,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147739172
-}
-},
-{
-"name": "startPilotTurn",
-"size": 284,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147739556
-}
-},
-{
-"name": "func_8003E8C0",
-"size": 308,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147739840
-}
-},
-{
-"name": "func_8003E9F4",
-"size": 328,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147740148
-}
-},
-{
-"name": "finishPilotTurn",
-"size": 672,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147740476
 }
 },
 {
@@ -43061,31 +44187,7 @@
 }
 },
 {
-"name": "func_8003EEB4",
-"size": 184,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147741364
-}
-},
-{
-"name": "func_8003EF6C",
-"size": 892,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147741548
-}
-},
-{
-"name": "func_8003F2E8",
-"size": 400,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742440
-}
-},
-{
-"name": "func_8003F478",
+"name": "trackBankLeft",
 "size": 432,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -43106,14 +44208,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147744872
-}
-},
-{
-"name": "advancePilot",
-"size": 1168,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147745992
 }
 },
 {
@@ -43338,70 +44432,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147811764
-}
-},
-{
-"name": "func_80051CC0",
-"size": 372,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147818688
-}
-},
-{
-"name": "func_80051E34",
-"size": 212,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147819060
-}
-},
-{
-"name": "func_80051FE8",
-"size": 536,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147819496
-}
-},
-{
-"name": "func_800522F4",
-"size": 352,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147820276
-}
-},
-{
-"name": "func_80052B20",
-"size": 424,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147822368
-}
-},
-{
-"name": "func_80052CC8",
-"size": 652,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147822792
-}
-},
-{
-"name": "func_80052F54",
-"size": 620,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147823444
-}
-},
-{
-"name": "func_800531C0",
-"size": 668,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147824064
 }
 },
 {
@@ -45844,7 +46874,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 144,
+"total_data": 28,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -45860,7 +46890,7 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 144,
+"size": 28,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -45898,6 +46928,43 @@
 {
 "name": ".data",
 "size": 41856,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"auto_generated": true
+}
+},
+{
+"name": "game/data/640.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 24,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 24,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -46251,6 +47318,86 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/aim_scan.c"
+}
+},
+{
+"name": "gamevs/alternate_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1896,
+"matched_code": 1896,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1896,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "processAlternateFlightControl",
+"size": 1896,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147689956
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/alternate_control.c"
+}
+},
+{
+"name": "gamevs/alternate_speed",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 500,
+"matched_code": 500,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 500,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateAlternateSpeed",
+"size": 500,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147687628
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/alternate_speed.c"
 }
 },
 {
@@ -47124,6 +48271,46 @@
 }
 },
 {
+"name": "gamevs/effect_layout",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 268,
+"matched_code": 268,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 268,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "loadSelectionLayout",
+"size": 268,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147634248
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/effect_layout.c"
+}
+},
+{
 "name": "gamevs/ending_input",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -47201,6 +48388,46 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/fade_mix.c"
+}
+},
+{
+"name": "gamevs/finish_flight",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 320,
+"matched_code": 320,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 320,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "finishPlayerFlight",
+"size": 320,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147678560
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/finish_flight.c"
 }
 },
 {
@@ -49542,6 +50769,46 @@
 }
 },
 {
+"name": "gamevs/round_tiles",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 252,
+"matched_code": 252,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 252,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawRoundTiles",
+"size": 252,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147644380
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/round_tiles.c"
+}
+},
+{
 "name": "gamevs/sample_height",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -49619,6 +50886,86 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/select_screen.c"
+}
+},
+{
+"name": "gamevs/selection_change",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 148,
+"matched_code": 148,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 148,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "updateSelectionChange",
+"size": 148,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147634804
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/selection_change.c"
+}
+},
+{
+"name": "gamevs/selection_hex",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 216,
+"matched_code": 216,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 216,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawSelectionDebug",
+"size": 216,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147634588
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/selection_hex.c"
 }
 },
 {
@@ -50291,6 +51638,46 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/update_shadow.c"
+}
+},
+{
+"name": "gamevs/versus_effects",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 356,
+"matched_code": 356,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 356,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initVersusEffects",
+"size": 356,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147646652
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/versus_effects.c"
 }
 },
 {
@@ -61765,13 +63152,13 @@
 "name": "gamevs/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 103888,
+"total_code": 99932,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 323,
+"total_functions": 315,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -61808,31 +63195,7 @@
 }
 },
 {
-"name": "func_80024C48",
-"size": 268,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147634248
-}
-},
-{
-"name": "func_80024D9C",
-"size": 216,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147634588
-}
-},
-{
-"name": "func_80024E74",
-"size": 148,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147634804
-}
-},
-{
-"name": "func_80024F08",
+"name": "animateSelectionChange",
 "size": 596,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -61909,22 +63272,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147642828
-}
-},
-{
-"name": "func_800273DC",
-"size": 252,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147644380
-}
-},
-{
-"name": "func_80027CBC",
-"size": 356,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147646652
 }
 },
 {
@@ -62112,35 +63459,11 @@
 }
 },
 {
-"name": "finishPlayerFlight",
-"size": 320,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147678560
-}
-},
-{
-"name": "func_80031CCC",
-"size": 500,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147687628
-}
-},
-{
 "name": "func_80031EC0",
 "size": 668,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147688128
-}
-},
-{
-"name": "processAlternateFlightControl",
-"size": 1896,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147689956
 }
 },
 {
@@ -62384,7 +63707,7 @@
 }
 },
 {
-"name": "func_8003F7E8",
+"name": "projectFlightPoint",
 "size": 36,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -78770,6 +80093,52 @@
 }
 },
 {
+"name": "missel/map_base",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1492,
+"matched_code": 1492,
+"matched_code_percent": 100.0,
+"total_data": 28,
+"matched_data": 28,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1492,
+"complete_code_percent": 100.0,
+"complete_data": 28,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 28,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_80030344",
+"size": 1492,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147681092
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_base.c"
+}
+},
+{
 "name": "missel/map_callbacks",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -78856,6 +80225,126 @@
 }
 },
 {
+"name": "missel/map_control",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1488,
+"matched_code": 1488,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1488,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002F63C",
+"size": 1488,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147677756
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_control.c"
+}
+},
+{
+"name": "missel/map_flight",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1356,
+"matched_code": 1356,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1356,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_80030998",
+"size": 1356,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147682712
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_flight.c"
+}
+},
+{
+"name": "missel/map_focus",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 672,
+"matched_code": 672,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 672,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002EFA8",
+"size": 672,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147676072
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_focus.c"
+}
+},
+{
 "name": "missel/map_icons",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -78918,6 +80407,52 @@
 }
 },
 {
+"name": "missel/map_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1616,
+"matched_code": 1616,
+"matched_code_percent": 100.0,
+"total_data": 20,
+"matched_data": 20,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1616,
+"complete_code_percent": 100.0,
+"complete_data": 20,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 20,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_8003102C",
+"size": 1616,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684396
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_init.c"
+}
+},
+{
 "name": "missel/map_labels",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -78963,6 +80498,126 @@
 "missel"
 ],
 "source_path": "src/missel/map_labels.c"
+}
+},
+{
+"name": "missel/map_links",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 484,
+"matched_code": 484,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 484,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002FE3C",
+"size": 484,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147679804
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_links.c"
+}
+},
+{
+"name": "missel/map_menu",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 832,
+"matched_code": 832,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 832,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002E4CC",
+"size": 832,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147673292
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_menu.c"
+}
+},
+{
+"name": "missel/map_panel",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 932,
+"matched_code": 932,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 932,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002EC04",
+"size": 932,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147675140
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_panel.c"
 }
 },
 {
@@ -79046,6 +80701,92 @@
 }
 },
 {
+"name": "missel/map_pulse",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 240,
+"matched_code": 240,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 240,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8002E3DC",
+"size": 240,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147673052
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_pulse.c"
+}
+},
+{
+"name": "missel/map_reward",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 452,
+"matched_code": 452,
+"matched_code_percent": 100.0,
+"total_data": 20,
+"matched_data": 20,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 452,
+"complete_code_percent": 100.0,
+"complete_data": 20,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 20,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_8002EA40",
+"size": 452,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147674688
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_reward.c"
+}
+},
+{
 "name": "missel/map_routes",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -79083,6 +80824,52 @@
 "missel"
 ],
 "source_path": "src/missel/map_routes.c"
+}
+},
+{
+"name": "missel/map_sites",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 560,
+"matched_code": 560,
+"matched_code_percent": 100.0,
+"total_data": 32,
+"matched_data": 32,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 560,
+"complete_code_percent": 100.0,
+"complete_data": 32,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 32,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_8002FC0C",
+"size": 560,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147679244
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_sites.c"
 }
 },
 {
@@ -79129,6 +80916,46 @@
 "missel"
 ],
 "source_path": "src/missel/map_step.c"
+}
+},
+{
+"name": "missel/map_steps",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 184,
+"matched_code": 184,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 184,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "fillMapSteps",
+"size": 184,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147668616
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/map_steps.c"
 }
 },
 {
@@ -93993,13 +95820,13 @@
 "name": "missel/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 86632,
+"total_code": 76324,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 309,
+"total_functions": 297,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -94076,14 +95903,6 @@
 }
 },
 {
-"name": "func_8002D288",
-"size": 184,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147668616
-}
-},
-{
 "name": "func_8002D340",
 "size": 480,
 "fuzzy_match_percent": 0.0,
@@ -94113,94 +95932,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147671876
-}
-},
-{
-"name": "func_8002E3DC",
-"size": 240,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147673052
-}
-},
-{
-"name": "func_8002E4CC",
-"size": 832,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147673292
-}
-},
-{
-"name": "func_8002EA40",
-"size": 452,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147674688
-}
-},
-{
-"name": "func_8002EC04",
-"size": 932,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147675140
-}
-},
-{
-"name": "func_8002EFA8",
-"size": 672,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147676072
-}
-},
-{
-"name": "func_8002F63C",
-"size": 1488,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147677756
-}
-},
-{
-"name": "func_8002FC0C",
-"size": 560,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147679244
-}
-},
-{
-"name": "func_8002FE3C",
-"size": 484,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147679804
-}
-},
-{
-"name": "func_80030344",
-"size": 1492,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147681092
-}
-},
-{
-"name": "func_80030998",
-"size": 1356,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147682712
-}
-},
-{
-"name": "func_8003102C",
-"size": 1616,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684396
 }
 },
 {
@@ -96981,7 +98712,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 204,
+"total_data": 148,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -96997,7 +98728,7 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 204,
+"size": 148,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -97086,13 +98817,13 @@
 }
 },
 {
-"name": "missel/data/360.rodata",
+"name": "missel/data/324.rodata",
 "measures": {
 "fuzzy_match_percent": 100.0,
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 56,
+"total_data": 4,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -97108,7 +98839,81 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 56,
+"size": 4,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"auto_generated": true
+}
+},
+{
+"name": "missel/data/37C.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 4,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 4,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"auto_generated": true
+}
+},
+{
+"name": "missel/data/394.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 4,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 4,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -113595,21 +115400,21 @@
 "name": "game",
 "measures": {
 "total_code": 378148,
-"matched_code": 219108,
+"matched_code": 233448,
 "total_data": 502360,
-"matched_data": 6176,
+"matched_data": 6268,
 "total_functions": 1105,
-"matched_functions": 723,
-"complete_code": 219108,
-"complete_data": 6176,
-"total_units": 439,
-"complete_units": 419,
-"fuzzy_match_percent": 57.942392925521226,
-"matched_code_percent": 57.942392925521226,
-"matched_data_percent": 1.229397245003583,
-"matched_functions_percent": 65.42986425339366,
-"complete_code_percent": 57.942392925521226,
-"complete_data_percent": 1.229397245003583
+"matched_functions": 755,
+"complete_code": 233448,
+"complete_data": 6268,
+"total_units": 472,
+"complete_units": 451,
+"fuzzy_match_percent": 61.734558955752775,
+"matched_code_percent": 61.734558955752775,
+"matched_data_percent": 1.2477108050003982,
+"matched_functions_percent": 68.32579185520362,
+"complete_code_percent": 61.734558955752775,
+"complete_data_percent": 1.2477108050003982
 }
 },
 {
@@ -113617,20 +115422,20 @@
 "name": "gamevs",
 "measures": {
 "total_code": 286396,
-"matched_code": 182508,
+"matched_code": 186464,
 "total_data": 516608,
 "matched_data": 5896,
 "total_functions": 930,
-"matched_functions": 607,
-"complete_code": 182508,
+"matched_functions": 615,
+"complete_code": 186464,
 "complete_data": 5896,
-"total_units": 349,
-"complete_units": 334,
-"fuzzy_match_percent": 63.72575035964189,
-"matched_code_percent": 63.72575035964189,
+"total_units": 357,
+"complete_units": 342,
+"fuzzy_match_percent": 65.10705456780123,
+"matched_code_percent": 65.10705456780123,
 "matched_data_percent": 1.141290882061447,
-"matched_functions_percent": 65.26881720430107,
-"complete_code_percent": 63.72575035964189,
+"matched_functions_percent": 66.12903225806451,
+"complete_code_percent": 65.10705456780123,
 "complete_data_percent": 1.141290882061447
 }
 },
@@ -113661,21 +115466,21 @@
 "name": "missel",
 "measures": {
 "total_code": 295508,
-"matched_code": 208876,
+"matched_code": 219184,
 "total_data": 401904,
-"matched_data": 6236,
+"matched_data": 6336,
 "total_functions": 1077,
-"matched_functions": 768,
-"complete_code": 208876,
-"complete_data": 6236,
-"total_units": 359,
-"complete_units": 333,
-"fuzzy_match_percent": 70.68370399447731,
-"matched_code_percent": 70.68370399447731,
-"matched_data_percent": 1.551614315856523,
-"matched_functions_percent": 71.3091922005571,
-"complete_code_percent": 70.68370399447731,
-"complete_data_percent": 1.551614315856523
+"matched_functions": 780,
+"complete_code": 219184,
+"complete_data": 6336,
+"total_units": 373,
+"complete_units": 345,
+"fuzzy_match_percent": 74.17193443155516,
+"matched_code_percent": 74.17193443155516,
+"matched_data_percent": 1.576495879613042,
+"matched_functions_percent": 72.42339832869081,
+"complete_code_percent": 74.17193443155516,
+"complete_data_percent": 1.576495879613042
 }
 },
 {

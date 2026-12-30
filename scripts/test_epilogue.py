@@ -18,6 +18,16 @@ class EpilogueTest(unittest.TestCase):
         result = prepare(prefix + self.store + self.load + self.tail)
         self.assertTrue(result.startswith(prefix + self.load + self.store))
 
+    def test_global_store_after_empty_constraint(self):
+        prefix = "\tla\t$3,gHud+8\n #APP\n #NO_APP\n\tli\t$5,9\n"
+        result = prepare(prefix + self.store + self.load + self.tail)
+        self.assertTrue(result.startswith(prefix + self.load + self.store))
+
+    def test_nonempty_assembly_leaves_store_in_place(self):
+        prefix = "\tla\t$3,gHud\n #APP\n\tmove\t$3,$sp\n #NO_APP\n"
+        result = prepare(prefix + self.store + self.load + self.tail)
+        self.assertTrue(result.startswith(prefix + self.store + self.load))
+
     def test_unknown_base_and_clobber(self):
         for prefix in ("", "\tla\t$3,gHud\n\tli\t$3,9\n", "\tla\t$4,gHud\n"):
             result = prepare(prefix + self.store + self.load + self.tail)

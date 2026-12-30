@@ -7,11 +7,11 @@ extern void countInitialTargets(void);
 extern void updateMissionFrame(void);
 extern void presentMissionFrame(void);
 extern void drawPauseFrame(void);
-extern void func_80025D60(void);
+extern void drawTrailWarning(void);
 extern void runWarningLoop(void);
-extern void func_8002627C(void);
+extern void runEndingLoop(void);
 extern void func_80026368(void);
-extern void func_8002647C(void);
+extern void runEndingFade(void);
 extern s32 func_800272D8(void);
 extern s32 func_800274C4(void);
 extern void muteFlight(void);
@@ -27,7 +27,7 @@ extern void func_8002E8E4(void);
 extern void func_8002F510(void);
 extern void func_80032320(void *);
 extern void func_800390C0(void);
-extern void func_80051CC0(void);
+extern void initFlightHud(void);
 extern void initGlyphQueue(void);
 extern void initHudSprites(void);
 extern void initTextBuffers(void);
@@ -91,7 +91,7 @@ s32 runMission(void) {
     func_80032320(&gPlayerFlights);
     func_80028444();
     func_8002995C();
-    func_80051CC0();
+    initFlightHud();
     func_8002F510();
     countInitialTargets();
     initTextBuffers();
@@ -112,7 +112,7 @@ s32 runMission(void) {
         }
         if (gPauseTime == 0) {
             updateMissionFrame();
-            func_80025D60();
+            drawTrailWarning();
             presentMissionFrame();
             gMissionField138 += 1;
         } else {
@@ -162,9 +162,9 @@ s32 runMission(void) {
         break;
     case 2:
         if (gCampaignStage != 0x13) {
-            func_8002627C();
+            runEndingLoop();
         } else {
-            func_8002647C();
+            runEndingFade();
         }
         gMissionField13C += D_8009F344;
         break;

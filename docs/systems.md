@@ -355,3 +355,11 @@ maneuvers. GAMEVS speed and altitude panels read fields at offsets
 Seven programs share the fixed-address SPU allocator. It accounts for
 the reserved reverb area, splits free blocks and merges adjacent free
 ranges. MISSEL and TITTLE also share sequence allocation and setup.
+
+The GAME ending loop changes the view at step 20 and exits at step 51.
+Stage 19 uses a separate loop that begins fading at step 51. GAMEVS
+animates the first player whose choice differs
+from the previous pair. Its selection layout copies 33 records into the
+64-entry effect pool. Both programs update engine and wind voices at the
+end of the flight update. These routines depend on GCC 2.6.3 argument
+evaluation order.

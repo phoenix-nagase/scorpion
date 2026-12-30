@@ -187,7 +187,10 @@ For the GAME and GAMEVS objects listed in `EPILOGUE_UNITS`, Make runs
 `scripts/epilogue.py` between cc1 and maspsx. This reproduces assembler
 scheduling of a short stack restore into the return delay slot. At the
 end of a direct global initializer, a store independent of the stack
-can also fill the delay after the return address load. Run
+can also fill the delay after the return address load. HUD initializers
+may put an empty GCC register constraint after loading the base address.
+The pass accepts the empty marker pair and rejects intervening instructions
+inside the markers. Run
 `python3 scripts/test_epilogue.py` for the accepted and excluded forms.
 Stagecoach trycc does not apply this filter. Check the linked program
 when a probe differs only at the return.
