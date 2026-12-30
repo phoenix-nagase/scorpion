@@ -67,5 +67,21 @@ class SlotTest(unittest.TestCase):
                 self.assertEqual(prepare(case), case)
 
 
+    def test_bounds(self):
+        branch = "\tbne\t$2,$0,$L8\n"
+        skip = ("\t.set\tnoreorder\n\t.set\tnomacro\n\tj\t$L9\n"
+                "\tli\t$16,0x00000002\n\t.set\tmacro\n\t.set\treorder\n\n$L8:\n")
+        check = "\tslt\t$2,$5,512\n"
+        join = ("\txori\t$16,$2,0x0001\n$L9:\n\t.set\tnoreorder\n"
+                "\t.set\tnomacro\n\tbeq\t$18,$0,$L10\n\tsll\t$2,$16,2\n")
+        text = branch + skip + check + join
+        self.assertEqual(prepare(text), "\t.set\tnoreorder\n" + branch + check +
+                         "\t.set\treorder\n" + skip + join)
+        for case in (text + "\tj\t$L8\n", text.replace("$18", "$2"),
+                     text.replace("sll\t$2", "sll\t$3"), text.replace("512", "123456"),
+                     text.replace("$16,2", "$2,2"), "\t.set\tnoreorder\n" + text):
+            self.assertEqual(prepare(case), case)
+
+
 if __name__ == '__main__':
     unittest.main()

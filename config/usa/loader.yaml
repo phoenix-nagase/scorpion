@@ -124,7 +124,7 @@ segments:
       - [0xD39C, c, shared/gpu_defaults]
       - [0xD468, c, shared/fixed_atan2]
       - [0xD5F0, c, shared/gte_matrix]
-      - [0xDDFC, asm, after_gte_matrix]
+      - [0xDDFC, c, shared/gte_long]
       - [0xDF5C, c, shared/gte_apply]
       - [0xDFB0, c, shared/gte_scale]
       - [0xE1F8, c, shared/gte_set]

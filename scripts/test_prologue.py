@@ -30,6 +30,24 @@ class PrologueTest(unittest.TestCase):
             changed = source.replace(old, new)
             self.assertEqual(prepare(changed), changed)
 
+    def test_indexed_global(self):
+        head = self.head.replace("\tlw\t$2,flag\n", "")
+        setup = ("\tsll\t$2,$4,3\n\tsubu\t$2,$2,$4\n\tsll\t$3,$2,2\n"
+                 "\tla\t$2,table\n\taddu\t$17,$3,$2\n\tlw\t$3,flag\n")
+        tail = "\tsw\t$0,16($17)\n"
+        source = head + self.ra + self.save1 + self.save0 + setup + tail
+        expected = head + self.save1 + setup + self.ra + self.save0 + tail
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("20(", "24("), ("20(", "18("), ("20(", "12("),
+                         ("20(", "32("), ("32\n", "32768\n"), ("32\n", "31\n"),
+                         ("$16,", "$17,"), ("$17,$3", "$18,$3"), ("$2,$4,3", "$2,$17,3"),
+                         ("$3,flag", "$3,16($sp)"), ("$3,flag", "$16,flag"),
+                         ("subu", "sub"), (setup, "$L9:\n" + setup)):
+            with self.subTest(replacement=new):
+                changed = source.replace(old, new)
+                self.assertEqual(prepare(changed), changed)
+
     def test_flag_comparison(self):
         setup = " #APP\n #NO_APP\n\tli\t$3,0x00000001\t# 1\n"
         for op in ("beq", "bne"):

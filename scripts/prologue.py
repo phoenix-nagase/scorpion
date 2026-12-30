@@ -126,7 +126,42 @@ def schedule_flag_test(match):
             "\t.set\tnoreorder\n" + match['branch'] + match['slot'] + "\t.set\treorder\n")
 
 
+# A scaled argument can index a global table before the remaining saves.
+# The address calculation uses caller-saved temps and writes just one
+# saved register. A direct global load cannot alias a private save slot.
+INDEXED_GLOBAL = re.compile(
+    r"(?m)^(?P<head>\t\.fmask\t0x00000000,0\n"
+    rf"\tsubu\t\$sp,\$sp,(?P<size>{OFFSET})\n)"
+    rf"(?P<saves>(?:{SAVE}){{2,9}})"
+    r"(?P<setup>\tsll\t\$2,\$[4-7],[1-9]\n"
+    r"(?:\tsubu\t\$[23],\$[23],\$[2-7]\n|\tsll\t\$[23],\$[23],[1-9]\n){1,8}"
+    r"\tla\t\$2,[A-Za-z_]\w*\n"
+    r"\taddu\t\$(?P<dest>1[6-9]|2[0-3]),\$3,\$2\n"
+    r"\tlw\t\$3,[A-Za-z_]\w*\n)"
+    r"(?=\tsw\t\$0,[0-9]+\(\$(?P=dest)\)\n)"
+)
+
+
+def schedule_indexed_global(match):
+    size = int(match['size'])
+    if size > 32767 or size % 8:
+        return match[0]
+    saves, slots = {}, set()
+    for line in match['saves'].splitlines(True):
+        reg, offset = re.findall(r'\d+', line)
+        slot = int(offset)
+        if slot % 4 or not 16 <= slot < size or reg in saves or slot in slots:
+            return match[0]
+        saves[reg] = line
+        slots.add(slot)
+    if match['dest'] not in saves:
+        return match[0]
+    first = saves.pop(match['dest'])
+    return match['head'] + first + match['setup'] + ''.join(saves.values())
+
+
 def prepare(text):
+    text = INDEXED_GLOBAL.sub(schedule_indexed_global, text)
     text = FLAG_TEST.sub(schedule_flag_test, text)
     text = REMAINDER.sub(schedule_remainder, text)
 

@@ -2,7 +2,7 @@
 
 int gSelectionFrames, gSelectionTimeCount;
 extern int gSelectionTimes[];
-extern void gsSwapBuffers(void), stopSoundCounter(int), func_8004BD9C(void *), gsDrawOT(SelectionOT *);
+extern void gsSwapBuffers(void), stopSoundCounter(int), gsSetViewClip(void *), gsDrawOT(SelectionOT *);
 extern int readSoundCounter(int);
 
 void flipSelectionBuffers(void) {
@@ -12,7 +12,7 @@ void flipSelectionBuffers(void) {
 }
 
 void drawSelectionTable(void *offset, SelectionOT *ot) {
-    func_8004BD9C(offset);
+    gsSetViewClip(offset);
     gsDrawOT(ot);
 }
 

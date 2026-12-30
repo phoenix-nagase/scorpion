@@ -206,6 +206,7 @@ gteMultiplyInPlace = 0x80030B58; // type:func
 gteMultiplyToRotation = 0x80030C40; // type:func
 gteRotateLong = 0x80030D50; // type:func
 gteRotateShort = 0x80030DA0; // type:func
+gsRotateVector = 0x80030DFC; // type:func
 gteApplyRotation = 0x80030F5C; // type:func
 TransMatrix = 0x80030F8C; // type:func
 gteScaleColumns = 0x80030FB0; // type:func

@@ -63,7 +63,51 @@ def separate_exit(text):
     return PAIR.sub(r"\1\tbgtz\t\4,\3\n\tbeq\t$0,$0,\5\n", text)
 
 
+# A taken branch has already calculated the high half in its delay slot.
+# Skip the repeated shift for this edge alone, preserving other entries.
+SHIFT = re.compile(
+    r"(?m)^(\tbgez\t(\$\d+),)(\$L\d+)\n"
+    r"(\tsra\t\$\d+,\2,15\n)((?:[^\n]*\n){1,26}\3:\n #APP\n #NO_APP\n)\4"
+)
+
+
+def shorten(text):
+    def redirect(m):
+        new = m[3] + '_shifted'
+        if new in text:
+            return m[0]
+        return m[1] + new + '\n' + m[4] + m[5] + m[4] + new + ':\n'
+
+    text = SHIFT.sub(redirect, text)
+    return re.sub(r"(?m)^\tj\t(\$L\d+)\n(?=\tsubu\t(\$\d+),\$0,\2\n"
+                  r"(?:[^\n]*\n){1,10}\1:\n)", r"\tbeq\t$0,$0,\1\n", text)
+
+
+# The next plane comparison may run in a branch delay slot. All exits
+# share a target, and the assembler temporary is dead there.
+PLANE = re.compile(
+    r"(?m)^(?P<group>(?:\tsltu?\t\$1,\$\d+,\$\d+\n #APP\n #NO_APP\n"
+    r"\tbeq\t\$1,\$0,\$L\d+\n){3,4})(?=\tmove\t\$2,\$4\n)"
+)
+
+
+def schedule_plane(match):
+    lines = [line for line in match[0].splitlines(True) if line.startswith("\t")]
+    dest = lines[1].split(",")[-1]
+    if any(branch != lines[1] for branch in lines[3::2]):
+        return match[0]
+    if dest.rstrip() + ":\n" not in match.string[match.end():]:
+        return match[0]
+    return ("\t.set noat\n\t.set\tnoreorder\n" + "".join(lines) +
+            "\tnop\n\t.set\treorder\n\t.set at\n")
+
+
 def prepare(text):
+    text = PLANE.sub(schedule_plane, text)
+    text = re.sub(r"(?m)^(\taddu\t\$6,\$6,-1\n #APP\n #NO_APP\n)\tj\t(\$L\d+)\n"
+                  r"(?=\$L\d+:\n(?:[^\n]*\n){1,150}\2:\n)",
+                  r"\1\tbeq\t$0,$0,\2\n", text)
+    text = shorten(text)
     def fill(match):
         label = re.escape(match["target"])
         if not re.search(r"^" + label + r":\n(?: #(?:NO_)?APP\n)*\tmove\t\$2,\$[467]\n", text[match.end():], re.M):

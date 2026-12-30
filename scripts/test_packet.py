@@ -55,6 +55,30 @@ class PacketSchedule(unittest.TestCase):
         other = source.replace("$L3:", "$L5:")
         self.assertEqual(prepare(other), other)
 
+    def test_repeated_shift(self):
+        shift = "\tsra\t$11,$8,15\n"
+        source = "\tbgez\t$8,$L2\n" + shift + "\tnop\n$L2:\n #APP\n #NO_APP\n" + shift
+        result = prepare(source)
+        self.assertIn("$8,$L2_shifted\n", result)
+        self.assertTrue(result.endswith(shift + "$L2_shifted:\n"))
+        self.assertEqual(prepare(result), result)
+        other = source[:-len(shift)] + shift.replace("$11", "$12")
+        self.assertEqual(prepare(other), other)
+        jump = "\tj\t$L5\n\tsubu\t$9,$0,$9\n\tnop\n$L5:\n"
+        self.assertEqual(prepare(jump), jump.replace("j\t", "beq\t$0,$0,"))
+
+    def test_subdivision(self):
+        block = "\tslt\t$1,$12,$24\n #APP\n #NO_APP\n\tbeq\t$1,$0,$L3\n"
+        source = block * 3 + "\tmove\t$2,$4\n$L3:\n"
+        result = prepare(source)
+        self.assertEqual(result.count("\tbeq\t"), 3)
+        self.assertEqual(result.count("\tnop\n"), 1)
+        self.assertEqual(prepare(result), result)
+        for other in (source.replace("$L3", "$L4", 1), source.replace("$L3:", "$L4:")):
+            self.assertEqual(prepare(other), other)
+        source = "\taddu\t$6,$6,-1\n #APP\n #NO_APP\n\tj\t$L9\n$L8:\n\tnop\n$L9:\n"
+        self.assertEqual(prepare(source), source.replace("j\t", "beq\t$0,$0,"))
+
     def test_leaf(self):
         source = "\tj\t$L3\n$L2:\n\tmove\t$2,$0\n$L3:\n\tj\t$31\n\t.end\tleaf\n"
         self.assertEqual(prepare(source), source.replace("j\t$L3", "j\t$31"))

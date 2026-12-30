@@ -2,7 +2,7 @@
 
 extern void DrawSync(int);
 extern void VSync(int);
-extern void setMissionClip(s16 *);
+extern void gsSetViewClip(s16 *);
 extern void gsDrawOT(void *);
 extern void gsSwapBuffers(void);
 extern void readFlightControls(void);
@@ -51,7 +51,7 @@ block_5:
             var_v0 = 0xF0;
         }
         bounds[3] = var_v0;
-        setMissionClip(&bounds[0]);
+        gsSetViewClip(&bounds[0]);
     }
     gsDrawOT((gTextTableIndex * 0x14) + &D_8009F240);
     gsDrawOT((gTextTableIndex * 0x14) + &gTextOrderTables);

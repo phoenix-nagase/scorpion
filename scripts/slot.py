@@ -47,7 +47,34 @@ def schedule_frame(m):
     return m['head'] + m['load'] + m['push']
 
 
+# Move a second bounds check into the first branch's slot. On the
+# fall-through path a direct jump skips the check. At the merge, both
+# the branch and its delay instruction are independent of the old $2,
+# and that delay instruction unconditionally replaces $2.
+OTHER = r"\$(?:[3-9]|1[0-9]|2[0-5])"
+BOUNDS = re.compile(
+    r"(?m)^(?P<branch>\tb(?:eq|ne)\t\$2,\$0,(?P<target>\$L\d+)\n)"
+    r"(?P<skip>\t\.set\tnoreorder\n\t\.set\tnomacro\n\tj\t(?P<join>\$L\d+)\n"
+    rf"\tli\t{OTHER},(?:0x0000[0-9a-fA-F]{{4}}|-\d{{1,4}})[ \t]*(?:#[^\n]*)?\n"
+    r"\t\.set\tmacro\n\t\.set\treorder\n\n(?P=target):\n)"
+    rf"(?P<check>\tslt\t\$2,{OTHER},\d{{1,4}}\n)"
+    r"(?=(?:[^:\n]+\n){1,8}(?P=join):\n(?: #APP\n #NO_APP\n)?"
+    r"\t\.set\tnoreorder\n\t\.set\tnomacro\n"
+    rf"\t(?:b(?:eq|ne)\t{OTHER},\$0,|b(?:gez|gtz|lez|ltz)\t{OTHER},)\$L\d+\n"
+    rf"\t(?:sll\t\$2,{OTHER},\d+|li\t\$2,0x0000[0-9a-fA-F]{{4}}[ \t]*(?:#[^\n]*)?)\n)"
+)
+
+
+def schedule_bounds(m):
+    refs = re.findall(re.escape(m['target']) + r'(?!\w)', m.string)
+    before = m.string[:m.start()]
+    if len(refs) != 2 or before.rfind('\t.set\tnoreorder') > before.rfind('\t.set\treorder'):
+        return m[0]
+    return "\t.set\tnoreorder\n" + m['branch'] + m['check'] + "\t.set\treorder\n" + m['skip']
+
+
 def prepare(text):
+    text = BOUNDS.sub(schedule_bounds, text)
     text = TAIL.sub(schedule_frame, ENTRY.sub(schedule_frame, text))
     for m in reversed(list(BRANCH.finditer(text))):
         reg, target = m['reg'], m['target']
