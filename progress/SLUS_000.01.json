@@ -1,21 +1,21 @@
 {
 "measures": {
-"total_code": 1533832,
-"matched_code": 1189428,
+"total_code": 1533856,
+"matched_code": 1220768,
 "total_data": 3450267,
-"matched_data": 59435,
-"total_functions": 5649,
-"matched_functions": 4580,
-"complete_code": 1189428,
-"complete_data": 59435,
-"total_units": 2262,
-"complete_units": 2139,
-"fuzzy_match_percent": 77.54617194060367,
-"matched_code_percent": 77.54617194060367,
-"matched_data_percent": 1.7226203073559234,
-"matched_functions_percent": 81.0762966896796,
-"complete_code_percent": 77.54617194060367,
-"complete_data_percent": 1.7226203073559234
+"matched_data": 59563,
+"total_functions": 5655,
+"matched_functions": 4685,
+"complete_code": 1220768,
+"complete_data": 59563,
+"total_units": 2322,
+"complete_units": 2196,
+"fuzzy_match_percent": 79.58817516116245,
+"matched_code_percent": 79.58817516116245,
+"matched_data_percent": 1.7263301651727243,
+"matched_functions_percent": 82.84703801945182,
+"complete_code_percent": 79.58817516116245,
+"complete_data_percent": 1.7263301651727243
 },
 "units": [
 {
@@ -7777,6 +7777,134 @@
 }
 },
 {
+"name": "loader/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684188
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684236
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "loader/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686344
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686424
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686504
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686640
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686776
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686868
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "loader/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -8014,6 +8142,94 @@
 "loader"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "loader/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147686240
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "loader/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147687932
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147688052
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -8502,6 +8718,54 @@
 "loader"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "loader/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684272
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684564
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "loader",
+"progress_categories": [
+"loader"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -13902,13 +14166,13 @@
 "name": "loader/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 12616,
+"total_code": 11016,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 79,
+"total_functions": 67,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -14065,38 +14329,6 @@
 }
 },
 {
-"name": "func_80030F5C",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684188
-}
-},
-{
-"name": "func_80030F8C",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684236
-}
-},
-{
-"name": "func_80030FB0",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684272
-}
-},
-{
-"name": "func_800310D4",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684564
-}
-},
-{
 "name": "func_800312A8",
 "size": 160,
 "fuzzy_match_percent": 0.0,
@@ -14110,62 +14342,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147685192
-}
-},
-{
-"name": "InitGeom",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686240
-}
-},
-{
-"name": "func_800317C8",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686344
-}
-},
-{
-"name": "func_80031818",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686424
-}
-},
-{
-"name": "func_80031868",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686504
-}
-},
-{
-"name": "func_800318F0",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686640
-}
-},
-{
-"name": "func_80031978",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686776
-}
-},
-{
-"name": "func_800319D4",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147686868
 }
 },
 {
@@ -14217,19 +14393,11 @@
 }
 },
 {
-"name": "func_80031DFC",
-"size": 120,
+"name": "func_80031EBC",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147687932
-}
-},
-{
-"name": "func_80031E74",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147688052
+"virtual_address": 2147688124
 }
 },
 {
@@ -23551,6 +23719,46 @@
 }
 },
 {
+"name": "game/aim_orbit",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 328,
+"matched_code": 328,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 328,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "aimOrbitPilot",
+"size": 328,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147756600
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/aim_orbit.c"
+}
+},
+{
 "name": "game/aim_ring",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -24391,6 +24599,52 @@
 }
 },
 {
+"name": "game/check_terrain",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 692,
+"matched_code": 692,
+"matched_code_percent": 100.0,
+"total_data": 16,
+"matched_data": 16,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 692,
+"complete_code_percent": 100.0,
+"complete_data": 16,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 16,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "checkFlightTerrain",
+"size": 692,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147678172
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/check_terrain.c"
+}
+},
+{
 "name": "game/choose_action",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -24756,6 +25010,46 @@
 "game"
 ],
 "source_path": "src/game/crash_motion.c"
+}
+},
+{
+"name": "game/crash_pilot",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 520,
+"matched_code": 520,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 520,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "crashMissionPilot",
+"size": 520,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147725708
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/crash_pilot.c"
 }
 },
 {
@@ -25239,6 +25533,46 @@
 }
 },
 {
+"name": "game/debug_steering",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 848,
+"matched_code": 848,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 848,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "steerDebugFlight",
+"size": 848,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147702764
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/debug_steering.c"
+}
+},
+{
 "name": "game/debug_text",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -25458,6 +25792,46 @@
 "game"
 ],
 "source_path": "src/game/draw_hex.c"
+}
+},
+{
+"name": "game/draw_player_model",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 792,
+"matched_code": 792,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 792,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "drawPlayerModel",
+"size": 792,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147665372
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/draw_player_model.c"
 }
 },
 {
@@ -26544,6 +26918,46 @@
 "game"
 ],
 "source_path": "src/game/flight_hud.c"
+}
+},
+{
+"name": "game/flight_input",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1580,
+"matched_code": 1580,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1580,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "readPlayerFlightInput",
+"size": 1580,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147685372
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/flight_input.c"
 }
 },
 {
@@ -27733,6 +28147,92 @@
 }
 },
 {
+"name": "game/init_flight_pads",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 168,
+"matched_code": 168,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 168,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initFlightPads",
+"size": 168,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147687240
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_flight_pads.c"
+}
+},
+{
+"name": "game/init_flight_resources",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 556,
+"matched_code": 556,
+"matched_code_percent": 100.0,
+"total_data": 20,
+"matched_data": 20,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 556,
+"complete_code_percent": 100.0,
+"complete_data": 20,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 20,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "initFlightResources",
+"size": 556,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147682672
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/init_flight_resources.c"
+}
+},
+{
 "name": "game/init_grid",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -28835,6 +29335,46 @@
 }
 },
 {
+"name": "game/missile_hit",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1276,
+"matched_code": 1276,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1276,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "checkMissileHit",
+"size": 1276,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147759236
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/missile_hit.c"
+}
+},
+{
 "name": "game/mission_actions",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -29565,6 +30105,46 @@
 }
 },
 {
+"name": "game/orbit_attack",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 444,
+"matched_code": 444,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 444,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "doMissionActionEight",
+"size": 444,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147755220
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/orbit_attack.c"
+}
+},
+{
 "name": "game/order",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -29882,6 +30462,46 @@
 "game"
 ],
 "source_path": "src/game/pilot_dive.c"
+}
+},
+{
+"name": "game/pilot_limits",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 296,
+"matched_code": 296,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 296,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initPilotLimits",
+"size": 296,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147653980
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/pilot_limits.c"
 }
 },
 {
@@ -31147,6 +31767,86 @@
 }
 },
 {
+"name": "game/run_action",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 512,
+"matched_code": 512,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 512,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runPilotAction",
+"size": 512,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147729792
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/run_action.c"
+}
+},
+{
+"name": "game/run_ranged_action",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 684,
+"matched_code": 684,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 684,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "runRangedAction",
+"size": 684,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147730304
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/run_ranged_action.c"
+}
+},
+{
 "name": "game/sample_height",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -31353,6 +32053,46 @@
 }
 },
 {
+"name": "game/shot_hit",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1216,
+"matched_code": 1216,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1216,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "checkProjectileHit",
+"size": 1216,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147782424
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/shot_hit.c"
+}
+},
+{
 "name": "game/side_flight",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -31553,6 +32293,46 @@
 }
 },
 {
+"name": "game/spin_crash",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 564,
+"matched_code": 564,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 564,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "spinCrashPilot",
+"size": 564,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147754136
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/spin_crash.c"
+}
+},
+{
 "name": "game/spin_down",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -31590,6 +32370,52 @@
 "game"
 ],
 "source_path": "src/game/spin_down.c"
+}
+},
+{
+"name": "game/stage_palettes",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 896,
+"matched_code": 896,
+"matched_code_percent": 100.0,
+"total_data": 64,
+"matched_data": 64,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 896,
+"complete_code_percent": 100.0,
+"complete_data": 64,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 64,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "updateStagePalettes",
+"size": 896,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147681288
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/stage_palettes.c"
 }
 },
 {
@@ -33079,6 +33905,46 @@
 }
 },
 {
+"name": "game/view_angles",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 288,
+"matched_code": 288,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 288,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "getViewAngles",
+"size": 288,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147659428
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/view_angles.c"
+}
+},
+{
 "name": "game/view_sound",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -33372,6 +34238,46 @@
 "game"
 ],
 "source_path": "src/game/warning_tiles.c"
+}
+},
+{
+"name": "game/weave_pilot",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 520,
+"matched_code": 520,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 520,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "weavePilot",
+"size": 520,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147754700
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/game/weave_pilot.c"
 }
 },
 {
@@ -39473,6 +40379,134 @@
 }
 },
 {
+"name": "game/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147906892
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147906940
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "game/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147919976
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147920056
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147920136
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147920272
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147920408
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147920500
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "game/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -39710,6 +40744,94 @@
 "game"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "game/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147919872
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "game/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147921564
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147921684
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -40198,6 +41320,54 @@
 "game"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "game/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147906976
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147907268
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -45614,13 +46784,13 @@
 "name": "game/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 132364,
+"total_code": 118584,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 255,
+"total_functions": 225,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -45721,27 +46891,11 @@
 }
 },
 {
-"name": "func_8002995C",
-"size": 296,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147653980
-}
-},
-{
 "name": "func_80029AA8",
 "size": 5116,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147654312
-}
-},
-{
-"name": "func_8002AEA4",
-"size": 288,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147659428
 }
 },
 {
@@ -45758,14 +46912,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147662320
-}
-},
-{
-"name": "func_8002C5DC",
-"size": 792,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147665372
 }
 },
 {
@@ -45857,51 +47003,11 @@
 }
 },
 {
-"name": "checkFlightTerrain",
-"size": 692,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147678172
-}
-},
-{
 "name": "getTerrainHeight",
 "size": 128,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147678864
-}
-},
-{
-"name": "func_80030408",
-"size": 896,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147681288
-}
-},
-{
-"name": "func_80030970",
-"size": 556,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147682672
-}
-},
-{
-"name": "readPlayerFlightInput",
-"size": 1580,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147685372
-}
-},
-{
-"name": "func_80031B48",
-"size": 168,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147687240
 }
 },
 {
@@ -45918,14 +47024,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147691236
-}
-},
-{
-"name": "func_800357EC",
-"size": 848,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147702764
 }
 },
 {
@@ -46033,14 +47131,6 @@
 }
 },
 {
-"name": "func_8003B18C",
-"size": 520,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147725708
-}
-},
-{
 "name": "prepareMissionActionTwo",
 "size": 280,
 "fuzzy_match_percent": 0.0,
@@ -46062,22 +47152,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147729168
-}
-},
-{
-"name": "func_8003C180",
-"size": 512,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147729792
-}
-},
-{
-"name": "func_8003C380",
-"size": 684,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147730304
 }
 },
 {
@@ -46145,51 +47219,11 @@
 }
 },
 {
-"name": "func_80042098",
-"size": 564,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147754136
-}
-},
-{
-"name": "func_800422CC",
-"size": 520,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147754700
-}
-},
-{
-"name": "doMissionActionEight",
-"size": 444,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147755220
-}
-},
-{
-"name": "func_80042A38",
-"size": 328,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147756600
-}
-},
-{
 "name": "updateEnemyObject",
 "size": 2308,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147756928
-}
-},
-{
-"name": "checkMissileHit",
-"size": 1276,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147759236
 }
 },
 {
@@ -46246,14 +47280,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147777484
-}
-},
-{
-"name": "checkProjectileHit",
-"size": 1216,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147782424
 }
 },
 {
@@ -46361,7 +47387,7 @@
 }
 },
 {
-"name": "func_80056450",
+"name": "biosInitFlightPads",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -46377,7 +47403,7 @@
 }
 },
 {
-"name": "func_800565D0",
+"name": "biosStartFlightPads",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -46473,7 +47499,7 @@
 }
 },
 {
-"name": "func_8005EA24",
+"name": "GsSetLightMode",
 "size": 132,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -46598,38 +47624,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147906540
-}
-},
-{
-"name": "func_8006754C",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147906892
-}
-},
-{
-"name": "TransMatrix",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147906940
-}
-},
-{
-"name": "func_800675A0",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147906976
-}
-},
-{
-"name": "func_800676C4",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147907268
 }
 },
 {
@@ -47001,62 +47995,6 @@
 }
 },
 {
-"name": "gsInitGeometry",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147919872
-}
-},
-{
-"name": "func_8006A868",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147919976
-}
-},
-{
-"name": "func_8006A8B8",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147920056
-}
-},
-{
-"name": "func_8006A908",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147920136
-}
-},
-{
-"name": "func_8006A990",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147920272
-}
-},
-{
-"name": "func_8006AA18",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147920408
-}
-},
-{
-"name": "func_8006AA74",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147920500
-}
-},
-{
 "name": "gsNormalizeVector",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -47105,19 +48043,11 @@
 }
 },
 {
-"name": "func_8006AE9C",
-"size": 120,
+"name": "func_8006AF5C",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147921564
-}
-},
-{
-"name": "func_8006AF14",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147921684
+"virtual_address": 2147921756
 }
 },
 {
@@ -47948,7 +48878,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 388,
+"total_data": 268,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -47964,7 +48894,81 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 388,
+"size": 268,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"auto_generated": true
+}
+},
+{
+"name": "game/data/3B8.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 4,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 4,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "game",
+"progress_categories": [
+"game"
+],
+"auto_generated": true
+}
+},
+{
+"name": "game/data/410.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 16,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 16,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -48826,6 +49830,46 @@
 }
 },
 {
+"name": "gamevs/check_obstacles",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 560,
+"matched_code": 560,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 560,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "checkFlightObstacles",
+"size": 560,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147696052
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/check_obstacles.c"
+}
+},
+{
 "name": "gamevs/check_opponent_angle",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -49023,6 +50067,46 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/column_labels.c"
+}
+},
+{
+"name": "gamevs/compute_velocity",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 352,
+"matched_code": 352,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 352,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "computeVelocity",
+"size": 352,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147669444
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/compute_velocity.c"
 }
 },
 {
@@ -49327,6 +50411,46 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/debug_buttons.c"
+}
+},
+{
+"name": "gamevs/debug_steering",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 668,
+"matched_code": 668,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 668,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "steerDebugFlight",
+"size": 668,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147688128
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/debug_steering.c"
 }
 },
 {
@@ -50096,6 +51220,46 @@
 }
 },
 {
+"name": "gamevs/flight_input",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1884,
+"matched_code": 1884,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1884,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "readPlayerFlightInput",
+"size": 1884,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147669848
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/flight_input.c"
+}
+},
+{
 "name": "gamevs/flight_normal",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -50779,6 +51943,86 @@
 "gamevs"
 ],
 "source_path": "src/gamevs/init_flight_hud.c"
+}
+},
+{
+"name": "gamevs/init_flight_pads",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 168,
+"matched_code": 168,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 168,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initFlightPads",
+"size": 168,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147672076
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/init_flight_pads.c"
+}
+},
+{
+"name": "gamevs/init_flight_resources",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 228,
+"matched_code": 228,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 228,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "initFlightResources",
+"size": 228,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147667560
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/gamevs/init_flight_resources.c"
 }
 },
 {
@@ -59986,6 +61230,134 @@
 }
 },
 {
+"name": "gamevs/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147813696
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147813744
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "gamevs/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147826780
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147826860
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147826940
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827076
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827212
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827304
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "gamevs/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -60223,6 +61595,94 @@
 "gamevs"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "gamevs/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147826676
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "gamevs/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147828368
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147828488
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -60711,6 +62171,54 @@
 "gamevs"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "gamevs/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147813780
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147814072
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "gamevs",
+"progress_categories": [
+"gamevs"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -66127,13 +67635,13 @@
 "name": "gamevs/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 88304,
+"total_code": 82844,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 216,
+"total_functions": 198,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -66338,38 +67846,6 @@
 }
 },
 {
-"name": "func_8002CE68",
-"size": 228,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147667560
-}
-},
-{
-"name": "computeVelocity",
-"size": 352,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147669444
-}
-},
-{
-"name": "readPlayerFlightInput",
-"size": 1884,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147669848
-}
-},
-{
-"name": "func_8002E00C",
-"size": 168,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147672076
-}
-},
-{
 "name": "func_8002E8F4",
 "size": 8,
 "fuzzy_match_percent": 0.0,
@@ -66391,22 +67867,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147677140
-}
-},
-{
-"name": "func_80031EC0",
-"size": 668,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147688128
-}
-},
-{
-"name": "checkFlightObstacles",
-"size": 560,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147696052
 }
 },
 {
@@ -66554,7 +68014,7 @@
 }
 },
 {
-"name": "func_8003F834",
+"name": "biosInitFlightPads",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -66570,7 +68030,7 @@
 }
 },
 {
-"name": "func_8003F9B4",
+"name": "biosStartFlightPads",
 "size": 12,
 "fuzzy_match_percent": 0.0,
 "metadata": {
@@ -66799,38 +68259,6 @@
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147813344
-}
-},
-{
-"name": "func_80050940",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147813696
-}
-},
-{
-"name": "TransMatrix",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147813744
-}
-},
-{
-"name": "func_80050994",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147813780
-}
-},
-{
-"name": "func_80050AB8",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147814072
 }
 },
 {
@@ -67202,62 +68630,6 @@
 }
 },
 {
-"name": "gsInitGeometry",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147826676
-}
-},
-{
-"name": "func_80053C5C",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147826780
-}
-},
-{
-"name": "func_80053CAC",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147826860
-}
-},
-{
-"name": "func_80053CFC",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147826940
-}
-},
-{
-"name": "func_80053D84",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827076
-}
-},
-{
-"name": "func_80053E0C",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827212
-}
-},
-{
-"name": "func_80053E68",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827304
-}
-},
-{
 "name": "gsNormalizeVector",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -67306,19 +68678,11 @@
 }
 },
 {
-"name": "func_80054290",
-"size": 120,
+"name": "func_80054350",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147828368
-}
-},
-{
-"name": "func_80054308",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147828488
+"virtual_address": 2147828560
 }
 },
 {
@@ -72795,6 +74159,134 @@
 }
 },
 {
+"name": "stop/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147677268
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147677316
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "stop/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147683696
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147683776
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147683856
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147683992
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684128
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147684220
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "stop/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -73032,6 +74524,94 @@
 "stop"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "stop/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147683592
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "stop/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147685284
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147685404
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -73520,6 +75100,54 @@
 "stop"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "stop/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147677352
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147677644
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "stop",
+"progress_categories": [
+"stop"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -79630,13 +81258,13 @@
 "name": "stop/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 19140,
+"total_code": 17540,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 111,
+"total_functions": 99,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -79849,38 +81477,6 @@
 }
 },
 {
-"name": "func_8002F454",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147677268
-}
-},
-{
-"name": "func_8002F484",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147677316
-}
-},
-{
-"name": "func_8002F4A8",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147677352
-}
-},
-{
-"name": "func_8002F5CC",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147677644
-}
-},
-{
 "name": "gsPushMatrix",
 "size": 160,
 "fuzzy_match_percent": 0.0,
@@ -80009,62 +81605,6 @@
 }
 },
 {
-"name": "gsInitGeometry",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147683592
-}
-},
-{
-"name": "func_80030D70",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147683696
-}
-},
-{
-"name": "func_80030DC0",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147683776
-}
-},
-{
-"name": "func_80030E10",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147683856
-}
-},
-{
-"name": "func_80030E98",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147683992
-}
-},
-{
-"name": "func_80030F20",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684128
-}
-},
-{
-"name": "func_80030F7C",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147684220
-}
-},
-{
 "name": "gsNormalizeVector",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -80113,19 +81653,11 @@
 }
 },
 {
-"name": "func_800313A4",
-"size": 120,
+"name": "func_80031464",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147685284
-}
-},
-{
-"name": "func_8003141C",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147685404
+"virtual_address": 2147685476
 }
 },
 {
@@ -85939,6 +87471,46 @@
 }
 },
 {
+"name": "missel/stock_ctl",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 2900,
+"matched_code": 2900,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 2900,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8003C284",
+"size": 2900,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147730052
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/stock_ctl.c"
+}
+},
+{
 "name": "missel/stock_full",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -86024,6 +87596,46 @@
 "missel"
 ],
 "source_path": "src/missel/stock_model.c"
+}
+},
+{
+"name": "missel/stock_price",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1112,
+"matched_code": 1112,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1112,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "func_8003A0A4",
+"size": 1112,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147721380
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/stock_price.c"
 }
 },
 {
@@ -86144,6 +87756,52 @@
 "missel"
 ],
 "source_path": "src/missel/stock_trade.c"
+}
+},
+{
+"name": "missel/stock_view",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 1664,
+"matched_code": 1664,
+"matched_code_percent": 100.0,
+"total_data": 28,
+"matched_data": 28,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 1664,
+"complete_code_percent": 100.0,
+"complete_data": 28,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 28,
+"fuzzy_match_percent": 100.0
+}
+],
+"functions": [
+{
+"name": "func_8003A8D4",
+"size": 1664,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147723476
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/missel/stock_view.c"
 }
 },
 {
@@ -93203,6 +94861,134 @@
 }
 },
 {
+"name": "missel/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827788
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827836
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "missel/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839536
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839616
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839696
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839832
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839968
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147840060
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "missel/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -93440,6 +95226,94 @@
 "missel"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "missel/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147839432
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "missel/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147841124
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147841244
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -93928,6 +95802,54 @@
 "missel"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "missel/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147827872
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147828164
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -99784,13 +101706,13 @@
 "name": "missel/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 61144,
+"total_code": 53868,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 207,
+"total_functions": 192,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -99931,35 +101853,11 @@
 }
 },
 {
-"name": "func_8003A0A4",
-"size": 1112,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147721380
-}
-},
-{
-"name": "func_8003A8D4",
-"size": 1664,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147723476
-}
-},
-{
 "name": "func_8003BA14",
 "size": 2160,
 "fuzzy_match_percent": 0.0,
 "metadata": {
 "virtual_address": 2147727892
-}
-},
-{
-"name": "func_8003C284",
-"size": 2900,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147730052
 }
 },
 {
@@ -100451,38 +102349,6 @@
 }
 },
 {
-"name": "func_8005404C",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827788
-}
-},
-{
-"name": "func_8005407C",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827836
-}
-},
-{
-"name": "func_800540A0",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147827872
-}
-},
-{
-"name": "func_800541C4",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147828164
-}
-},
-{
 "name": "gsPushMatrix",
 "size": 160,
 "fuzzy_match_percent": 0.0,
@@ -100819,62 +102685,6 @@
 }
 },
 {
-"name": "gsInitGeometry",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839432
-}
-},
-{
-"name": "func_80056E30",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839536
-}
-},
-{
-"name": "func_80056E80",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839616
-}
-},
-{
-"name": "func_80056ED0",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839696
-}
-},
-{
-"name": "func_80056F58",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839832
-}
-},
-{
-"name": "func_80056FE0",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147839968
-}
-},
-{
-"name": "func_8005703C",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147840060
-}
-},
-{
 "name": "gsNormalizeVector",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -100923,19 +102733,11 @@
 }
 },
 {
-"name": "func_80057464",
-"size": 120,
+"name": "func_80057524",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147841124
-}
-},
-{
-"name": "func_800574DC",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147841244
+"virtual_address": 2147841316
 }
 },
 {
@@ -101660,7 +103462,7 @@
 "total_code": 0,
 "matched_code": 0,
 "matched_code_percent": 100.0,
-"total_data": 308,
+"total_data": 80,
 "matched_data": 0,
 "matched_data_percent": 0.0,
 "total_functions": 0,
@@ -101676,7 +103478,44 @@
 "sections": [
 {
 "name": ".rodata",
-"size": 308,
+"size": 80,
+"fuzzy_match_percent": 0.0
+}
+],
+"functions": [],
+"metadata": {
+"complete": false,
+"module_name": "missel",
+"progress_categories": [
+"missel"
+],
+"auto_generated": true
+}
+},
+{
+"name": "missel/data/1B48.rodata",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 0,
+"matched_code": 0,
+"matched_code_percent": 100.0,
+"total_data": 200,
+"matched_data": 0,
+"matched_data_percent": 0.0,
+"total_functions": 0,
+"matched_functions": 0,
+"matched_functions_percent": 100.0,
+"complete_code": 0,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 0.0,
+"total_units": 1,
+"complete_units": 0
+},
+"sections": [
+{
+"name": ".rodata",
+"size": 200,
 "fuzzy_match_percent": 0.0
 }
 ],
@@ -107200,6 +109039,134 @@
 }
 },
 {
+"name": "tittle/gte_apply",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 84,
+"matched_code": 84,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 84,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteApplyRotation",
+"size": 48,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147736324
+}
+},
+{
+"name": "TransMatrix",
+"size": 36,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147736372
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gte_apply.c"
+}
+},
+{
+"name": "tittle/gte_blend",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 6,
+"matched_functions": 6,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteBlendVector",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742752
+}
+},
+{
+"name": "gteBlendVectorRaw",
+"size": 80,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742832
+}
+},
+{
+"name": "gteBlendShort",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742912
+}
+},
+{
+"name": "gteBlendShortRaw",
+"size": 136,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743048
+}
+},
+{
+"name": "gteBlendUV",
+"size": 92,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743184
+}
+},
+{
+"name": "gteBlendRGB",
+"size": 116,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147743276
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gte_blend.c"
+}
+},
+{
 "name": "tittle/gte_cross",
 "measures": {
 "fuzzy_match_percent": 100.0,
@@ -107437,6 +109404,94 @@
 "tittle"
 ],
 "source_path": "src/shared/gte_get.c"
+}
+},
+{
+"name": "tittle/gte_init",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 104,
+"matched_code": 104,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 1,
+"matched_functions": 1,
+"matched_functions_percent": 100.0,
+"complete_code": 104,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "InitGeom",
+"size": 104,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147742648
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gte_init.c"
+}
+},
+{
+"name": "tittle/gte_interpolate",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 192,
+"matched_code": 192,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 192,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteInterpolateShort",
+"size": 120,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147744340
+}
+},
+{
+"name": "gteInterpolateUV",
+"size": 72,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147744460
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gte_interpolate.c"
 }
 },
 {
@@ -107925,6 +109980,54 @@
 "tittle"
 ],
 "source_path": "src/shared/gte_matrix.c"
+}
+},
+{
+"name": "tittle/gte_scale",
+"measures": {
+"fuzzy_match_percent": 100.0,
+"total_code": 584,
+"matched_code": 584,
+"matched_code_percent": 100.0,
+"total_data": 0,
+"matched_data": 0,
+"matched_data_percent": 100.0,
+"total_functions": 2,
+"matched_functions": 2,
+"matched_functions_percent": 100.0,
+"complete_code": 584,
+"complete_code_percent": 100.0,
+"complete_data": 0,
+"complete_data_percent": 100.0,
+"total_units": 1,
+"complete_units": 1
+},
+"sections": [],
+"functions": [
+{
+"name": "gteScaleColumns",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147736408
+}
+},
+{
+"name": "gteScaleRows",
+"size": 292,
+"fuzzy_match_percent": 100.0,
+"metadata": {
+"virtual_address": 2147736700
+}
+}
+],
+"metadata": {
+"complete": true,
+"module_name": "tittle",
+"progress_categories": [
+"tittle"
+],
+"source_path": "src/shared/gte_scale.c"
 }
 },
 {
@@ -117177,13 +119280,13 @@
 "name": "tittle/asm",
 "measures": {
 "fuzzy_match_percent": 0.0,
-"total_code": 23632,
+"total_code": 22032,
 "matched_code": 0,
 "matched_code_percent": 0.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 136,
+"total_functions": 124,
 "matched_functions": 0,
 "matched_functions_percent": 0.0,
 "complete_code": 0,
@@ -117596,38 +119699,6 @@
 }
 },
 {
-"name": "func_8003DB04",
-"size": 48,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147736324
-}
-},
-{
-"name": "func_8003DB34",
-"size": 36,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147736372
-}
-},
-{
-"name": "func_8003DB58",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147736408
-}
-},
-{
-"name": "func_8003DC7C",
-"size": 292,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147736700
-}
-},
-{
 "name": "gsPushMatrix",
 "size": 160,
 "fuzzy_match_percent": 0.0,
@@ -117756,62 +119827,6 @@
 }
 },
 {
-"name": "gsInitGeometry",
-"size": 104,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742648
-}
-},
-{
-"name": "func_8003F420",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742752
-}
-},
-{
-"name": "func_8003F470",
-"size": 80,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742832
-}
-},
-{
-"name": "func_8003F4C0",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147742912
-}
-},
-{
-"name": "func_8003F548",
-"size": 136,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743048
-}
-},
-{
-"name": "func_8003F5D0",
-"size": 92,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743184
-}
-},
-{
-"name": "func_8003F62C",
-"size": 116,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147743276
-}
-},
-{
 "name": "gsNormalizeVector",
 "size": 200,
 "fuzzy_match_percent": 0.0,
@@ -117860,19 +119875,11 @@
 }
 },
 {
-"name": "func_8003FA54",
-"size": 120,
+"name": "func_8003FB14",
+"size": 4,
 "fuzzy_match_percent": 0.0,
 "metadata": {
-"virtual_address": 2147744340
-}
-},
-{
-"name": "func_8003FACC",
-"size": 72,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147744460
+"virtual_address": 2147744532
 }
 },
 {
@@ -118951,21 +120958,21 @@
 "id": "loader",
 "name": "loader",
 "measures": {
-"total_code": 134648,
-"matched_code": 122032,
+"total_code": 134652,
+"matched_code": 123636,
 "total_data": 177238,
 "matched_data": 12906,
-"total_functions": 589,
-"matched_functions": 510,
-"complete_code": 122032,
+"total_functions": 590,
+"matched_functions": 523,
+"complete_code": 123636,
 "complete_data": 12906,
-"total_units": 228,
-"complete_units": 214,
-"fuzzy_match_percent": 90.63038440972016,
-"matched_code_percent": 90.63038440972016,
+"total_units": 233,
+"complete_units": 219,
+"fuzzy_match_percent": 91.81891097050173,
+"matched_code_percent": 91.81891097050173,
 "matched_data_percent": 7.281734165359573,
-"matched_functions_percent": 86.5874363327674,
-"complete_code_percent": 90.63038440972016,
+"matched_functions_percent": 88.64406779661017,
+"complete_code_percent": 91.81891097050173,
 "complete_data_percent": 7.281734165359573
 }
 },
@@ -118995,43 +121002,43 @@
 "id": "game",
 "name": "game",
 "measures": {
-"total_code": 378148,
-"matched_code": 245784,
+"total_code": 378152,
+"matched_code": 259568,
 "total_data": 502360,
-"matched_data": 6292,
-"total_functions": 1105,
-"matched_functions": 850,
-"complete_code": 245784,
-"complete_data": 6292,
-"total_units": 498,
-"complete_units": 478,
-"fuzzy_match_percent": 64.99677374996033,
-"matched_code_percent": 64.99677374996033,
-"matched_data_percent": 1.25248825543435,
-"matched_functions_percent": 76.92307692307692,
-"complete_code_percent": 64.99677374996033,
-"complete_data_percent": 1.25248825543435
+"matched_data": 6392,
+"total_functions": 1106,
+"matched_functions": 881,
+"complete_code": 259568,
+"complete_data": 6392,
+"total_units": 523,
+"complete_units": 501,
+"fuzzy_match_percent": 68.64118132391208,
+"matched_code_percent": 68.64118132391208,
+"matched_data_percent": 1.2723942989091488,
+"matched_functions_percent": 79.65641952983725,
+"complete_code_percent": 68.64118132391208,
+"complete_data_percent": 1.2723942989091488
 }
 },
 {
 "id": "gamevs",
 "name": "gamevs",
 "measures": {
-"total_code": 286396,
-"matched_code": 198092,
+"total_code": 286400,
+"matched_code": 203556,
 "total_data": 516608,
 "matched_data": 5932,
-"total_functions": 930,
-"matched_functions": 714,
-"complete_code": 198092,
+"total_functions": 931,
+"matched_functions": 733,
+"complete_code": 203556,
 "complete_data": 5932,
-"total_units": 389,
-"complete_units": 373,
-"fuzzy_match_percent": 69.16716713920586,
-"matched_code_percent": 69.16716713920586,
+"total_units": 400,
+"complete_units": 384,
+"fuzzy_match_percent": 71.07402234636872,
+"matched_code_percent": 71.07402234636872,
 "matched_data_percent": 1.1482594152626362,
-"matched_functions_percent": 76.7741935483871,
-"complete_code_percent": 69.16716713920586,
+"matched_functions_percent": 78.73254564983888,
+"complete_code_percent": 71.07402234636872,
 "complete_data_percent": 1.1482594152626362
 }
 },
@@ -119039,21 +121046,21 @@
 "id": "stop",
 "name": "stop",
 "measures": {
-"total_code": 131532,
-"matched_code": 112392,
+"total_code": 131536,
+"matched_code": 113996,
 "total_data": 302516,
 "matched_data": 5660,
-"total_functions": 634,
-"matched_functions": 523,
-"complete_code": 112392,
+"total_functions": 635,
+"matched_functions": 536,
+"complete_code": 113996,
 "complete_data": 5660,
-"total_units": 228,
-"complete_units": 217,
-"fuzzy_match_percent": 85.44840799197154,
-"matched_code_percent": 85.44840799197154,
+"total_units": 233,
+"complete_units": 222,
+"fuzzy_match_percent": 86.66524753679602,
+"matched_code_percent": 86.66524753679602,
 "matched_data_percent": 1.8709754194819448,
-"matched_functions_percent": 82.49211356466877,
-"complete_code_percent": 85.44840799197154,
+"matched_functions_percent": 84.40944881889764,
+"complete_code_percent": 86.66524753679602,
 "complete_data_percent": 1.8709754194819448
 }
 },
@@ -119061,43 +121068,43 @@
 "id": "missel",
 "name": "missel",
 "measures": {
-"total_code": 295508,
-"matched_code": 234364,
+"total_code": 295512,
+"matched_code": 241644,
 "total_data": 401904,
-"matched_data": 6336,
-"total_functions": 1077,
-"matched_functions": 870,
-"complete_code": 234364,
-"complete_data": 6336,
-"total_units": 394,
-"complete_units": 366,
-"fuzzy_match_percent": 79.30885119861391,
-"matched_code_percent": 79.30885119861391,
-"matched_data_percent": 1.576495879613042,
-"matched_functions_percent": 80.77994428969359,
-"complete_code_percent": 79.30885119861391,
-"complete_data_percent": 1.576495879613042
+"matched_data": 6364,
+"total_functions": 1078,
+"matched_functions": 886,
+"complete_code": 241644,
+"complete_data": 6364,
+"total_units": 403,
+"complete_units": 374,
+"fuzzy_match_percent": 81.7712986274669,
+"matched_code_percent": 81.7712986274669,
+"matched_data_percent": 1.5834627174648672,
+"matched_functions_percent": 82.18923933209648,
+"complete_code_percent": 81.7712986274669,
+"complete_data_percent": 1.5834627174648672
 }
 },
 {
 "id": "tittle",
 "name": "tittle",
 "measures": {
-"total_code": 195468,
-"matched_code": 171836,
+"total_code": 195472,
+"matched_code": 173440,
 "total_data": 996852,
 "matched_data": 5860,
-"total_functions": 807,
-"matched_functions": 671,
-"complete_code": 171836,
+"total_functions": 808,
+"matched_functions": 684,
+"complete_code": 173440,
 "complete_data": 5860,
-"total_units": 307,
-"complete_units": 289,
-"fuzzy_match_percent": 87.91004154132646,
-"matched_code_percent": 87.91004154132646,
+"total_units": 312,
+"complete_units": 294,
+"fuzzy_match_percent": 88.72882049603012,
+"matched_code_percent": 88.72882049603012,
 "matched_data_percent": 0.587850553542552,
-"matched_functions_percent": 83.14745972738538,
-"complete_code_percent": 87.91004154132646,
+"matched_functions_percent": 84.65346534653466,
+"complete_code_percent": 88.72882049603012,
 "complete_data_percent": 0.587850553542552
 }
 }

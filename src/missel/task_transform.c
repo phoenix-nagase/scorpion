@@ -26,7 +26,7 @@ void func_80029FDC(SelectionModelNode *node) {
         coord->matrix.t[0] = pos.x;
         coord->matrix.t[1] = pos.y;
         coord->matrix.t[2] = pos.z;
-        func_800540A0(&coord->matrix, &scale);
+        gteScaleColumns(&coord->matrix, &scale);
         func_80054EB0(&angles, &coord->matrix);
         node->coord->dirty = 0;
     }
@@ -132,7 +132,7 @@ void func_8002A4FC(SelectionModelGroup *g) {
 extern SelectionVector gSelectionProjected, gSelectionScale, gSelectionTranslation;
 extern SelectionAngles gSelectionProjectionAngles;
 extern SelectionAngles gSelectionProjectionInput;
-extern void func_8005407C(TaskMatrix *, SelectionVector *);
+extern void TransMatrix(TaskMatrix *, SelectionVector *);
 extern void RotTrans(SelectionAngles *, SelectionVector *, int *);
 
 void func_8002A570(SelectionSpriteGroup *g) {
@@ -150,10 +150,10 @@ void func_8002A570(SelectionSpriteGroup *g) {
     func_80054EB0(&gSelectionProjectionAngles, &matrix);
     gSelectionScale.x = g->scale.x;
     gSelectionScale.y = g->scale.y;
-    func_800540A0(&matrix, &gSelectionScale);
+    gteScaleColumns(&matrix, &gSelectionScale);
     gSelectionTranslation.x = g->position.x + g->origin.x - x;
     gSelectionTranslation.y = g->position.y + g->origin.y - y;
-    func_8005407C(&matrix, &gSelectionTranslation);
+    TransMatrix(&matrix, &gSelectionTranslation);
     SetTransMatrix(&matrix);
     gsLoadRotation(&matrix);
     n = g->base.count;

@@ -1,7 +1,7 @@
 #include "gpu.h"
 #include "scene.h"
 
-extern void ResetCallback(void), CdInit(void), initPadBuffers(void), gsInitGeometry(void);
+extern void ResetCallback(void), CdInit(void), initPadBuffers(void), InitGeom(void);
 extern void initGameSoundRegisters(void), initMenuCards(void), ResetGraph(int), SetGraphDebug(int);
 extern void gsInitGraph(int, int, int, int, int), gsDefineBuffers(int, int, int, int);
 extern void EnterCriticalSection(void), ExitCriticalSection(void);
@@ -20,7 +20,7 @@ void initTitleScreen(void) {
     ResetCallback();
     CdInit();
     initPadBuffers();
-    gsInitGeometry();
+    InitGeom();
     initGameSoundRegisters();
     initMenuCards();
     ResetGraph(0);

@@ -21,7 +21,7 @@ extern void initMissionScreen(void);
 extern void func_80027E3C(void);
 extern void initWingman(void);
 extern void initMissionWorld(void);
-extern void func_8002995C(void);
+extern void initPilotLimits(void);
 extern void func_8002E45C(void);
 extern void func_8002E8E4(void);
 extern void func_8002F510(void);
@@ -90,7 +90,7 @@ s32 runMission(void) {
     initHudSprites();
     func_80032320(&gPlayerFlights);
     initWingman();
-    func_8002995C();
+    initPilotLimits();
     initFlightHud();
     func_8002F510();
     countInitialTargets();

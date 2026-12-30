@@ -1,11 +1,11 @@
 #include "gs_ordering.h"
 
-void gsInitGeometry(void);
+void InitGeom(void);
 void gteSetFarColor(int, int, int);
 void gsSetGeometryOffset(int, int);
 
 void gsResetGraphics(void) {
-    gsInitGeometry();
+    InitGeom();
     gteSetFarColor(0, 0, 0);
     gsSetGeometryOffset(0, 0);
     gGsOffsetY = 0;

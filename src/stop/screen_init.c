@@ -5,7 +5,7 @@ extern void ResetCallback(void);
 extern int ResetGraph(int);
 extern void CdInit(void);
 extern void initStopPad(void);
-extern void gsInitGeometry(void);
+extern void InitGeom(void);
 extern void initGameSoundRegisters(void);
 extern int *gSharedState;
 extern void initStopDebug(void);
@@ -28,7 +28,7 @@ void initStopScreen(void) {
     ResetGraph(0);
     CdInit();
     initStopPad();
-    gsInitGeometry();
+    InitGeom();
     initGameSoundRegisters();
     gSharedState = (int *)0x80010000;
     initStopAudio();

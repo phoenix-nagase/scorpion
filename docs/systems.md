@@ -362,3 +362,18 @@ animates the first player whose choice differs from the previous pair.
 Its selection layout copies 33 records into the 64-entry effect pool.
 Both programs update engine and wind voices at the end of the flight
 update. These routines depend on GCC 2.6.3 argument evaluation order.
+
+## Geometry coprocessor
+
+LOADER, GAME, GAMEVS, MISSEL, TITTLE and STOP share the matrix, projection,
+lighting and interpolation code. Use LOADER addresses when comparing the
+copies. The matrix products start at 0x800305F0. The two in-place scale
+routines at 0x80030FB0 and 0x800310D4 scale columns and rows respectively.
+The blend routines starting at 0x800317C8 accumulate two weighted inputs.
+Their shift mode determines whether the products use 12 fractional bits.
+
+The transfer macros in `include/gte_io.h` use the same GTE mnemonics as
+the assembly build. Callers control the delay slots. In particular, a
+read of register 31 between two blend commands keeps the original timing
+even though the caller discards the result. The far color uses control
+registers 21 through 23, separate from the background at 13 through 15.

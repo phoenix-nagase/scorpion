@@ -12,7 +12,7 @@ extern void func_800244E8(void);
 extern s32 selectVersusRound(void);
 extern void runVersusRound(void);
 extern void func_8002BF24(void);
-extern void func_8002E00C(void);
+extern void initFlightPads(void);
 extern void func_8003F94C(int);
 extern void initDiscPlaylist(void *);
 extern void initVersusSelections(void);
@@ -32,7 +32,7 @@ void main(void) {
     func_8002BF24();
     SetGraphDebug(0);
     EnterCriticalSection();
-    func_8002E00C();
+    initFlightPads();
     initVersusSelections();
     while (selectVersusRound()) runVersusRound();
     {

@@ -6,7 +6,7 @@ extern void drawDebugText(s32, int, void *);
 extern void drawTextBuffer(void);
 extern void queueMissionScene(void);
 extern void func_80029AA8(void);
-extern void func_8002C5DC(void);
+extern void drawPlayerModel(void);
 extern s32 gsActiveBuffer(void);
 extern void gsDrawOT(void *);
 extern void gsSetWorkBase(void *);
@@ -81,7 +81,7 @@ void drawPauseFrame(void) {
     updateDebugButtons();
     drawTextBuffer();
     if (gViewMode == 1) {
-        func_8002C5DC();
+        drawPlayerModel();
     }
     DrawSync(0);
     spacing = readSoundCounter(0xF2000001);

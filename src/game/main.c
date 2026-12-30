@@ -12,7 +12,7 @@ extern void awardCampaignUnlocks(void);
 extern void closeSoundDriver(void);
 extern void runMission(void);
 extern void func_8002E43C(void);
-extern void func_80031B48(void);
+extern void initFlightPads(void);
 extern void func_80056568(int);
 extern void initDiscPlaylist(void *);
 extern void restoreMissionConfig(void);
@@ -36,7 +36,7 @@ void main(void) {
     func_8002E43C();
     SetGraphDebug(0);
     EnterCriticalSection();
-    func_80031B48();
+    initFlightPads();
     runMission();
     applyMissionBonuses();
     awardCampaignUnlocks();

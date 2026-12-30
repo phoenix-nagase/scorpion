@@ -2,11 +2,11 @@
 
 extern void queueMissionScene(void);
 extern void func_80029AA8(void);
-extern void func_8002C5DC(void);
+extern void drawPlayerModel(void);
 extern void func_8002D42C(void);
 extern void func_8002E4A4(void);
 extern void func_8002E94C(void);
-extern void func_80030408(void);
+extern void updateStagePalettes(void);
 extern void func_80038420(void);
 extern void func_8003A6BC(void);
 extern void drawFlightHud(void);
@@ -42,7 +42,7 @@ void updateMissionFrame(void) {
     } else {
         gWingmanEnabled = 0;
     }
-    func_80030408();
+    updateStagePalettes();
     updatePlayerFlight(0);
     for (i = 0; i < 64;) {
         int *obj = gFlightObjects[i];
@@ -69,7 +69,7 @@ void updateMissionFrame(void) {
     gGlyphOrderTable = stride + &D_8009F26C;
     queueMissionScene();
     if (gViewMode == 1) {
-        func_8002C5DC();
+        drawPlayerModel();
     }
     drawFlightHud();
     updateDiscTrack();

@@ -27,7 +27,7 @@ extern MenuLight gMenuLights[];
 extern void GsSetProjection(int);
 extern int gsSetView(void *);
 extern void func_8002E02C(int);
-extern void func_8002F484(int *, ViewPoint *);
+extern void TransMatrix(int *, ViewPoint *);
 extern void SetTransMatrix(int *);
 extern void func_80031D68(ViewAngle *, int *);
 extern void gsLoadRotation(int *);
@@ -66,7 +66,7 @@ void initMenuCamera(void) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_8002F484(matrix, &origin);
+    TransMatrix(matrix, &origin);
     SetTransMatrix(matrix);
     rotation.x = rotation.y = rotation.z = 0;
     func_80031D68(&rotation, matrix);
