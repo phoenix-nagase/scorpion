@@ -70,8 +70,8 @@ The dispatch unit starts at 0x80024040. Its main loop alternates two
 frame buffers, resets four ordering tables, runs updates, flushes the
 text queue and presents the frame. On exit it copies the next program
 ID from offset 0x1BC in shared memory to the first word at 0x80010000.
-The number formatter and text flush match separately. Glyph setup and
-the underlying text writer at 0x80024530 remain open.
+Glyph setup and the text writer at 0x80024530 share the glyph unit.
+The number formatter and text flush match separately.
 
 ## TITTLE menu scripts
 
@@ -85,7 +85,7 @@ unscaled argument, as in the executable.
 
 The six-way channel switch owns the 24 bytes at 0x800232A8. The next
 raw read-only data split starts at image offset 0x2C0. The card prompts
-remain in that split and still count as assets.
+are in the split starting at 0x308 and still count as assets.
 
 ## Flight and disc updates
 
@@ -135,8 +135,8 @@ return delay slot scheduling described in [the build notes](build.md).
 
 MISSEL links each 20-byte model record to a 28-byte object in the mesh
 and clears its first word. The routine that maps the mesh offsets before
-linking remains in assembly. GAMEVS range culling and option tinting
-also remain open.
+linking remains in assembly. GAMEVS selection tinting uses the low four
+bits of the packed ID to identify the highlighted option.
 
 GAME, GAMEVS and MISSEL share polygon dispatch and subdivision routines.
 Their ordering table entries use the projected depth, the table offset
@@ -268,7 +268,7 @@ The sequence table initializes 168-byte track records. Note events scale
 velocity by channel volume, and a zero velocity stops the note. Pitch
 lookup uses 16 steps per semitone. The SPU allocator merges adjacent free
 blocks, sorts by masked address and folds trailing free space into the
-last block. The allocator entry points remain open.
+last block. Both ordinary and fixed-address allocation now match.
 
 The two track fades, tempo adjustment and tone envelope encoder match
 across seven sound libraries. Even ticks that skip a volume change refresh
@@ -358,8 +358,7 @@ ranges. MISSEL and TITTLE also share sequence allocation and setup.
 
 The GAME ending loop changes the view at step 20 and exits at step 51.
 Stage 19 uses a separate loop that begins fading at step 51. GAMEVS
-animates the first player whose choice differs
-from the previous pair. Its selection layout copies 33 records into the
-64-entry effect pool. Both programs update engine and wind voices at the
-end of the flight update. These routines depend on GCC 2.6.3 argument
-evaluation order.
+animates the first player whose choice differs from the previous pair.
+Its selection layout copies 33 records into the 64-entry effect pool.
+Both programs update engine and wind voices at the end of the flight
+update. These routines depend on GCC 2.6.3 argument evaluation order.

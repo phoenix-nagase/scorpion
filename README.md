@@ -19,10 +19,10 @@ function boundaries are refined.
 | main | `SLUS_000.01` | ✅ | 103 / 123 functions, 24,004 / 24,428 bytes | 121 / 123 functions |
 | loader | `X/LOADER.EXE` | ✅ | 431 / 589 functions, 117,680 / 134,648 bytes | 474 / 589 functions |
 | movie | `X/MOVIE.EXE` | ✅ | 339 / 384 functions, 80,924 / 87,704 bytes | 366 / 384 functions |
-| game | `X/GAME.EXE` | ✅ | 743 / 1,105 functions, 230,252 / 378,148 bytes | 909 / 1,105 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 603 / 930 functions, 183,268 / 286,396 bytes | 742 / 930 functions |
+| game | `X/GAME.EXE` | ✅ | 754 / 1,105 functions, 235,576 / 378,148 bytes | 918 / 1,105 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 615 / 930 functions, 185,856 / 286,396 bytes | 755 / 930 functions |
 | stop | `X/STOP.EXE` | ✅ | 432 / 634 functions, 104,844 / 131,532 bytes | 502 / 634 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 768 / 1,077 functions, 215,988 / 295,508 bytes | 877 / 1,077 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 776 / 1,077 functions, 221,672 / 295,508 bytes | 877 / 1,077 functions |
 | tittle | `X/TITTLE.EXE` | ✅ | 580 / 807 functions, 164,288 / 195,468 bytes | 672 / 807 functions |
 
 Run `make report` to verify all eight programs and refresh both this table

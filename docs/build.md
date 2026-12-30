@@ -87,6 +87,16 @@ other compiler and assembler versions may also match.
 .venv/bin/python tools/trycc.py -p main src/disc_queue.c 0x80014060 0x8E8
 ```
 
+### Probing while the split changes
+
+Stagecoach `trycc.py` reads global symbols from the linked ELF first.
+The split symbol files supply missing names. A changed address can
+therefore resolve to its previous value until the next link. When
+working in parallel, keep candidate files separate and repeat any
+disputed relocation check once the relevant program has linked.
+Check the address in the updated map and run `make report` to verify
+the complete images.
+
 ## Shared C units
 
 The release's explicit source lists in `stagecoach.toml` feed Make and
@@ -249,8 +259,9 @@ data into C. The MISSEL hex alphabet occupies 16 bytes at offset 0x60.
 GCC 2.6.3 emitted a seventeenth byte for a string initializer, even with
 an explicit array bound. The byte initializer preserves the exact size.
 The difficulty and start prompts are in `missel/data/27C.rodata`. The
-briefings follow the map icon table. The card prompts follow the shop
-banner table in `missel/data/1A9C.rodata`. LOADER queues numeric resource IDs from 572 bytes of read-only tables
+briefings follow the map step table in `missel/data/3D0.rodata`. The card
+prompts follow the shop update table in `missel/data/1ADC.rodata`.
+LOADER queues numeric resource IDs from 572 bytes of read-only tables
 and 18 bytes of small data in `loader/queue_files`. Two bytes of alignment
 padding follow the small data. The loading text starts at 0x304 within
 the image, in `loader/data/304.rodata`. These splits preserve all reviewed
@@ -285,9 +296,17 @@ opening the bank at 0x80039108 keeps a scaled bank index live across
 branches. The original recomputes it. For the note bend at 0x8003ADAC,
 check where the compiler narrows the sequence number and how it indexes
 the voice request. The parameter dispatcher at 0x8003EB5C still differs
-in frame size and spill placement. Allocation at a specified address
-at 0x80044520 has different branch and store scheduling. All four stay
-in the locally generated assembly until their linked bytes match.
+in frame size and spill placement. These three routines remain in the
+locally generated assembly.
+
+The fixed-address allocator at 0x80044520 now matches in seven programs.
+Keeping the current block pointer live across the loop exit preserves
+the terminal block check. The sequence initializer in MISSEL and TITTLE
+uses ASPSX 2.09 mode and expanded division. The separate track initializer
+at 0x80065414 in MISSEL still differs in register allocation for the
+header byte loads.
+
+### Program-specific scheduling and alignment
 
 In the LOADER flight update at 0x8002ABF8 the two signed divisions
 use `break 7` for a zero divisor and `tge zero, zero, 93` at offsets
