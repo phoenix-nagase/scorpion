@@ -1,20 +1,20 @@
 {
 "measures": {
-"total_code": 1534036,
-"matched_code": 1530332,
+"total_code": 1533804,
+"matched_code": 1533804,
 "total_data": 3450267,
 "matched_data": 60831,
-"total_functions": 5714,
-"matched_functions": 5381,
-"complete_code": 1530332,
+"total_functions": 5656,
+"matched_functions": 5656,
+"complete_code": 1533804,
 "complete_data": 60831,
 "total_units": 2736,
-"complete_units": 2607,
-"fuzzy_match_percent": 99.75854543178909,
-"matched_code_percent": 99.75854543178909,
+"complete_units": 2615,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 1.7630809441704076,
-"matched_functions_percent": 94.17220861043052,
-"complete_code_percent": 99.75854543178909,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 1.7630809441704076
 },
 "units": [
@@ -2502,29 +2502,29 @@
 {
 "name": "main/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "total_code": 400,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"matched_code": 400,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
 "total_functions": 18,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"matched_functions": 18,
+"matched_functions_percent": 100.0,
+"complete_code": 400,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 188,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147563952
 }
@@ -2532,7 +2532,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147568704
 }
@@ -2540,7 +2540,7 @@
 {
 "name": "InitHeap",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147568720
 }
@@ -2548,7 +2548,7 @@
 {
 "name": "Exec",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147568736
 }
@@ -2556,7 +2556,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147568752
 }
@@ -2564,7 +2564,7 @@
 {
 "name": "biosExit",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147568768
 }
@@ -2572,7 +2572,7 @@
 {
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147578064
 }
@@ -2580,7 +2580,7 @@
 {
 "name": "biosStrcmp",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147580648
 }
@@ -2588,7 +2588,7 @@
 {
 "name": "biosStrncmp",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147580664
 }
@@ -2596,7 +2596,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147585012
 }
@@ -2604,7 +2604,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586632
 }
@@ -2612,7 +2612,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586648
 }
@@ -2620,7 +2620,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586664
 }
@@ -2628,7 +2628,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586680
 }
@@ -2636,7 +2636,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586696
 }
@@ -2644,7 +2644,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586712
 }
@@ -2652,7 +2652,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147586728
 }
@@ -2660,14 +2660,14 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147588416
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "main",
 "progress_categories": [
 "main"
@@ -15277,29 +15277,29 @@
 {
 "name": "loader/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 396,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 384,
+"matched_code": 384,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 34,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 31,
+"matched_functions": 31,
+"matched_functions_percent": 100.0,
+"complete_code": 384,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147631152
 }
@@ -15307,7 +15307,7 @@
 {
 "name": "InitPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661000
 }
@@ -15315,7 +15315,7 @@
 {
 "name": "StartPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661384
 }
@@ -15323,7 +15323,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661400
 }
@@ -15331,7 +15331,7 @@
 {
 "name": "biosSeedRandom",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661416
 }
@@ -15339,7 +15339,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661432
 }
@@ -15347,7 +15347,7 @@
 {
 "name": "biosRandom",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661448
 }
@@ -15355,7 +15355,7 @@
 {
 "name": "biosB0_38",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147661464
 }
@@ -15363,7 +15363,7 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147673004
 }
@@ -15371,39 +15371,15 @@
 {
 "name": "biosTmdMemset",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147680824
 }
 },
 {
-"name": "func_80031EBC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147688124
-}
-},
-{
-"name": "func_800323A4",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147689380
-}
-},
-{
-"name": "func_800339CC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147695052
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147704344
 }
@@ -15411,7 +15387,7 @@
 {
 "name": "biosStrcmp",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147706928
 }
@@ -15419,7 +15395,7 @@
 {
 "name": "biosStrncmp",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147706944
 }
@@ -15427,7 +15403,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711292
 }
@@ -15435,7 +15411,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711308
 }
@@ -15443,7 +15419,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712928
 }
@@ -15451,7 +15427,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712944
 }
@@ -15459,7 +15435,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712960
 }
@@ -15467,7 +15443,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712976
 }
@@ -15475,7 +15451,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712992
 }
@@ -15483,7 +15459,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147713008
 }
@@ -15491,7 +15467,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147714076
 }
@@ -15499,7 +15475,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147714092
 }
@@ -15507,7 +15483,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147714108
 }
@@ -15515,7 +15491,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147714960
 }
@@ -15523,7 +15499,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750176
 }
@@ -15531,7 +15507,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750192
 }
@@ -15539,7 +15515,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750208
 }
@@ -15547,7 +15523,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750224
 }
@@ -15555,7 +15531,7 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147765172
 }
@@ -15563,14 +15539,14 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147765636
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "loader",
 "progress_categories": [
 "loader"
@@ -24488,45 +24464,37 @@
 {
 "name": "movie/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 304,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 300,
+"matched_code": 300,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 25,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 24,
+"matched_functions": 24,
+"matched_functions_percent": 100.0,
+"complete_code": 300,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147632568
 }
 },
 {
-"name": "func_8002484C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147633228
-}
-},
-{
 "name": "biosInitMoviePad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147633240
 }
@@ -24534,7 +24502,7 @@
 {
 "name": "biosStopMoviePad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147633256
 }
@@ -24542,7 +24510,7 @@
 {
 "name": "biosStartMoviePad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147633272
 }
@@ -24550,7 +24518,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147633288
 }
@@ -24558,7 +24526,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147633672
 }
@@ -24566,7 +24534,7 @@
 {
 "name": "mdecExit",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147635284
 }
@@ -24574,7 +24542,7 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147648948
 }
@@ -24582,7 +24550,7 @@
 {
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147651532
 }
@@ -24590,7 +24558,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147655880
 }
@@ -24598,7 +24566,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147655896
 }
@@ -24606,7 +24574,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666532
 }
@@ -24614,7 +24582,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666548
 }
@@ -24622,7 +24590,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666564
 }
@@ -24630,7 +24598,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666580
 }
@@ -24638,7 +24606,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666596
 }
@@ -24646,7 +24614,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147666612
 }
@@ -24654,7 +24622,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147668340
 }
@@ -24662,7 +24630,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147701736
 }
@@ -24670,7 +24638,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147701752
 }
@@ -24678,7 +24646,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147701768
 }
@@ -24686,7 +24654,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147701784
 }
@@ -24694,7 +24662,7 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147716732
 }
@@ -24702,14 +24670,14 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147717196
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "movie",
 "progress_categories": [
 "movie"
@@ -53763,29 +53731,29 @@
 {
 "name": "game/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 460,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 400,
+"matched_code": 400,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 50,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 35,
+"matched_functions": 35,
+"matched_functions_percent": 100.0,
+"complete_code": 400,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147836960
 }
@@ -53793,7 +53761,7 @@
 {
 "name": "biosKrom2RawAdd",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147836976
 }
@@ -53801,7 +53769,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147836992
 }
@@ -53809,7 +53777,7 @@
 {
 "name": "biosInitFlightPads",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837008
 }
@@ -53817,7 +53785,7 @@
 {
 "name": "biosStartFlightPads",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837392
 }
@@ -53825,7 +53793,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837408
 }
@@ -53833,7 +53801,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837424
 }
@@ -53841,7 +53809,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837440
 }
@@ -53849,7 +53817,7 @@
 {
 "name": "biosRand",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837456
 }
@@ -53857,127 +53825,31 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147850756
 }
 },
 {
-"name": "func_8006605C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147901532
-}
-},
-{
-"name": "func_80066608",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147902984
-}
-},
-{
-"name": "func_80066BD4",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147904468
-}
-},
-{
-"name": "func_80068164",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147909988
-}
-},
-{
-"name": "func_80068A1C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147912220
-}
-},
-{
-"name": "func_80069744",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147915588
-}
-},
-{
-"name": "func_8006AF5C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147921756
-}
-},
-{
-"name": "func_8006C394",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147926932
-}
-},
-{
-"name": "func_8006CB0C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147928844
-}
-},
-{
-"name": "func_8006CFF4",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147930100
-}
-},
-{
 "name": "func_8006D000",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147930112
 }
 },
 {
-"name": "func_8006D36C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147930988
-}
-},
-{
 "name": "func_8006D370",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147930992
 }
 },
 {
-"name": "func_8006D7EC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147932140
-}
-},
-{
 "name": "func_8006D7F0",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147932144
 }
@@ -53985,7 +53857,7 @@
 {
 "name": "func_8006DC00",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147933184
 }
@@ -53993,39 +53865,23 @@
 {
 "name": "func_8006E150",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147934544
 }
 },
 {
-"name": "func_8006E548",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147935560
-}
-},
-{
 "name": "func_8006E550",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147935568
 }
 },
 {
-"name": "func_8006EA6C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147936876
-}
-},
-{
 "name": "func_8006EA70",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147936880
 }
@@ -54033,23 +53889,15 @@
 {
 "name": "func_8006EF10",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147938064
 }
 },
 {
-"name": "func_8006F528",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147939624
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147943768
 }
@@ -54057,7 +53905,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958736
 }
@@ -54065,7 +53913,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958752
 }
@@ -54073,7 +53921,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958768
 }
@@ -54081,7 +53929,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958784
 }
@@ -54089,7 +53937,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958800
 }
@@ -54097,7 +53945,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147958816
 }
@@ -54105,7 +53953,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147959884
 }
@@ -54113,7 +53961,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147959900
 }
@@ -54121,7 +53969,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147959916
 }
@@ -54129,7 +53977,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147960768
 }
@@ -54137,7 +53985,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147996156
 }
@@ -54145,7 +53993,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147996172
 }
@@ -54153,7 +54001,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147996188
 }
@@ -54161,7 +54009,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147996204
 }
@@ -54169,7 +54017,7 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2148011152
 }
@@ -54177,14 +54025,14 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2148011896
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "game",
 "progress_categories": [
 "game"
@@ -77689,29 +77537,29 @@
 {
 "name": "gamevs/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 460,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 400,
+"matched_code": 400,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 50,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 35,
+"matched_functions": 35,
+"matched_functions_percent": 100.0,
+"complete_code": 400,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147743764
 }
@@ -77719,7 +77567,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147743780
 }
@@ -77727,7 +77575,7 @@
 {
 "name": "biosInitFlightPads",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147743796
 }
@@ -77735,7 +77583,7 @@
 {
 "name": "biosStartFlightPads",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744180
 }
@@ -77743,7 +77591,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744196
 }
@@ -77751,7 +77599,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744212
 }
@@ -77759,7 +77607,7 @@
 {
 "name": "biosSeedRandom",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744228
 }
@@ -77767,7 +77615,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744244
 }
@@ -77775,7 +77623,7 @@
 {
 "name": "biosRand",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147744260
 }
@@ -77783,127 +77631,31 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147755800
 }
 },
 {
-"name": "func_8004F450",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147808336
-}
-},
-{
-"name": "func_8004F9FC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147809788
-}
-},
-{
-"name": "func_8004FFC8",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147811272
-}
-},
-{
-"name": "func_80051558",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147816792
-}
-},
-{
-"name": "func_80051E10",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147819024
-}
-},
-{
-"name": "func_80052B38",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147822392
-}
-},
-{
-"name": "func_80054350",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147828560
-}
-},
-{
-"name": "func_80055788",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147833736
-}
-},
-{
-"name": "func_80055F00",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147835648
-}
-},
-{
-"name": "func_800563E8",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147836904
-}
-},
-{
 "name": "func_800563F4",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147836916
 }
 },
 {
-"name": "func_80056760",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147837792
-}
-},
-{
 "name": "func_80056764",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147837796
 }
 },
 {
-"name": "func_80056BE0",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147838944
-}
-},
-{
 "name": "func_80056BE4",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147838948
 }
@@ -77911,7 +77663,7 @@
 {
 "name": "func_80056FF4",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147839988
 }
@@ -77919,39 +77671,23 @@
 {
 "name": "func_80057544",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147841348
 }
 },
 {
-"name": "func_8005793C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147842364
-}
-},
-{
 "name": "func_80057944",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147842372
 }
 },
 {
-"name": "func_80057E60",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147843680
-}
-},
-{
 "name": "func_80057E64",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147843684
 }
@@ -77959,23 +77695,15 @@
 {
 "name": "func_80058304",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147844868
 }
 },
 {
-"name": "func_8005891C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147846428
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147850572
 }
@@ -77983,7 +77711,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865540
 }
@@ -77991,7 +77719,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865556
 }
@@ -77999,7 +77727,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865572
 }
@@ -78007,7 +77735,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865588
 }
@@ -78015,7 +77743,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865604
 }
@@ -78023,7 +77751,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147865620
 }
@@ -78031,7 +77759,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147866688
 }
@@ -78039,7 +77767,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147866704
 }
@@ -78047,7 +77775,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147866720
 }
@@ -78055,7 +77783,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147867572
 }
@@ -78063,7 +77791,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147902960
 }
@@ -78071,7 +77799,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147902976
 }
@@ -78079,7 +77807,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147902992
 }
@@ -78087,7 +77815,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147903008
 }
@@ -78095,7 +77823,7 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147917956
 }
@@ -78103,14 +77831,14 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147918700
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "gamevs",
 "progress_categories": [
 "gamevs"
@@ -91858,29 +91586,29 @@
 {
 "name": "stop/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 376,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 360,
+"matched_code": 360,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 33,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 29,
+"matched_functions": 29,
+"matched_functions_percent": 100.0,
+"complete_code": 360,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644152
 }
@@ -91888,7 +91616,7 @@
 {
 "name": "getFontAddress",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644168
 }
@@ -91896,7 +91624,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644184
 }
@@ -91904,7 +91632,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644200
 }
@@ -91912,7 +91640,7 @@
 {
 "name": "func_80027338",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644216
 }
@@ -91920,7 +91648,7 @@
 {
 "name": "func_800274B8",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644600
 }
@@ -91928,7 +91656,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644616
 }
@@ -91936,7 +91664,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644632
 }
@@ -91944,7 +91672,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644648
 }
@@ -91952,7 +91680,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644664
 }
@@ -91960,7 +91688,7 @@
 {
 "name": "func_80027508",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147644680
 }
@@ -91968,7 +91696,7 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147656220
 }
@@ -91976,7 +91704,7 @@
 {
 "name": "debugFontMemset",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147658804
 }
@@ -91984,47 +91712,15 @@
 {
 "name": "debugFontStrlen",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147658820
 }
 },
 {
-"name": "func_80031464",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147685476
-}
-},
-{
-"name": "func_80031D14",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147687700
-}
-},
-{
-"name": "func_80032A3C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147691068
-}
-},
-{
-"name": "func_80033E4C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147696204
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147696480
 }
@@ -92032,7 +91728,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711448
 }
@@ -92040,7 +91736,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711464
 }
@@ -92048,7 +91744,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711480
 }
@@ -92056,7 +91752,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711496
 }
@@ -92064,7 +91760,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711512
 }
@@ -92072,7 +91768,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147711528
 }
@@ -92080,7 +91776,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712596
 }
@@ -92088,7 +91784,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712612
 }
@@ -92096,7 +91792,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147712628
 }
@@ -92104,7 +91800,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147713480
 }
@@ -92112,7 +91808,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147747040
 }
@@ -92120,7 +91816,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147747056
 }
@@ -92128,7 +91824,7 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147762004
 }
@@ -92136,14 +91832,14 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147762468
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "stop",
 "progress_categories": [
 "stop"
@@ -115190,29 +114886,29 @@
 {
 "name": "missel/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 704,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 640,
+"matched_code": 640,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 71,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 55,
+"matched_functions": 55,
+"matched_functions_percent": 100.0,
+"complete_code": 640,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147638268
 }
@@ -115220,7 +114916,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749252
 }
@@ -115228,7 +114924,7 @@
 {
 "name": "func_80040D94",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749268
 }
@@ -115236,7 +114932,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749284
 }
@@ -115244,7 +114940,7 @@
 {
 "name": "cardSeek",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749300
 }
@@ -115252,7 +114948,7 @@
 {
 "name": "cardClose",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749316
 }
@@ -115260,7 +114956,7 @@
 {
 "name": "cardFileWrite",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749332
 }
@@ -115268,7 +114964,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749348
 }
@@ -115276,7 +114972,7 @@
 {
 "name": "InitPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749364
 }
@@ -115284,7 +114980,7 @@
 {
 "name": "cardDelete",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749380
 }
@@ -115292,7 +114988,7 @@
 {
 "name": "cardFormat",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749396
 }
@@ -115300,7 +114996,7 @@
 {
 "name": "StartPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749780
 }
@@ -115308,7 +115004,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749796
 }
@@ -115316,7 +115012,7 @@
 {
 "name": "cardCheck",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749812
 }
@@ -115324,7 +115020,7 @@
 {
 "name": "cardNextFile",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749828
 }
@@ -115332,7 +115028,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749844
 }
@@ -115340,7 +115036,7 @@
 {
 "name": "cardFileRead",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749860
 }
@@ -115348,7 +115044,7 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749876
 }
@@ -115356,7 +115052,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749892
 }
@@ -115364,7 +115060,7 @@
 {
 "name": "cardOpen",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749908
 }
@@ -115372,7 +115068,7 @@
 {
 "name": "cardFirstFile",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749924
 }
@@ -115380,7 +115076,7 @@
 {
 "name": "cardAppend",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749940
 }
@@ -115388,7 +115084,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749956
 }
@@ -115396,7 +115092,7 @@
 {
 "name": "cardCopy",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749972
 }
@@ -115404,7 +115100,7 @@
 {
 "name": "cardLoad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147749988
 }
@@ -115412,7 +115108,7 @@
 {
 "name": "cardInfo",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750004
 }
@@ -115420,7 +115116,7 @@
 {
 "name": "cardSetPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750020
 }
@@ -115428,7 +115124,7 @@
 {
 "name": "cardWriteSector",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750036
 }
@@ -115436,7 +115132,7 @@
 {
 "name": "cardInit",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750052
 }
@@ -115444,7 +115140,7 @@
 {
 "name": "cardStart",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750068
 }
@@ -115452,7 +115148,7 @@
 {
 "name": "cardSetup",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750084
 }
@@ -115460,7 +115156,7 @@
 {
 "name": "cardWait",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147750100
 }
@@ -115468,7 +115164,7 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147761640
 }
@@ -115476,111 +115172,31 @@
 {
 "name": "biosTmdMemset",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147767700
 }
 },
 {
-"name": "func_80052574",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147820916
-}
-},
-{
-"name": "func_80052AE4",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147822308
-}
-},
-{
-"name": "func_8005307C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147823740
-}
-},
-{
-"name": "func_800536D8",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147825368
-}
-},
-{
-"name": "func_80054E5C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147831388
-}
-},
-{
-"name": "func_80055B84",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147834756
-}
-},
-{
-"name": "func_80057524",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147841316
-}
-},
-{
-"name": "func_80057A0C",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147842572
-}
-},
-{
 "name": "func_80057A18",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147842584
 }
 },
 {
-"name": "func_80057D84",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147843460
-}
-},
-{
 "name": "func_80057D88",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147843464
 }
 },
 {
-"name": "func_80058204",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147844612
-}
-},
-{
 "name": "func_80058208",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147844616
 }
@@ -115588,71 +115204,31 @@
 {
 "name": "func_80058618",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147845656
 }
 },
 {
-"name": "func_80059014",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147848212
-}
-},
-{
-"name": "func_80059554",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147849556
-}
-},
-{
-"name": "func_80059ABC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147850940
-}
-},
-{
 "name": "func_8005A0F8",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147852536
 }
 },
 {
-"name": "func_8005A4F0",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147853552
-}
-},
-{
 "name": "func_8005A4F8",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147853560
 }
 },
 {
-"name": "func_8005AA14",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147854868
-}
-},
-{
 "name": "func_8005AA18",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147854872
 }
@@ -115660,23 +115236,15 @@
 {
 "name": "func_8005AEB8",
 "size": 8,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147856056
 }
 },
 {
-"name": "func_8005B4D0",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147857616
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147861760
 }
@@ -115684,7 +115252,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876728
 }
@@ -115692,7 +115260,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876744
 }
@@ -115700,7 +115268,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876760
 }
@@ -115708,7 +115276,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876776
 }
@@ -115716,7 +115284,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876792
 }
@@ -115724,7 +115292,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147876808
 }
@@ -115732,7 +115300,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147877876
 }
@@ -115740,7 +115308,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147877892
 }
@@ -115748,7 +115316,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147877908
 }
@@ -115756,7 +115324,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147878760
 }
@@ -115764,7 +115332,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147918364
 }
@@ -115772,14 +115340,14 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147933312
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "missel",
 "progress_categories": [
 "missel"
@@ -133735,29 +133303,29 @@
 {
 "name": "tittle/asm",
 "measures": {
-"fuzzy_match_percent": 0.0,
-"total_code": 604,
-"matched_code": 0,
-"matched_code_percent": 0.0,
+"fuzzy_match_percent": 100.0,
+"total_code": 588,
+"matched_code": 588,
+"matched_code_percent": 100.0,
 "total_data": 0,
 "matched_data": 0,
 "matched_data_percent": 100.0,
-"total_functions": 52,
-"matched_functions": 0,
-"matched_functions_percent": 0.0,
-"complete_code": 0,
-"complete_code_percent": 0.0,
+"total_functions": 48,
+"matched_functions": 48,
+"matched_functions_percent": 100.0,
+"complete_code": 588,
+"complete_code_percent": 100.0,
 "complete_data": 0,
 "complete_data_percent": 100.0,
 "total_units": 1,
-"complete_units": 0
+"complete_units": 1
 },
 "sections": [],
 "functions": [
 {
 "name": "_start",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702872
 }
@@ -133765,7 +133333,7 @@
 {
 "name": "disableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702888
 }
@@ -133773,7 +133341,7 @@
 {
 "name": "getFontAddress",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702904
 }
@@ -133781,7 +133349,7 @@
 {
 "name": "EnterCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702920
 }
@@ -133789,7 +133357,7 @@
 {
 "name": "cardSeek",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702936
 }
@@ -133797,7 +133365,7 @@
 {
 "name": "cardClose",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702952
 }
@@ -133805,7 +133373,7 @@
 {
 "name": "cardFileWrite",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702968
 }
@@ -133813,7 +133381,7 @@
 {
 "name": "enableSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147702984
 }
@@ -133821,7 +133389,7 @@
 {
 "name": "InitPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703000
 }
@@ -133829,7 +133397,7 @@
 {
 "name": "cardDelete",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703016
 }
@@ -133837,7 +133405,7 @@
 {
 "name": "cardFormat",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703032
 }
@@ -133845,7 +133413,7 @@
 {
 "name": "StartPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703416
 }
@@ -133853,7 +133421,7 @@
 {
 "name": "ChangeClearPAD",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703432
 }
@@ -133861,7 +133429,7 @@
 {
 "name": "cardCheck",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703448
 }
@@ -133869,7 +133437,7 @@
 {
 "name": "cardNextFile",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703464
 }
@@ -133877,7 +133445,7 @@
 {
 "name": "openSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703480
 }
@@ -133885,7 +133453,7 @@
 {
 "name": "cardFileRead",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703496
 }
@@ -133893,7 +133461,7 @@
 {
 "name": "testSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703512
 }
@@ -133901,7 +133469,7 @@
 {
 "name": "ExitCriticalSection",
 "size": 16,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703528
 }
@@ -133909,7 +133477,7 @@
 {
 "name": "cardOpen",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703544
 }
@@ -133917,7 +133485,7 @@
 {
 "name": "cardFirstFile",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703560
 }
@@ -133925,7 +133493,7 @@
 {
 "name": "cardAppend",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703576
 }
@@ -133933,7 +133501,7 @@
 {
 "name": "bootPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703592
 }
@@ -133941,7 +133509,7 @@
 {
 "name": "cardCopy",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703608
 }
@@ -133949,7 +133517,7 @@
 {
 "name": "cardLoad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703624
 }
@@ -133957,7 +133525,7 @@
 {
 "name": "cardInfo",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703640
 }
@@ -133965,7 +133533,7 @@
 {
 "name": "cardSetPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703656
 }
@@ -133973,7 +133541,7 @@
 {
 "name": "cardWriteSector",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703672
 }
@@ -133981,7 +133549,7 @@
 {
 "name": "cardInit",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703688
 }
@@ -133989,7 +133557,7 @@
 {
 "name": "cardStart",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703704
 }
@@ -133997,7 +133565,7 @@
 {
 "name": "cardSetup",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703720
 }
@@ -134005,7 +133573,7 @@
 {
 "name": "cardWait",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147703736
 }
@@ -134013,7 +133581,7 @@
 {
 "name": "biosGpuCommand49",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147715276
 }
@@ -134021,7 +133589,7 @@
 {
 "name": "debugFontMemset",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147717860
 }
@@ -134029,47 +133597,15 @@
 {
 "name": "debugFontStrlen",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147717876
 }
 },
 {
-"name": "func_8003FB14",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147744532
-}
-},
-{
-"name": "func_800403C4",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147746756
-}
-},
-{
-"name": "func_800410EC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147750124
-}
-},
-{
-"name": "func_800424FC",
-"size": 4,
-"fuzzy_match_percent": 0.0,
-"metadata": {
-"virtual_address": 2147755260
-}
-},
-{
 "name": "DeliverEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147755536
 }
@@ -134077,7 +133613,7 @@
 {
 "name": "biosHookEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770504
 }
@@ -134085,7 +133621,7 @@
 {
 "name": "biosResetEntryInterrupt",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770520
 }
@@ -134093,7 +133629,7 @@
 {
 "name": "biosChangeClearCounter",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770536
 }
@@ -134101,7 +133637,7 @@
 {
 "name": "biosFlushCache",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770552
 }
@@ -134109,7 +133645,7 @@
 {
 "name": "biosReturnFromException",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770568
 }
@@ -134117,7 +133653,7 @@
 {
 "name": "biosSetJump",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147770584
 }
@@ -134125,7 +133661,7 @@
 {
 "name": "biosReadPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147771652
 }
@@ -134133,7 +133669,7 @@
 {
 "name": "biosStopPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147771668
 }
@@ -134141,7 +133677,7 @@
 {
 "name": "biosInitPad",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147771684
 }
@@ -134149,7 +133685,7 @@
 {
 "name": "biosVSyncPrintf",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147772536
 }
@@ -134157,7 +133693,7 @@
 {
 "name": "closeSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147811544
 }
@@ -134165,14 +133701,14 @@
 {
 "name": "waitSpuEvent",
 "size": 12,
-"fuzzy_match_percent": 0.0,
+"fuzzy_match_percent": 100.0,
 "metadata": {
 "virtual_address": 2147826492
 }
 }
 ],
 "metadata": {
-"complete": false,
+"complete": true,
 "module_name": "tittle",
 "progress_categories": [
 "tittle"
@@ -134780,20 +134316,20 @@
 "name": "main",
 "measures": {
 "total_code": 24428,
-"matched_code": 24028,
+"matched_code": 24428,
 "total_data": 42188,
 "matched_data": 11416,
 "total_functions": 123,
-"matched_functions": 105,
-"complete_code": 24028,
+"matched_functions": 123,
+"complete_code": 24428,
 "complete_data": 11416,
 "total_units": 58,
-"complete_units": 50,
-"fuzzy_match_percent": 98.36253479613558,
-"matched_code_percent": 98.36253479613558,
+"complete_units": 51,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 27.059827439082202,
-"matched_functions_percent": 85.36585365853658,
-"complete_code_percent": 98.36253479613558,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 27.059827439082202
 }
 },
@@ -134801,21 +134337,21 @@
 "id": "loader",
 "name": "loader",
 "measures": {
-"total_code": 134660,
-"matched_code": 134264,
+"total_code": 134648,
+"matched_code": 134648,
 "total_data": 177238,
 "matched_data": 12906,
-"total_functions": 592,
-"matched_functions": 558,
-"complete_code": 134264,
+"total_functions": 589,
+"matched_functions": 589,
+"complete_code": 134648,
 "complete_data": 12906,
 "total_units": 257,
-"complete_units": 243,
-"fuzzy_match_percent": 99.70592603594237,
-"matched_code_percent": 99.70592603594237,
+"complete_units": 244,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 7.281734165359573,
-"matched_functions_percent": 94.25675675675676,
-"complete_code_percent": 99.70592603594237,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 7.281734165359573
 }
 },
@@ -134823,21 +134359,21 @@
 "id": "movie",
 "name": "movie",
 "measures": {
-"total_code": 87708,
-"matched_code": 87404,
+"total_code": 87704,
+"matched_code": 87704,
 "total_data": 510601,
 "matched_data": 5033,
-"total_functions": 385,
-"matched_functions": 360,
-"complete_code": 87404,
+"total_functions": 384,
+"matched_functions": 384,
+"complete_code": 87704,
 "complete_data": 5033,
 "total_units": 180,
-"complete_units": 172,
-"fuzzy_match_percent": 99.65339535732203,
-"matched_code_percent": 99.65339535732203,
+"complete_units": 173,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 0.9857011639225148,
-"matched_functions_percent": 93.50649350649351,
-"complete_code_percent": 99.65339535732203,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 0.9857011639225148
 }
 },
@@ -134845,21 +134381,21 @@
 "id": "game",
 "name": "game",
 "measures": {
-"total_code": 378204,
-"matched_code": 377744,
+"total_code": 378144,
+"matched_code": 378144,
 "total_data": 502360,
 "matched_data": 7044,
-"total_functions": 1121,
-"matched_functions": 1071,
-"complete_code": 377744,
+"total_functions": 1106,
+"matched_functions": 1106,
+"complete_code": 378144,
 "complete_data": 7044,
 "total_units": 648,
-"complete_units": 625,
-"fuzzy_match_percent": 99.87837251853497,
-"matched_code_percent": 99.87837251853497,
+"complete_units": 626,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 1.402181702364838,
-"matched_functions_percent": 95.53969669937555,
-"complete_code_percent": 99.87837251853497,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 1.402181702364838
 }
 },
@@ -134867,21 +134403,21 @@
 "id": "gamevs",
 "name": "gamevs",
 "measures": {
-"total_code": 286452,
-"matched_code": 285992,
+"total_code": 286392,
+"matched_code": 286392,
 "total_data": 516608,
 "matched_data": 6380,
-"total_functions": 946,
-"matched_functions": 896,
-"complete_code": 285992,
+"total_functions": 931,
+"matched_functions": 931,
+"complete_code": 286392,
 "complete_data": 6380,
 "total_units": 499,
-"complete_units": 481,
-"fuzzy_match_percent": 99.83941463142168,
-"matched_code_percent": 99.83941463142168,
+"complete_units": 482,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 1.234978939544103,
-"matched_functions_percent": 94.71458773784356,
-"complete_code_percent": 99.83941463142168,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 1.234978939544103
 }
 },
@@ -134889,21 +134425,21 @@
 "id": "stop",
 "name": "stop",
 "measures": {
-"total_code": 131540,
-"matched_code": 131164,
+"total_code": 131524,
+"matched_code": 131524,
 "total_data": 302516,
 "matched_data": 5660,
-"total_functions": 640,
-"matched_functions": 607,
-"complete_code": 131164,
+"total_functions": 636,
+"matched_functions": 636,
+"complete_code": 131524,
 "complete_data": 5660,
 "total_units": 267,
-"complete_units": 256,
-"fuzzy_match_percent": 99.71415538999544,
-"matched_code_percent": 99.71415538999544,
+"complete_units": 257,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 1.8709754194819448,
-"matched_functions_percent": 94.84375,
-"complete_code_percent": 99.71415538999544,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 1.8709754194819448
 }
 },
@@ -134911,21 +134447,21 @@
 "id": "missel",
 "name": "missel",
 "measures": {
-"total_code": 295568,
-"matched_code": 294864,
+"total_code": 295504,
+"matched_code": 295504,
 "total_data": 401904,
 "matched_data": 6508,
-"total_functions": 1094,
-"matched_functions": 1023,
-"complete_code": 294864,
+"total_functions": 1078,
+"matched_functions": 1078,
+"complete_code": 295504,
 "complete_data": 6508,
 "total_units": 476,
-"complete_units": 446,
-"fuzzy_match_percent": 99.76181454013967,
-"matched_code_percent": 99.76181454013967,
+"complete_units": 447,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 1.6192921692742546,
-"matched_functions_percent": 93.51005484460694,
-"complete_code_percent": 99.76181454013967,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 1.6192921692742546
 }
 },
@@ -134933,21 +134469,21 @@
 "id": "tittle",
 "name": "tittle",
 "measures": {
-"total_code": 195476,
-"matched_code": 194872,
+"total_code": 195460,
+"matched_code": 195460,
 "total_data": 996852,
 "matched_data": 5884,
-"total_functions": 813,
-"matched_functions": 761,
-"complete_code": 194872,
+"total_functions": 809,
+"matched_functions": 809,
+"complete_code": 195460,
 "complete_data": 5884,
 "total_units": 351,
-"complete_units": 334,
-"fuzzy_match_percent": 99.69101066115533,
-"matched_code_percent": 99.69101066115533,
+"complete_units": 335,
+"fuzzy_match_percent": 100.0,
+"matched_code_percent": 100.0,
 "matched_data_percent": 0.5902581326014293,
-"matched_functions_percent": 93.60393603936039,
-"complete_code_percent": 99.69101066115533,
+"matched_functions_percent": 100.0,
+"complete_code_percent": 100.0,
 "complete_data_percent": 0.5902581326014293
 }
 }

@@ -1,0 +1,36 @@
+address	name	size	evidence
+0x80056420	_start	16	startup sets gp and jumps to main
+0x80056430	biosKrom2RawAdd	12	vector B0 selector 51 in delay slot
+0x80056440	EnterCriticalSection	16	critical section syscall with service 1
+0x80056450	biosInitFlightPads	12	vector B0 selector 12 in delay slot
+0x800565D0	biosStartFlightPads	12	vector B0 selector 13 in delay slot
+0x800565E0	ChangeClearPAD	12	vector B0 selector 5B in delay slot
+0x800565F0	ExitCriticalSection	16	critical section syscall with service 2
+0x80056600	bootPrintf	12	vector A0 selector 3F in delay slot
+0x80056610	biosRand	12	vector A0 selector 2F in delay slot
+0x80059A04	biosGpuCommand49	12	vector A0 selector 49 in delay slot
+0x8006D000	func_8006D000	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitF3
+0x8006D370	func_8006D370	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitF4
+0x8006D7F0	func_8006D7F0	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitG3
+0x8006DC00	func_8006DC00	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitG4
+0x8006E150	func_8006E150	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitFT3
+0x8006E550	func_8006E550	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitFT4
+0x8006EA70	func_8006EA70	8	scratch offset 0x60 and zero depth before fallthrough to gsSplitGT3
+0x8006EF10	func_8006EF10	8	scratch offset 0x78 and zero depth before fallthrough to gsSplitGT4
+0x80070558	DeliverEvent	12	vector B0 selector 07 in delay slot
+0x80073FD0	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
+0x80073FE0	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot
+0x80073FF0	biosChangeClearCounter	12	vector C0 selector 0A in delay slot
+0x80074000	biosFlushCache	12	vector A0 selector 72 in delay slot
+0x80074010	biosReturnFromException	12	vector B0 selector 17 in delay slot
+0x80074020	biosSetJump	12	vector A0 selector 13 in delay slot
+0x8007444C	biosReadPad	12	vector B0 selector 16 in delay slot
+0x8007445C	biosStopPad	12	vector B0 selector 14 in delay slot
+0x8007446C	biosInitPad	12	vector B0 selector 15 in delay slot
+0x800747C0	biosVSyncPrintf	12	vector B0 selector 3F in delay slot
+0x8007D1FC	disableSpuEvent	12	vector B0 selector 09 in delay slot
+0x8007D20C	enableSpuEvent	12	vector B0 selector 0C in delay slot
+0x8007D21C	closeSpuEvent	12	vector B0 selector 0D in delay slot
+0x8007D22C	openSpuEvent	12	vector B0 selector 08 in delay slot
+0x80080C90	waitSpuEvent	12	vector B0 selector 0A in delay slot
+0x80080F78	testSpuEvent	12	vector B0 selector 0B in delay slot

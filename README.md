@@ -10,21 +10,22 @@ the AIRCOMBAT disc dated 1995-08-22. The boot executable has SHA-1
 [![non-asset data](https://api.decmp.dev/badge/phoenix-nagase/scorpion.svg?label=non-asset%20data&category=nonasset&measure=matched_data_percent&version=SLUS_000.01)](https://decmp.dev/phoenix-nagase/scorpion?version=SLUS_000.01&category=nonasset)
 
 Each check covers the loadable image and the complete executable with its
-regenerated PS-X EXE header. Unconverted code builds from locally generated
-assembly. Counts include each copy of shared routines and may change as
-function boundaries are refined. See the [remaining assembly](docs/build.md#runtime-and-graphics-assembly)
-for a breakdown.
+regenerated PS-X EXE header. Matched code includes 1,530,332 bytes from
+C units and 3,472 bytes of [reviewed assembly](docs/build.md#runtime-and-graphics-assembly).
+The original disc supplies the assembly locally. Alignment words are
+outside the function count. Shared routines count once per linked copy.
+See the [remaining work](docs/roadmap.md) for data and naming priorities.
 
-| Program | Disc file | Exact | In C | Named |
+| Program | Disc file | Exact | Matched | Named |
 | --- | --- | --- | --- | --- |
-| main | `SLUS_000.01` | ✅ | 105 / 123 functions, 24,028 / 24,428 bytes | 122 / 123 functions |
-| loader | `X/LOADER.EXE` | ✅ | 558 / 592 functions, 134,264 / 134,660 bytes | 587 / 592 functions |
-| movie | `X/MOVIE.EXE` | ✅ | 360 / 385 functions, 87,404 / 87,708 bytes | 384 / 385 functions |
-| game | `X/GAME.EXE` | ✅ | 1,071 / 1,121 functions, 377,744 / 378,204 bytes | 1,090 / 1,121 functions |
-| gamevs | `X/GAMEVS.EXE` | ✅ | 896 / 946 functions, 285,992 / 286,452 bytes | 914 / 946 functions |
-| stop | `X/STOP.EXE` | ✅ | 607 / 640 functions, 131,164 / 131,540 bytes | 632 / 640 functions |
-| missel | `X/MISSEL.EXE` | ✅ | 1,023 / 1,094 functions, 294,864 / 295,568 bytes | 1,002 / 1,094 functions |
-| tittle | `X/TITTLE.EXE` | ✅ | 761 / 813 functions, 194,872 / 195,476 bytes | 805 / 813 functions |
+| main | `SLUS_000.01` | ✅ | 123 / 123 functions, 24,428 / 24,428 bytes | 122 / 123 functions |
+| loader | `X/LOADER.EXE` | ✅ | 589 / 589 functions, 134,648 / 134,648 bytes | 587 / 589 functions |
+| movie | `X/MOVIE.EXE` | ✅ | 384 / 384 functions, 87,704 / 87,704 bytes | 384 / 384 functions |
+| game | `X/GAME.EXE` | ✅ | 1,106 / 1,106 functions, 378,144 / 378,144 bytes | 1,090 / 1,106 functions |
+| gamevs | `X/GAMEVS.EXE` | ✅ | 931 / 931 functions, 286,392 / 286,392 bytes | 914 / 931 functions |
+| stop | `X/STOP.EXE` | ✅ | 636 / 636 functions, 131,524 / 131,524 bytes | 632 / 636 functions |
+| missel | `X/MISSEL.EXE` | ✅ | 1,078 / 1,078 functions, 295,504 / 295,504 bytes | 1,002 / 1,078 functions |
+| tittle | `X/TITTLE.EXE` | ✅ | 809 / 809 functions, 195,460 / 195,460 bytes | 805 / 809 functions |
 
 Run `make report` to verify all eight programs and refresh both this table
 and [the US progress report](progress/SLUS_000.01.json). Commit both updates

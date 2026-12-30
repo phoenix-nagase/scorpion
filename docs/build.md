@@ -411,8 +411,13 @@ Keep the copy when comparing the linked image. Run
 
 ### Runtime and graphics assembly
 
-The code total counts repeated copies in each program. The following
-entries remain in local assembly and contribute to the denominator.
+The US report counts 1,533,804 matched code bytes. C objects account
+for 5,381 entries and 1,530,332 bytes. The remaining 275 entries are
+handwritten assembly. The `config/usa/hasm.<program>.tsv` inventories
+record the linked address, symbol, size and evidence for each. Stagecoach
+checks the first three fields against the standalone ELF functions.
+A duplicate or stale entry fails report generation. A newly split
+function needs its own review before it can earn assembly credit.
 
 | Kind | Entries | Bytes | Why they remain |
 | --- | ---: | ---: | --- |
@@ -420,8 +425,7 @@ entries remain in local assembly and contribute to the denominator.
 | Startup | 8 | 300 | The boot program has 188 bytes of initialization. Seven 16-byte entries set gp and jump to main. |
 | Critical sections | 16 | 256 | Each program has two syscall wrappers. |
 | Subdivision entries | 24 | 192 | Eight two-instruction entries per graphics program initialize the scratch pointer and recursion depth before falling into the existing C routine. |
-| Isolated no-ops | 58 | 232 | The splitter counts these four-byte regions as separate functions. |
-| **Total** | **333** | **3,704** | |
+| **Total** | **275** | **3,472** | |
 
 Keep the alternate entries separate when testing changes to function
 boundaries. For example, GAME 0x8006D000 sets up the first call while
@@ -429,9 +433,17 @@ recursive calls enter `gsSplitF3` directly at 0x8006D008. A standalone C
 wrapper would introduce a second call or return. Changing how these
 entries or the isolated no-ops are classified would affect the report.
 
-All 58 four-byte entries are the first word in a generated assembly
-segment following a C unit. For example, MOVIE has three zero words at
-`0x8002484C` before the first BIOS wrapper. Only the first word has a
-function label. The zero words between adjacent 12-byte BIOS wrappers
-are already outside the function sizes. Review the split boundaries
-before treating any of these labels as independent entry points.
+### Text padding
+
+[The padding list](../config/usa/text_padding.tsv) covers 58 zero words
+previously labeled as separate functions. Each begins an assembly split
+immediately after a return and its delay slot. The original images have
+no direct branch, jump or stored absolute pointer to these addresses.
+For example, MOVIE has three zero words at `0x8002484C` before the first
+BIOS wrapper. Only the first had a function label.
+
+After splat, `scripts/text_padding.py` keeps the word and global symbol
+but removes its function type and size. A stale address or changed
+instruction fails the split. These 232 bytes stay in the image outside
+the code totals, just like the alignment words between BIOS wrappers.
+Run `make split` before `make report` after changing these boundaries.

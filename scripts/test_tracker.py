@@ -28,6 +28,32 @@ class TrackerTests(unittest.TestCase):
                 self.assertEqual(categories[c["id"]][key], c["measures"][key])
         self.assertEqual(len(report["units"]), len({u["name"] for u in report["units"]}))
 
+    def test_reviewed_assembly(self):
+        # CI has the published function identities but no local disc.
+        reviewed = set()
+        for path in INVENTORY.parent.glob("hasm.*.tsv"):
+            program = path.stem.split(".")[1]
+            with path.open() as stream:
+                for row in csv.DictReader(stream, delimiter="\t"):
+                    key = (program, int(row["address"], 0), row["name"], int(row["size"]))
+                    self.assertTrue(row["evidence"].strip())
+                    self.assertNotIn(key, reviewed)
+                    reviewed.add(key)
+        self.assertTrue(reviewed)
+        credited = set()
+        entries = set()
+        for unit in self.raw["units"]:
+            program = unit["metadata"]["module_name"]
+            for f in unit["functions"]:
+                addr = f["metadata"]["virtual_address"]
+                entries.add((program, addr))
+                if unit["name"] == program + "/asm" and f["fuzzy_match_percent"] == 100:
+                    credited.add((program, addr, f["name"], f["size"]))
+        self.assertEqual(credited, reviewed)
+        with INVENTORY.with_name("text_padding.tsv").open() as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                self.assertNotIn((row["program"], int(row["address"], 0)), entries)
+
     def test_status_table(self):
         raw = {"categories": [{"id": "game", "measures": {
             "matched_functions": 8, "total_functions": 10,

@@ -1,0 +1,19 @@
+address	name	size	evidence
+0x800139B0	_start	188	boot entry clears BSS and sets stack and global pointers
+0x80014C40	EnterCriticalSection	16	critical section syscall with service 1
+0x80014C50	InitHeap	12	vector A0 selector 39 in delay slot
+0x80014C60	Exec	12	vector A0 selector 43 in delay slot
+0x80014C70	bootPrintf	12	vector A0 selector 3F in delay slot
+0x80014C80	biosExit	12	vector B0 selector 38 in delay slot
+0x800170D0	DeliverEvent	12	vector B0 selector 07 in delay slot
+0x80017AE8	biosStrcmp	12	vector A0 selector 17 in delay slot
+0x80017AF8	biosStrncmp	12	vector A0 selector 18 in delay slot
+0x80018BF4	ExitCriticalSection	16	critical section syscall with service 2
+0x80019248	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
+0x80019258	ChangeClearPAD	12	vector B0 selector 5B in delay slot
+0x80019268	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot
+0x80019278	biosChangeClearCounter	12	vector C0 selector 0A in delay slot
+0x80019288	biosFlushCache	12	vector A0 selector 72 in delay slot
+0x80019298	biosReturnFromException	12	vector B0 selector 17 in delay slot
+0x800192A8	biosSetJump	12	vector A0 selector 13 in delay slot
+0x80019940	biosVSyncPrintf	12	vector B0 selector 3F in delay slot

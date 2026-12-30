@@ -457,6 +457,7 @@ split:
 	    rm -rf asm/$(REGION)/$$p $(CONFIG)/$$p.ld; \
 	    $(PYTHON) -m splat split $(CONFIG)/$$p.yaml; \
 	done
+	@$(PYTHON) scripts/text_padding.py
 
 # Secondary programs contain SDK division traps decoded as tge by splat.
 # Accept that encoding for generated assembly only. Keep C on R3000.

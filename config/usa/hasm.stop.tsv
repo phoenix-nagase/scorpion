@@ -1,0 +1,30 @@
+address	name	size	evidence
+0x800272F8	_start	16	startup sets gp and jumps to main
+0x80027308	getFontAddress	12	vector B0 selector 51 in delay slot
+0x80027318	EnterCriticalSection	16	critical section syscall with service 1
+0x80027328	enableSpuEvent	12	vector B0 selector 0C in delay slot
+0x80027338	func_80027338	12	vector B0 selector 12 in delay slot
+0x800274B8	func_800274B8	12	vector B0 selector 13 in delay slot
+0x800274C8	ChangeClearPAD	12	vector B0 selector 5B in delay slot
+0x800274D8	openSpuEvent	12	vector B0 selector 08 in delay slot
+0x800274E8	ExitCriticalSection	16	critical section syscall with service 2
+0x800274F8	bootPrintf	12	vector A0 selector 3F in delay slot
+0x80027508	func_80027508	12	vector B0 selector 38 in delay slot
+0x8002A21C	biosGpuCommand49	12	vector A0 selector 49 in delay slot
+0x8002AC34	debugFontMemset	12	vector A0 selector 2B in delay slot
+0x8002AC44	debugFontStrlen	12	vector A0 selector 1B in delay slot
+0x80033F60	DeliverEvent	12	vector B0 selector 07 in delay slot
+0x800379D8	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
+0x800379E8	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot
+0x800379F8	biosChangeClearCounter	12	vector C0 selector 0A in delay slot
+0x80037A08	biosFlushCache	12	vector A0 selector 72 in delay slot
+0x80037A18	biosReturnFromException	12	vector B0 selector 17 in delay slot
+0x80037A28	biosSetJump	12	vector A0 selector 13 in delay slot
+0x80037E54	biosReadPad	12	vector B0 selector 16 in delay slot
+0x80037E64	biosStopPad	12	vector B0 selector 14 in delay slot
+0x80037E74	biosInitPad	12	vector B0 selector 15 in delay slot
+0x800381C8	biosVSyncPrintf	12	vector B0 selector 3F in delay slot
+0x800404E0	disableSpuEvent	12	vector B0 selector 09 in delay slot
+0x800404F0	closeSpuEvent	12	vector B0 selector 0D in delay slot
+0x80043F54	waitSpuEvent	12	vector B0 selector 0A in delay slot
+0x80044124	testSpuEvent	12	vector B0 selector 0B in delay slot

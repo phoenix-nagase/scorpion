@@ -1,0 +1,32 @@
+address	name	size	evidence
+0x80024030	_start	16	startup sets gp and jumps to main
+0x8002B4C8	InitPAD	12	vector B0 selector 12 in delay slot
+0x8002B648	StartPAD	12	vector B0 selector 13 in delay slot
+0x8002B658	ChangeClearPAD	12	vector B0 selector 5B in delay slot
+0x8002B668	biosSeedRandom	12	vector A0 selector 30 in delay slot
+0x8002B678	bootPrintf	12	vector A0 selector 3F in delay slot
+0x8002B688	biosRandom	12	vector A0 selector 2F in delay slot
+0x8002B698	biosB0_38	12	vector B0 selector 38 in delay slot
+0x8002E3AC	biosGpuCommand49	12	vector A0 selector 49 in delay slot
+0x80030238	biosTmdMemset	12	vector A0 selector 2B in delay slot
+0x80035E18	DeliverEvent	12	vector B0 selector 07 in delay slot
+0x80036830	biosStrcmp	12	vector A0 selector 17 in delay slot
+0x80036840	biosStrncmp	12	vector A0 selector 18 in delay slot
+0x8003793C	EnterCriticalSection	16	critical section syscall with service 1
+0x8003794C	ExitCriticalSection	16	critical section syscall with service 2
+0x80037FA0	biosHookEntryInterrupt	12	vector B0 selector 19 in delay slot
+0x80037FB0	biosResetEntryInterrupt	12	vector B0 selector 18 in delay slot
+0x80037FC0	biosChangeClearCounter	12	vector C0 selector 0A in delay slot
+0x80037FD0	biosFlushCache	12	vector A0 selector 72 in delay slot
+0x80037FE0	biosReturnFromException	12	vector B0 selector 17 in delay slot
+0x80037FF0	biosSetJump	12	vector A0 selector 13 in delay slot
+0x8003841C	biosReadPad	12	vector B0 selector 16 in delay slot
+0x8003842C	biosStopPad	12	vector B0 selector 14 in delay slot
+0x8003843C	biosInitPad	12	vector B0 selector 15 in delay slot
+0x80038790	biosVSyncPrintf	12	vector B0 selector 3F in delay slot
+0x80041120	disableSpuEvent	12	vector B0 selector 09 in delay slot
+0x80041130	enableSpuEvent	12	vector B0 selector 0C in delay slot
+0x80041140	closeSpuEvent	12	vector B0 selector 0D in delay slot
+0x80041150	openSpuEvent	12	vector B0 selector 08 in delay slot
+0x80044BB4	waitSpuEvent	12	vector B0 selector 0A in delay slot
+0x80044D84	testSpuEvent	12	vector B0 selector 0B in delay slot
