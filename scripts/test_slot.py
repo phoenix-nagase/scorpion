@@ -11,6 +11,26 @@ class SlotTest(unittest.TestCase):
     kill = "\taddu\t$4,$4,$2\n\tli\t$3,0x000fffff\n"
     target = "$L4:\n" + load
 
+    def test_scaled_loop_index(self):
+        shift = "\tsll\t$2,$17,2\n"
+        entry = "\t.ent\tf\n$L9:\n" + shift
+        body = ("\taddu\t$2,$2,$17\n$L8:\n\taddu\t$17,$17,1\n"
+                "\tslt\t$2,$17,64\n")
+        edge = "\tbne\t$2,$0,$L9\n"
+        tail = (" #APP\n #NO_APP\n\tsll\t$3,$19,3\n\tsubu\t$3,$3,$19\n"
+                "\tsll\t$2,$3,3\n")
+        source = entry + body + edge + tail
+        expected = (entry + "$L9_scaled:\n" + body + "\t.set\tnoreorder\n"
+                    "\tbne\t$2,$0,$L9_scaled\n" + shift + "\t.set\treorder\n" + tail)
+        self.assertEqual(prepare(source), expected)
+        self.assertEqual(prepare(expected), expected)
+        for old, new in (("bne", "bnel"), ("$17,2", "$16,2"), ("$17,64", "$18,64"),
+                         ("$3,$19,3", "$3,$2,3"), ("$2,$3,3", "$4,$3,3"),
+                         ("$L8:", "$L9_scaled:"), ("$L8:", "\t.end\tf"),
+                         ("$L8:", "\t.set\tnoreorder"), (shift, "\tnop\n" + shift)):
+            changed = source.replace(old, new)
+            self.assertEqual(prepare(changed), changed)
+
     def test_common_constant(self):
         text = self.head + self.load + self.jump + self.target
         result = prepare(text)

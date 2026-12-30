@@ -374,3 +374,25 @@ into a comparison's branch slot. Run `scripts/test_slot.py` and
 `scripts/test_packet.py` with Python when editing the passes. Always
 check the complete images as well, since probes can leave relocations
 unverified.
+
+The root lookup helpers use the GTE leading-sign-bit count, round it down
+to an even number and normalize the input before indexing a signed
+halfword table. Keep the trapping arithmetic and both shifts. The packet
+pass fills the local jump and return slots. The versus world-sprite
+loop uses the slot pass to start scaling the next index on its back edge.
+
+### Parked matches
+
+| Program and address | Current obstacle | Next check |
+| --- | --- | --- |
+| GAME `8005D200` and four copies | Rotated sprite fast path matches 315 of 319 words. A load of `gGsOffsetY` follows a packet store in the candidate. | Check aliasing before advancing the load across the store. |
+| GAME `80038FD8` | The flight unpacker reverses a byte load and the frame adjustment. | Verify the base is independent of the stack before extending entry scheduling. |
+| GAMEVS `800357D8`, `800358C0` | Register allocation differs in the unpacking pair. | Compare live ranges with the GAME unpacker. |
+| MISSEL `8002630C`, `80039AA8` | Controller loop allocation and pointer copies around frame setup differ. | Check the input loop separately from the frame. |
+| LOADER `80039108`, `8003ADAC` and copies | The bank index and note-bend intermediates use different registers. | Compare index widths and sign extension before tuning scheduling. |
+| GAME `80067898`, `80067938` and copies | Matrix stack diagnostics save the link in scratch memory and split address loads across delay slots. | Verify both overflow and underflow paths, including the relocation pairs. |
+
+The larger unconverted gameplay routines include the camera switch,
+enemy and projectile updates, horizon drawing and both target displays.
+MOVIE still has variable-length decoding helpers. Runtime and BIOS entry
+stubs remain in local assembly.

@@ -102,6 +102,28 @@ def schedule_plane(match):
             "\tnop\n\t.set\treorder\n\t.set at\n")
 
 
+# In the root lookup the right shift uses a constant which the other
+# path can safely load too. That path only uses the normalized index.
+ROOT_SHIFT = re.compile(
+    r"(?m)^(\tsll\t\$12,\$4,\$11\n #APP\n #NO_APP\n)\tj\t(\$L\d+)\n"
+    r"(\$L\d+:\n #APP\n)(\taddiu \$11,\$0,24\n)"
+    r"(?=\tsub \$11,\$11,\$10\n #NO_APP\n\tsra\t\$12,\$4,\$11\n"
+    r" #APP\n #NO_APP\n\2:\n #APP\n\taddi \$12,\$12,-64\n)"
+)
+ROOT_RETURN = re.compile(
+    r"(?m)^(\taddiu \$2,\$0,(?:0|-1)\n) #NO_APP\n\$L\d+:\n"
+    r"\tj\t\$31\n(?=\t\.end\tgs(?:LengthRoot|FixedRoot|InverseLength)\n)"
+)
+
+
+def root_slots(text):
+    text = ROOT_SHIFT.sub(r"\1\t.set\tnoreorder\n\tbeq\t$0,$0,\2\n"
+                          r"\3\4\t.set\treorder\n", text)
+    text = re.sub(r"(?m)^(\tsrl\t\$2,\$13,\$9\n)\tj\t\$31\n(?=\$L\d+:\n)",
+                  r"\t.set\tnoreorder\n\tj\t$31\n\1\t.set\treorder\n", text)
+    return ROOT_RETURN.sub(r"\t.set\tnoreorder\n\tj\t$31\n\1 #NO_APP\n\t.set\treorder\n", text)
+
+
 def prepare(text):
     text = PLANE.sub(schedule_plane, text)
     text = re.sub(r"(?m)^(\taddu\t\$6,\$6,-1\n #APP\n #NO_APP\n)\tj\t(\$L\d+)\n"
@@ -117,7 +139,7 @@ def prepare(text):
     text = re.sub(r"(?m)^(\tbne\t\$24,\$0,\$L\d+\n)\tj\t(\$L\d+)\n"
                   r"(?=\$L\d+:\n\taddu\t\$4,\$4,\d+\n(?:[^\n]*\n){1,12}\2:\n)",
                   r"\1\tbeq\t$0,$0,\2\n", text)
-    return separate_exit(direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text))))
+    return root_slots(separate_exit(direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text)))))
 
 
 if __name__ == "__main__":

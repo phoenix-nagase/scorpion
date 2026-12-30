@@ -4,7 +4,7 @@
 extern int gStopDrawError, gStopBuffer;
 extern SelectionOT gStopOT[];
 extern void func_8002D9FC(TitleSprite *, SelectionOT *, int);
-extern void func_8002BABC(TitleSprite *, SelectionOT *, int);
+extern void GsSortSprite(TitleSprite *, SelectionOT *, int);
 
 void drawStopObject(MenuObject *obj) {
     int i, index, y;
@@ -39,7 +39,7 @@ void drawStopObject(MenuObject *obj) {
         for (i = 0; i < list->count; i++) {
             if (row->state == 1) {
                 row->sprite.y = y;
-                func_8002BABC(&row->sprite, &gStopOT[gStopBuffer], 0);
+                GsSortSprite(&row->sprite, &gStopOT[gStopBuffer], 0);
             }
             row = row->next;
             y += 18;

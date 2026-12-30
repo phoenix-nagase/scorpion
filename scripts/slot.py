@@ -125,7 +125,43 @@ def space_pairs(text):
     return PAIR.sub(lambda m: m[1] + ("\tnop\n" if int(m[3]) == int(m[5]) + 3 else ""), text)
 
 
+# The loop index is incremented before a non-likely branch. Its scaled
+# value can replace the comparison result in the delay slot if the exit
+# path overwrites that result before any read. Keep the shift at the
+# original entry for the initial iteration and any other predecessors.
+BACK_EDGE = re.compile(
+    r"(?m)^\taddu\t(?P<idx>\$1[6-9]),(?P=idx),1\n"
+    r"\tslt\t\$2,(?P=idx),[1-9][0-9]{0,3}\n"
+    r"(?P<branch>\tbne\t\$2,\$0,(?P<target>\$L\d+)\n)"
+    r"(?=(?: #APP\n #NO_APP\n)?\tsll\t\$3,(?P<source>\$1[6-9]),[1-9]\n"
+    r"\tsubu\t\$3,\$3,(?P=source)\n\tsll\t\$2,\$3,[1-9]\n)"
+)
+
+
+def schedule_back_edges(text):
+    for m in reversed(list(BACK_EDGE.finditer(text))):
+        head = text[:m.start()]
+        if head.rfind('\t.set\tnoreorder') > head.rfind('\t.set\treorder'):
+            continue
+        label = m['target']
+        after = label + '_scaled'
+        if after in text or text.count(label + ':\n') != 1:
+            continue
+        shift = f"\tsll\t$2,{m['idx']},2\n"
+        entry = label + ':\n' + shift
+        pos = head.rfind('\n' + entry)
+        if pos < 0 or '\t.end\t' in head[pos:]:
+            continue
+        pos += 1 + len(entry)
+        branch = m['branch'].replace(label, after)
+        text = (text[:pos] + after + ':\n' + text[pos:m.start('branch')] +
+                '\t.set\tnoreorder\n' + branch + shift + '\t.set\treorder\n' +
+                text[m.end():])
+    return text
+
+
 def prepare(text):
+    text = schedule_back_edges(text)
     text = schedule_spill(text)
     text = BOUNDS.sub(schedule_bounds, text)
     text = TAIL.sub(schedule_frame, ENTRY.sub(schedule_frame, text))

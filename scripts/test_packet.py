@@ -79,6 +79,25 @@ class PacketSchedule(unittest.TestCase):
         source = "\taddu\t$6,$6,-1\n #APP\n #NO_APP\n\tj\t$L9\n$L8:\n\tnop\n$L9:\n"
         self.assertEqual(prepare(source), source.replace("j\t", "beq\t$0,$0,"))
 
+    def test_root_shift(self):
+        left = "\tsll\t$12,$4,$11\n #APP\n #NO_APP\n"
+        right = ("$L3:\n #APP\n\taddiu $11,$0,24\n\tsub $11,$11,$10\n #NO_APP\n"
+                 "\tsra\t$12,$4,$11\n #APP\n #NO_APP\n$L4:\n #APP\n\taddi $12,$12,-64\n")
+        source = left + "\tj\t$L4\n" + right
+        result = prepare(source)
+        self.assertIn("\tbeq\t$0,$0,$L4\n$L3:\n #APP\n\taddiu $11,$0,24\n", result)
+        self.assertEqual(prepare(result), result)
+        for changed in (source.replace("$L4:", "$L5:"), source.replace("24", "25")):
+            self.assertEqual(prepare(changed), changed)
+
+    def test_root_return(self):
+        source = ("\tsrl\t$2,$13,$9\n\tj\t$L6\n$L2:\n #APP\n\taddiu $2,$0,0\n"
+                  " #NO_APP\n$L6:\n\tj\t$31\n\t.end\tgsFixedRoot\n")
+        result = prepare(source)
+        self.assertIn("\tj\t$31\n\tsrl\t$2,$13,$9\n", result)
+        self.assertIn("\tj\t$31\n\taddiu $2,$0,0\n", result)
+        self.assertEqual(prepare(result), result)
+
     def test_leaf(self):
         source = "\tj\t$L3\n$L2:\n\tmove\t$2,$0\n$L3:\n\tj\t$31\n\t.end\tleaf\n"
         self.assertEqual(prepare(source), source.replace("j\t$L3", "j\t$31"))

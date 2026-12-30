@@ -121,13 +121,16 @@ O1_UNITS := game/place_terrain game/heading_tape game/horizon_polys game/mission
             game/mission_failure game/wait_pilot_frame game/mission_two game/get_terrain_height \
             game/threat_display game/target_panel game/find_wingman game/grid_model_flags \
             game/play_positioned_sounds game/engine_sound game/project_objects game/link_player_model \
-            game/draw_flight_models game/mission_action_one game/update_attachments tittle/sound_test \
+            game/draw_flight_models game/mission_action_one game/update_attachments game/active_flight \
+            game/update_small_objects game/mission_behavior game/player_object game/choose_pilot_state \
+            game/fire_pilot_weapons game/opponent_range game/find_aim_target tittle/sound_test \
             tittle/menu_ports stop/menu_ports shared/clear_sector tittle/print_hex \
-            gamevs/free_object gamevs/select_quad gamevs/nearest_threat gamevs/choose_vs_mesh \
-            gamevs/selection_effects gamevs/versus_frame gamevs/active_flight gamevs/animate_fade \
-            gamevs/animate_tint gamevs/vs_missile gamevs/selection_models gamevs/select_round \
-            gamevs/versus_controls gamevs/draw_ratings gamevs/selection_state gamevs/animate_change \
-            gamevs/engine_sound gamevs/prepare_view gamevs/init_vs_flight \
+            tittle/unpack gamevs/free_object gamevs/select_quad gamevs/nearest_threat \
+            gamevs/choose_vs_mesh gamevs/selection_effects gamevs/versus_frame gamevs/active_flight \
+            gamevs/animate_fade gamevs/animate_tint gamevs/vs_missile gamevs/selection_models \
+            gamevs/select_round gamevs/versus_controls gamevs/draw_ratings gamevs/selection_state \
+            gamevs/animate_change gamevs/engine_sound gamevs/prepare_view gamevs/init_vs_flight \
+            gamevs/threat_display gamevs/draw_objects gamevs/world_sprites \
             game/init_mission_world gamevs/init_versus_world game/map_models gamevs/map_models \
             game/clear_mission_state gamevs/clear_header game/mission_object game/init_wingman \
             game/pilot_limits game/view_angles game/check_terrain gamevs/check_obstacles \
@@ -305,17 +308,18 @@ $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/
 
 O2_UNITS := missel/memory_heading missel/memory_rows missel/shop_text shared/counter_stop \
             shared/gs_map_model shared/gs_link_object4 shared/gs_light_mode shared/gs_view_clip \
-            shared/gs_draw_env missel/stock_apply shared/gte_flat3 shared/gte_grad3 \
-            shared/gte_flat4 shared/gte_unlit4 shared/gte_clip shared/gte_shaded \
-            shared/gte_visible shared/gte_emit shared/gte_texture3 shared/gte_texture4 \
-            shared/gte_quad missel/gte_ft3 missel/gte_gt3 missel/gte_ft4 \
-            missel/gte_gt4 missel/gte_f3 missel/gte_g3 missel/gte_f4 \
-            missel/gte_g4 shared/gte_lit3 shared/gte_lit4 shared/gte_lit_tex3 \
-            shared/gte_lit_tex4 missel/gte_lit3 missel/gte_lit4 missel/gte_lit_tex3 \
-            missel/gte_lit_tex4 shared/gte_long shared/gs_split_f3 shared/gs_split_f4 \
-            shared/gs_split_g3 shared/gs_split_g4 shared/gs_split_ft3 shared/gs_split_ft4 \
-            shared/gs_split_gt3 shared/gs_split_gt4 shared/gte_color4 shared/gte_color_tex4 \
-            shared/sequence_parameter \
+            shared/gs_draw_env missel/stock_apply missel/bar_init shared/gte_flat3 \
+            shared/gte_grad3 shared/gte_flat4 shared/gte_unlit4 shared/gte_clip \
+            shared/gte_shaded shared/gte_visible shared/gte_emit shared/gte_texture3 \
+            shared/gte_texture4 shared/gte_quad missel/gte_ft3 missel/gte_gt3 \
+            missel/gte_ft4 missel/gte_gt4 missel/gte_f3 missel/gte_g3 \
+            missel/gte_f4 missel/gte_g4 shared/gte_lit3 shared/gte_lit4 \
+            shared/gte_lit_tex3 shared/gte_lit_tex4 missel/gte_lit3 missel/gte_lit4 \
+            missel/gte_lit_tex3 missel/gte_lit_tex4 shared/gte_long shared/gs_split_f3 \
+            shared/gs_split_f4 shared/gs_split_g3 shared/gs_split_g4 shared/gs_split_ft3 \
+            shared/gs_split_ft4 shared/gs_split_gt3 shared/gs_split_gt4 shared/gte_color4 \
+            shared/gte_color_tex4 shared/sequence_parameter shared/gs_sort_sprite shared/gte_normalize \
+            shared/gte_roots shared/gte_count \
             missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
             missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
             missel/view_init missel/difficulty missel/bar_draw missel/memory_toggle \
@@ -454,11 +458,14 @@ EPILOGUE_UNITS := game/place_terrain game/heading_tape game/horizon_polys game/m
             game/mission_two game/get_terrain_height game/threat_display game/target_panel \
             game/grid_model_flags game/play_positioned_sounds game/engine_sound game/project_objects \
             game/link_player_model game/draw_flight_models game/mission_action_one game/update_attachments \
-            gamevs/free_object gamevs/select_quad gamevs/nearest_threat gamevs/choose_vs_mesh \
-            gamevs/selection_effects gamevs/versus_frame gamevs/active_flight gamevs/animate_fade \
-            gamevs/animate_tint gamevs/vs_missile gamevs/selection_models gamevs/select_round \
-            gamevs/versus_controls gamevs/draw_ratings gamevs/selection_state gamevs/animate_change \
-            gamevs/engine_sound gamevs/prepare_view gamevs/init_vs_flight shared/clear_sector \
+            game/active_flight game/update_small_objects game/player_object game/choose_pilot_state \
+            game/fire_pilot_weapons game/opponent_range game/find_aim_target gamevs/free_object \
+            gamevs/select_quad gamevs/nearest_threat gamevs/choose_vs_mesh gamevs/selection_effects \
+            gamevs/versus_frame gamevs/active_flight gamevs/animate_fade gamevs/animate_tint \
+            gamevs/vs_missile gamevs/selection_models gamevs/select_round gamevs/versus_controls \
+            gamevs/draw_ratings gamevs/selection_state gamevs/animate_change gamevs/engine_sound \
+            gamevs/prepare_view gamevs/init_vs_flight gamevs/threat_display gamevs/draw_objects \
+            gamevs/world_sprites shared/clear_sector \
             game/init_mission_world gamevs/init_versus_world game/map_models gamevs/map_models \
             game/mission_object game/init_wingman game/view_angles game/check_terrain \
             gamevs/check_obstacles gamevs/compute_velocity game/draw_player_model game/init_flight_resources \
@@ -540,7 +547,7 @@ PROLOGUE_UNITS := game/place_terrain game/mission_lights game/run_alt_ending gam
             gamevs/active_flight gamevs/animate_fade gamevs/animate_tint gamevs/vs_missile \
             gamevs/selection_models gamevs/select_round gamevs/versus_controls gamevs/draw_ratings \
             gamevs/selection_state gamevs/animate_change gamevs/engine_sound gamevs/prepare_view \
-            gamevs/init_vs_flight \
+            gamevs/init_vs_flight gamevs/threat_display gamevs/draw_objects gamevs/world_sprites \
             game/map_models game/init_wingman game/stage_palettes game/debug_steering \
             game/threat_warning gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile \
             gamevs/vs_missile_hit gamevs/vs_shot_hit game/missile_hit game/shot_hit \
@@ -579,8 +586,9 @@ $(BUILD)/src/missel/task_bodies.c.o: GP_EXTERNS := gSelectionZeroPoint
 EXPAND_UNITS := game/place_terrain game/heading_tape game/ending_number game/ending_score \
             game/crash_aircraft game/crash_wide_aircraft game/threat_display game/play_positioned_sounds \
             game/engine_sound game/project_objects game/draw_flight_models game/mission_action_one \
-            game/update_attachments gamevs/active_flight gamevs/vs_missile gamevs/select_round \
-            gamevs/engine_sound gamevs/prepare_view gamevs/init_vs_flight \
+            game/update_attachments game/fire_pilot_weapons gamevs/active_flight gamevs/vs_missile \
+            gamevs/select_round gamevs/engine_sound gamevs/prepare_view gamevs/init_vs_flight \
+            gamevs/threat_display gamevs/draw_objects gamevs/world_sprites \
             game/mission_object game/view_angles game/check_terrain gamevs/check_obstacles \
             gamevs/compute_velocity game/draw_player_model game/stage_palettes game/flight_input \
             gamevs/flight_input game/hud_warnings gamevs/hud_warnings gamevs/vs_missile_hit \
@@ -605,7 +613,7 @@ $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
 COMMON_G4 := shared/gs_map_model shared/gs_link_object4 shared/gs_light_mode shared/gs_view_clip \
             shared/gs_draw_env missel/memory_heading missel/memory_rows missel/shop_text \
-            missel/stock_apply \
+            missel/stock_apply missel/bar_init \
             missel/shop_seek missel/shop_init missel/hangar_init missel/stock_ctl \
             missel/stock_price missel/stock_view missel/shop_alt missel/stock_init \
             missel/view_init missel/difficulty missel/bar_draw missel/memory_toggle \
@@ -687,14 +695,15 @@ PACKET_OBJECTS := $(addprefix $(BUILD)/src/,$(addsuffix .c.o, shared/gte_flat3 s
         missel/gte_lit4 missel/gte_lit_tex3 missel/gte_lit_tex4 shared/gte_long \
         shared/gs_split_f3 shared/gs_split_f4 shared/gs_split_g3 shared/gs_split_g4 \
         shared/gs_split_ft3 shared/gs_split_ft4 shared/gs_split_gt3 shared/gs_split_gt4 \
-        shared/gte_color4 shared/gte_color_tex4))
+        shared/gte_color4 shared/gte_color_tex4 shared/gs_sort_sprite shared/gte_normalize \
+        shared/gte_roots))
 $(PACKET_OBJECTS): scripts/packet.py src/shared/gte_packet.h include/gte_macros.inc
 $(PACKET_OBJECTS): CC1FLAGS += -fno-schedule-insns -fno-schedule-insns2
 $(PACKET_OBJECTS): SCHEDULE_PACKET := 1
 
 SLOT_OBJECTS := $(addprefix $(BUILD)/src/,$(addsuffix .c.o, game/place_terrain game/heading_tape game/mission_completion game/get_terrain_height \
         game/wait_pilot_frame game/mission_two game/engine_sound game/link_player_model \
-        tittle/print_hex shared/sequence_parameter))
+        tittle/print_hex shared/sequence_parameter gamevs/world_sprites))
 $(SLOT_OBJECTS): scripts/slot.py
 $(SLOT_OBJECTS): SCHEDULE_SLOT := 1
 
@@ -709,6 +718,9 @@ $(SPLIT_POLYGONS): CC1FLAGS += -fno-delayed-branch
 $(SPLIT_POLYGONS): src/shared/gs_divide.h src/shared/gs_split.h
 
 $(BUILD)/src/tittle/print_hex.c.o: SLOT_OPTIONS := --space-pairs
+
+$(BUILD)/src/shared/gte_roots.c.o: CC1FLAGS += -fno-delayed-branch
+$(BUILD)/src/shared/gs_sort_sprite.c.o: src/shared/gs_ordering.h
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c

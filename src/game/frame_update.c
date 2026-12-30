@@ -7,8 +7,8 @@ extern void placeTerrain(void);
 extern void updateEngineSound(void);
 extern void projectFlightObjects(void);
 extern void updateStagePalettes(void);
-extern void func_80038420(void);
-extern void func_8003A6BC(void);
+extern void updateSmallObjects(void);
+extern void findAimTarget(void);
 extern void drawFlightHud(void);
 extern s32 gsActiveBuffer(void);
 extern void gsSetWorkBase(void *);
@@ -49,9 +49,9 @@ void updateMissionFrame(void) {
         i++;
         obj[5] = -1;
     }
-    func_8003A6BC();
+    findAimTarget();
     updateObjects();
-    func_80038420();
+    updateSmallObjects();
     updateEffects();
     func_80029AA8();
     placeTerrain();
