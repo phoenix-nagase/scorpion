@@ -42,6 +42,30 @@ class SlotTest(unittest.TestCase):
                      text.replace("li\t$3", "li\t$2", 1)):
             self.assertEqual(prepare(case), case)
 
+    def test_frame_load(self):
+        head = "\t.fmask\t0x00000000,0\n"
+        push = "\tsubu\t$sp,$sp,128\n"
+        load = "\tlw\t$3,gMode\n"
+        tail = "\tli\t$2,0x00000001\n"
+        text = head + push + load + tail
+        self.assertEqual(prepare(text), head + load + push + tail)
+        for case in (text.replace("128", "32768"), text.replace("gMode", "4($sp)"),
+                     text.replace("$3", "$sp"), text.replace(head, "")):
+            self.assertEqual(prepare(case), case)
+
+    def test_return_load(self):
+        op = "\tori\t$2,$2,0x0001\n"
+        load = "\tlw\t$31,16($sp)\n"
+        pop = "\taddu\t$sp,$sp,24\n"
+        ret = "\tj\t$31\n"
+        for tail in (pop + ret, "\t.set\tnoreorder\n" + ret + pop + "\t.set\treorder\n"):
+            tail += "\t.end\tf\n"
+            text = op + load + tail
+            self.assertEqual(prepare(text), load + op + tail)
+            for case in (text.replace("16", "24"), text.replace("16", "13"),
+                         text.replace("$2", "$31"), text.replace("0001", "10000")):
+                self.assertEqual(prepare(case), case)
+
 
 if __name__ == '__main__':
     unittest.main()

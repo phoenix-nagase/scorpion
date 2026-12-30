@@ -50,7 +50,7 @@ segments:
       - [0x159C, asm, after_stream]
       - [0x1898, c, shared/root_counter]
       - [0x196C, c, shared/counter_irq]
-      - [0x19A0, asm, after_counter_irq]
+      - [0x19A0, c, shared/counter_stop]
       - [0x19D4, c, shared/reset_counter]
       - [0x1A08, asm, after_reset_counter]
       - [0x1A18, c, movie/dct]

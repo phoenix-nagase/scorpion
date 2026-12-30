@@ -23,7 +23,7 @@ void resetStopSettings(void) {
 extern void initStopScreen(void), stopSoundCounter(int);
 extern int repeatStopPad(void);
 extern void runStopFrame(void), updateMenuPlaylist(void);
-extern void stopSoundTick(void), closeSoundDriver(void), func_80027450(void);
+extern void stopSoundTick(void), closeSoundDriver(void), disableCounterIrq(void);
 extern void stopPadState(void), StopCallback(void);
 extern int MoveImage(GpuRect *, int, int), ResetGraph(int);
 extern int gMenuCdState, gMenuCdSync, gStopCdActive, gStopPadPressed, gStopDone, gStopFrame;
@@ -62,7 +62,7 @@ void main(void) {
     }
     stopSoundTick();
     closeSoundDriver();
-    func_80027450();
+    disableCounterIrq();
     stopPadState();
     ResetGraph(3);
     StopCallback();

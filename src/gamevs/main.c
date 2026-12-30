@@ -8,12 +8,12 @@ extern void SetGraphDebug(int);
 extern void SsVabClose(int);
 extern void StopCallback(void);
 extern void closeSoundDriver(void);
-extern void func_800244E8(void);
+extern void initVersusControls(void);
 extern s32 selectVersusRound(void);
 extern void runVersusRound(void);
 extern void loadFlightResources(void);
 extern void initFlightPads(void);
-extern void func_8003F94C(int);
+extern void disableCounterIrq(int);
 extern void initDiscPlaylist(void *);
 extern void initVersusSelections(void);
 extern void stopPadState(void);
@@ -28,7 +28,7 @@ void main(void) {
     CdInit();
     initDiscPlaylist(&gFlightPlaylist);
     ResetGraph(0);
-    func_800244E8();
+    initVersusControls();
     loadFlightResources();
     SetGraphDebug(0);
     EnterCriticalSection();
@@ -45,7 +45,7 @@ void main(void) {
     }
     stopSoundTick();
     closeSoundDriver();
-    func_8003F94C(0xF2000001);
+    disableCounterIrq(0xF2000001);
     stopPadState();
     ResetGraph(0);
     StopCallback();

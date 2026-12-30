@@ -33,7 +33,7 @@ extern void buildViewRotation(ViewAngle *, int *);
 extern void gsLoadRotation(int *);
 extern void gsSetParallelLight(int, MenuLight *);
 extern void scaleMissionColor(int, int, int);
-extern void func_8003C960(int);
+extern void GsSetLightMode(int);
 
 void initMenuCamera(void) {
     ViewPoint origin;
@@ -96,5 +96,5 @@ void initMenuLights(void) {
     gMenuLights[2].b = 0;
     gsSetParallelLight(2, &gMenuLights[2]);
     scaleMissionColor(2048, 2048, 2048);
-    func_8003C960(0);
+    GsSetLightMode(0);
 }

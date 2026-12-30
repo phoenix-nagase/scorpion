@@ -36,7 +36,7 @@ void updateDiscQueue(void);
 int VSync(int);
 void stopSoundTick(void);
 void closeSoundDriver(void);
-void func_8002B5E0(u32);
+void disableCounterIrq(u32);
 void stopPadState(void);
 int ResetGraph(int);
 void StopCallback(void);
@@ -121,7 +121,7 @@ int main(void) {
     gLoaderState->program = gLoaderState->nextProgram;
     stopSoundTick();
     closeSoundDriver();
-    func_8002B5E0(0xf2000001);
+    disableCounterIrq(0xf2000001);
     CdSync(0, 0);
     stopPadState();
     ResetGraph(3);

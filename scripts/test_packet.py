@@ -41,6 +41,20 @@ class PacketSchedule(unittest.TestCase):
                 self.assertEqual(prepare(other), other)
 
 
+    def test_winding_pair(self):
+        first = "\tbgtz\t$2,$L5\n"
+        source = first + "\tblez\t$3,$L4\n$L5:\n"
+        self.assertEqual(prepare(source), first + "\tbgtz\t$3,$L5\n\tbeq\t$0,$0,$L4\n$L5:\n")
+        other = source.replace("$L5:", "$L6:")
+        self.assertEqual(prepare(other), other)
+
+    def test_batch_exit(self):
+        source = ("\tbne\t$24,$0,$L11\n\tj\t$L3\n$L7:\n\taddu\t$4,$4,20\n"
+                  "\taddu\t$24,$24,-1\n\tbne\t$24,$0,$L4\n$L3:\n")
+        self.assertEqual(prepare(source), source.replace("j\t", "beq\t$0,$0,"))
+        other = source.replace("$L3:", "$L5:")
+        self.assertEqual(prepare(other), other)
+
     def test_leaf(self):
         source = "\tj\t$L3\n$L2:\n\tmove\t$2,$0\n$L3:\n\tj\t$31\n\t.end\tleaf\n"
         self.assertEqual(prepare(source), source.replace("j\t$L3", "j\t$31"))

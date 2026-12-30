@@ -13,7 +13,7 @@ extern void closeSoundDriver(void);
 extern void runMission(void);
 extern void loadFlightResources(void);
 extern void initFlightPads(void);
-extern void func_80056568(int);
+extern void disableCounterIrq(int);
 extern void initDiscPlaylist(void *);
 extern void restoreMissionConfig(void);
 extern void saveMissionConfig(void);
@@ -44,7 +44,7 @@ void main(void) {
     SsVabClose(gFlightBank);
     stopSoundTick();
     closeSoundDriver();
-    func_80056568(0xF2000001);
+    disableCounterIrq(0xF2000001);
     stopPadState();
     ResetGraph(3);
     StopCallback();

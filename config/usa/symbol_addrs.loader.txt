@@ -86,6 +86,7 @@ InitPAD = 0x8002B4C8; // type:func
 setSoundCounter = 0x8002B4D8; // type:func
 readSoundCounter = 0x8002B574; // type:func
 startSoundCounter = 0x8002B5AC; // type:func
+disableCounterIrq = 0x8002B5E0; // type:func
 stopSoundCounter = 0x8002B614; // type:func
 StartPAD = 0x8002B648; // type:func
 ChangeClearPAD = 0x8002B658; // type:func

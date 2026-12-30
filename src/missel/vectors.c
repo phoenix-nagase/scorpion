@@ -34,7 +34,7 @@ void divideMissionVector(MissionVector *vector, int divisor) {
     vector->z /= divisor;
 }
 
-extern void mapMissionObjects(unsigned int *);
+extern void GsMapModelingData(unsigned int *);
 extern void *func_800475F8(MissionModel *, void *);
 
 void narrowMissionVector(const MissionVector *src, MissionShortVector *dst) {
@@ -46,7 +46,7 @@ void narrowMissionVector(const MissionVector *src, MissionShortVector *dst) {
 unsigned int linkMissionModels(MissionMesh *mesh, MissionModel *models) {
     unsigned int count;
     unsigned int i;
-    mapMissionObjects(&mesh->flags);
+    GsMapModelingData(&mesh->flags);
     count = mesh->count;
     for (i = 0; i < count; i++) {
         linkMissionObject(mesh->data, &models[i], i);

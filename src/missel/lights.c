@@ -6,7 +6,7 @@ typedef struct {
 extern SelectionLight gSelectionLights[3];
 extern void gsSetParallelLight(int, SelectionLight *);
 extern void scaleMissionColor(int, int, int);
-extern void func_8004B624(int);
+extern void GsSetLightMode(int);
 
 void setupSelectionLights(void) {
     gSelectionLights[0].x = 20;
@@ -33,5 +33,5 @@ void setupSelectionLights(void) {
     gSelectionLights[2].b = 96;
     gsSetParallelLight(2, &gSelectionLights[2]);
     scaleMissionColor(0, 0, 0);
-    func_8004B624(0);
+    GsSetLightMode(0);
 }

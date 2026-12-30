@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void scaleMissionColor(int, int, int);
-extern void func_80047E18(int);
+extern void GsSetLightMode(int);
 extern void gsSetParallelLight(int, void *);
 extern u8 D_800E6CD0;
 
@@ -28,5 +28,5 @@ void initVersusLights(void) {
     (*(u8 *)((char *)&D_800E6CD0 + 0x2E)) = 0;
     gsSetParallelLight(2, &D_800E6CD0 + 0x20);
     scaleMissionColor(0x800, 0x800, 0x800);
-    func_80047E18(0);
+    GsSetLightMode(0);
 }

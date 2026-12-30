@@ -41,11 +41,12 @@ extern U gGsFlag30;
     dst = packed << 16; KEEP(dst); dst >>= 13; KEEP(dst); dst += base; KEEP(dst)
 #define HIGH_VERTEX(dst,packed,base) \
     dst = packed >> 16; KEEP(dst); dst <<= 3; KEEP(dst); dst += base; KEEP(dst)
-#define LOAD_LIT() \
+#define LOAD_LIT() LOAD_LIT_VERTICES(); LOW_VERTEX(old,x,normals)
+#define LOAD_LIT_VERTICES() \
     GTE_VERTEX(z); \
     LOW_VERTEX(old,y,verts); GTE_LOAD(2,old,0); GTE_LOAD(3,old,4); \
     HIGH_VERTEX(old,y,verts); GTE_LOAD(4,old,0); GTE_LOAD(5,old,4); \
-    GTE_RUN("rtpt"); LOW_VERTEX(old,x,normals)
+    GTE_RUN("rtpt")
 
 #define PACKET_REGISTERS(dst,n) \
     /* FAKE(asm): preserve SDK register pipeline */ \
@@ -109,5 +110,8 @@ extern U gGsFlag30;
     TWO(bits,base); \
     offset = ot->offset; KEEP(offset); \
     fetch
+
+
+#define LOAD_FACE(i) x = in[i]; y = in[i+1]; z = in[i+2]; THREE(x,y,z)
 
 #endif

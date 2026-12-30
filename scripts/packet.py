@@ -52,13 +52,28 @@ def direct_returns(text):
     return LEAF.sub(direct, text)
 
 
+# The two winding tests share a positive edge. Keep the unconditional
+# rejection after the second test so both accepted faces branch forward.
+PAIR = re.compile(
+    r"(?m)^(\tbgtz\t(\$\d+),(\$L\d+)\n)\tblez\t(\$\d+),(\$L\d+)\n(?=\3:\n)"
+)
+
+
+def separate_exit(text):
+    return PAIR.sub(r"\1\tbgtz\t\4,\3\n\tbeq\t$0,$0,\5\n", text)
+
+
 def prepare(text):
     def fill(match):
         label = re.escape(match["target"])
         if not re.search(r"^" + label + r":\n(?: #(?:NO_)?APP\n)*\tmove\t\$2,\$[467]\n", text[match.end():], re.M):
             return match[0]
         return "\t.set\tnoreorder\n" + match["test"] + match["load"] + "\t.set\treorder\n"
-    return direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text)))
+    # The lit batch loop exits past a short rejected-face path.
+    text = re.sub(r"(?m)^(\tbne\t\$24,\$0,\$L\d+\n)\tj\t(\$L\d+)\n"
+                  r"(?=\$L\d+:\n\taddu\t\$4,\$4,\d+\n(?:[^\n]*\n){1,12}\2:\n)",
+                  r"\1\tbeq\t$0,$0,\2\n", text)
+    return separate_exit(direct_returns(CLIP.sub(split_clip, ENTRY.sub(fill, text))))
 
 
 if __name__ == "__main__":

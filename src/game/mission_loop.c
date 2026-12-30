@@ -12,8 +12,8 @@ extern void runWarningLoop(void);
 extern void runEndingLoop(void);
 extern void runAltEnding(void);
 extern void runEndingFade(void);
-extern s32 func_800272D8(void);
-extern s32 func_800274C4(void);
+extern s32 checkMissionCompletion(void);
+extern s32 checkMissionFailure(void);
 extern void muteFlight(void);
 extern void restoreFlightVolume(void);
 extern void initEndingText(void);
@@ -118,14 +118,14 @@ s32 runMission(void) {
         } else {
             drawPauseFrame();
         }
-        if (func_800272D8()) {
+        if (checkMissionCompletion()) {
             gViewMode = 4;
             gMissionMode = 2;
             *(int *)&D_800EEAF4 = 10;
             *(int *)(&D_800EEAF4 + 8) = 0;
             break;
         }
-        if (func_800274C4()) {
+        if (checkMissionFailure()) {
             gViewMode = 4;
             gMissionMode = 3;
             *(int *)&D_800EEAF4 = 10;

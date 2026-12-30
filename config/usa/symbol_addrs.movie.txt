@@ -15,6 +15,7 @@ ChangeClearPAD = 0x80024888; // type:func
 setSoundCounter = 0x80024898; // type:func
 readSoundCounter = 0x80024934; // type:func
 startSoundCounter = 0x8002496C; // type:func
+disableCounterIrq = 0x800249A0; // type:func
 stopSoundCounter = 0x800249D4; // type:func
 bootPrintf = 0x80024A08; // type:func
 DecDCTReset = 0x80024A18; // type:func

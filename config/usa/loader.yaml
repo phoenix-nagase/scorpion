@@ -89,7 +89,7 @@ segments:
       - [0x82B4, asm, after_pad]
       - [0x84D8, c, shared/root_counter]
       - [0x85AC, c, shared/counter_irq]
-      - [0x85E0, asm, after_counter_irq]
+      - [0x85E0, c, shared/counter_stop]
       - [0x8614, c, shared/reset_counter]
       - [0x8648, asm, after_reset_counter]
       - [0x86A8, c, shared/gpu_reset]

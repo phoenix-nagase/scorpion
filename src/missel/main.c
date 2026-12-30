@@ -4,7 +4,7 @@ extern void ResetCallback(void), initSelection(void), setupSelectionMenu(void), 
 extern void gsSetWorkBase(void *), func_8002630C(void), updateSelectionViews(void), updateSelectionCd(void);
 extern void drawTitleGlyphs(void), advanceSequences(void), drawSelectionLabels(void), drawSelectionCharacters(void);
 extern void flipSelectionBuffers(void), renderSelectionViews(void), stopSoundTick(void), closeSoundDriver(void);
-extern void func_80040F2C(int), stopPadState(void), StopCallback(void);
+extern void disableCounterIrq(int), stopPadState(void), StopCallback(void);
 extern int gsActiveBuffer(void), readSoundCounter(int), VSync(int), ResetGraph(int);
 extern void *func_8004A0F4(void);
 extern void *gSelectionWorkAreas[];
@@ -50,7 +50,7 @@ void main(void) {
     } while (!gSelectionDone);
     stopSoundTick();
     closeSoundDriver();
-    func_80040F2C(0xF2000001);
+    disableCounterIrq(0xF2000001);
     stopPadState();
     ResetGraph(3);
     StopCallback();
