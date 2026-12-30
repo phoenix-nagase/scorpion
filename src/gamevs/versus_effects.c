@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_800286BC(void *);
+extern void clearObjectHeader(void *);
 extern void gsInitCoordinate(int, void *);
 extern void initTransform(void *, int);
 extern u8 D_8008659C;
@@ -22,14 +22,14 @@ void initVersusEffects(void) {
     u8 *item, *base;
 
     initTransform(&gPlayerFlightX, 0x80);
-    func_800286BC(&gPlayerFlights);
+    clearObjectHeader(&gPlayerFlights);
     gsInitCoordinate(0, &D_800DBFA4);
     base = &D_800DC004;
     __asm__("" : "=r"(base) : "0"(base)); /* FAKE(asm): hold the second coordinate as base */
     (*(int *)((char *)base - 0x60)) = 0;
     (*(int *)((char *)base + 0x0)) = 0;
     initTransform(base + 0x304, 0x80);
-    func_800286BC(base + 0x2BC);
+    clearObjectHeader(base + 0x2BC);
     gsInitCoordinate(0, base + 0x368);
     (*(int *)((char *)base + 0x368)) = 0;
     (*(int *)((char *)base + 0x3C8)) = 0;

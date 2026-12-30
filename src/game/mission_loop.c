@@ -19,8 +19,8 @@ extern void restoreFlightVolume(void);
 extern void func_80027958(void);
 extern void initMissionScreen(void);
 extern void func_80027E3C(void);
-extern void func_80028444(void);
-extern void func_800284D0(void);
+extern void initWingman(void);
+extern void initMissionWorld(void);
 extern void func_8002995C(void);
 extern void func_8002E45C(void);
 extern void func_8002E8E4(void);
@@ -81,7 +81,7 @@ s32 runMission(void) {
     gCueDisabled = 1;
     initMissionScreen();
     func_80027E3C();
-    func_800284D0();
+    initMissionWorld();
     SetDispMask(1);
     initView();
     resetSoundSlots();
@@ -89,7 +89,7 @@ s32 runMission(void) {
     func_8002E8E4();
     initHudSprites();
     func_80032320(&gPlayerFlights);
-    func_80028444();
+    initWingman();
     func_8002995C();
     initFlightHud();
     func_8002F510();

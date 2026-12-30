@@ -3,7 +3,7 @@
 
 extern TaskMatrix gGsIdentityMatrix, gGsViewMatrix;
 extern SelectionVector gMenuZeroVector;
-extern void func_80057528(SelectionAngles *, MissionPoint *, int *, int *);
+extern int RotTransPers(SelectionAngles *, MissionPoint *, int *, int *);
 
 void func_80029FDC(SelectionModelNode *node) {
     SelectionVector pos, scale;
@@ -53,7 +53,7 @@ void func_8002A170(SelectionBillboard *node) {
     narrowMissionVector(&pos, &vector);
     SetTransMatrix(&gGsViewMatrix);
     gsLoadRotation(&gGsViewMatrix);
-    func_80057528(&vector, &point, &depth, &flags);
+    RotTransPers(&vector, &point, &depth, &flags);
     node->sprite->x = point.x;
     node->sprite->y = point.y;
 }
@@ -133,7 +133,7 @@ extern SelectionVector gSelectionProjected, gSelectionScale, gSelectionTranslati
 extern SelectionAngles gSelectionProjectionAngles;
 extern SelectionAngles gSelectionProjectionInput;
 extern void func_8005407C(TaskMatrix *, SelectionVector *);
-extern void func_800575A8(SelectionAngles *, SelectionVector *, int *);
+extern void RotTrans(SelectionAngles *, SelectionVector *, int *);
 
 void func_8002A570(SelectionSpriteGroup *g) {
     TaskMatrix matrix;
@@ -162,7 +162,7 @@ void func_8002A570(SelectionSpriteGroup *g) {
         for (i = 0; i < n; i++, nodes++) {
             gSelectionProjectionInput.x = nodes->position.x + x;
             gSelectionProjectionInput.y = nodes->position.y + y;
-            func_800575A8(&gSelectionProjectionInput, &gSelectionProjected, &flags);
+            RotTrans(&gSelectionProjectionInput, &gSelectionProjected, &flags);
             nodes->screen.x = gSelectionProjected.x;
             nodes->screen.y = gSelectionProjected.y;
         }

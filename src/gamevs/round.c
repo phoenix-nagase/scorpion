@@ -3,7 +3,7 @@
 extern void VSync(int);
 extern void updateVersusFrame(void);
 extern void initRoundScreen(void);
-extern void func_80027E20(void);
+extern void initVersusWorld(void);
 extern void func_8002E8FC(int);
 extern void initFlightHud(int); /* PROTO: the caller passes a slot that the HUD initializer ignores */
 extern void initHudSprites(void);
@@ -40,7 +40,7 @@ s32 runVersusRound(void) {
     gTintCounter = 0;
     gCueDisabled = 1;
     initRoundScreen();
-    func_80027E20();
+    initVersusWorld();
     initView();
     resetSoundSlots();
     initHudSprites();

@@ -114,7 +114,11 @@ $(BUILD)/src/loader/dispatch.c.o: EXPORT_SYMBOL := gLoaderFrameCount
 $(BUILD)/src/shared/disc_search.c.o: EXPORT_SYMBOL := gDirectoryFiles
 $(BUILD)/src/shared/disc_directory.c.o: EXPORT_SYMBOL := gDiscDirectories
 
-O1_UNITS := game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
+O1_UNITS := game/init_mission_world gamevs/init_versus_world game/map_models gamevs/map_models \
+            game/clear_mission_state gamevs/clear_header game/mission_object game/init_wingman \
+            gamevs/vs_stats gamevs/dispatch_objects gamevs/vs_projectile gamevs/vs_missile_hit \
+            gamevs/vs_shot_hit \
+            game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
             game/altitude_tape game/reticle_lines game/target_line gamevs/reticle_lines \
@@ -231,7 +235,9 @@ O1_UNITS := game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_
             game/pools gamevs/pools tittle/pair tittle/pair_alt
 O1_OBJECTS := $(O1_UNITS:%=$(BUILD)/src/%.c.o)
 $(O1_OBJECTS): CC1FLAGS += -O1
-SCHEDULED_UNITS := game/speed_tape game/altitude_tape game/reticle_lines gamevs/reticle_lines \
+SCHEDULED_UNITS := game/map_models game/init_wingman gamevs/vs_stats gamevs/vs_projectile \
+            gamevs/vs_missile_hit gamevs/vs_shot_hit \
+            game/speed_tape game/altitude_tape game/reticle_lines gamevs/reticle_lines \
             game/debug_flight game/side_flight game/cue_panel game/hud_marker \
             game/hud_target game/health_panel gamevs/speed_display gamevs/altitude_display \
             game/aim_warning game/hud_gauge game/update_sound_cue game/turns \
@@ -258,7 +264,11 @@ $(SCHEDULED_UNITS:%=$(BUILD)/src/%.c.o) \
 $(BUILD)/src/game/controls.c.o $(BUILD)/src/game/drift.c.o \
 $(BUILD)/src/gamevs/drift.c.o $(BUILD)/src/gamevs/flash.c.o $(BUILD)/src/gamevs/order.c.o: CC1FLAGS += -fschedule-insns2
 
-O2_UNITS := missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
+O2_UNITS := missel/shop_seek missel/shop_init missel/hangar_init shared/gte_set \
+            shared/gte_get shared/gte_io shared/project shared/gte_transform \
+            shared/gte_depth3 shared/gte_square shared/gte_light shared/gte_depth \
+            shared/gte_cross shared/gte_matrix \
+            missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \
             missel/relocate missel/load_model missel/upload_textures missel/map_popup \
@@ -380,7 +390,10 @@ $(BUILD)/%.s.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(filter-out -march=%,$(ASFLAGS)) $(AS_ARCH) -o $@ $<
 
-EPILOGUE_UNITS := game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
+EPILOGUE_UNITS := game/init_mission_world gamevs/init_versus_world game/map_models gamevs/map_models \
+            game/mission_object game/init_wingman gamevs/vs_stats gamevs/dispatch_objects \
+            gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
+            game/pitch_ladder game/target_hud gamevs/pitch_ladder gamevs/target_hud \
             game/hud_number game/closest_opponent gamevs/hud_number gamevs/closest_opponent \
             game/nearby_opponent game/free_opponent gamevs/place_terrain game/speed_tape \
             game/altitude_tape game/reticle_lines game/target_line gamevs/reticle_lines \
@@ -438,7 +451,9 @@ $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): scripts/tails.py
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): SHARE_TAIL := 1
 $(TAIL_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
-PROLOGUE_UNITS := gamevs/hud_number game/hud_target game/health_panel gamevs/speed_display \
+PROLOGUE_UNITS := game/map_models game/init_wingman gamevs/vs_stats gamevs/dispatch_objects \
+            gamevs/vs_projectile gamevs/vs_missile_hit gamevs/vs_shot_hit \
+            gamevs/hud_number game/hud_target game/health_panel gamevs/speed_display \
             gamevs/altitude_display game/aim_warning game/hud_gauge game/update_sound_cue \
             game/prepare_tracking game/turns game/turn_maneuver game/try_split_s \
             game/try_immelmann game/try_climb game/try_dive game/maneuver_four \
@@ -464,7 +479,8 @@ $(BUILD)/src/missel/task_bodies.c.o: tools/gpextern.py
 $(BUILD)/src/missel/task_bodies.c.o: SDATA_G := 4
 $(BUILD)/src/missel/task_bodies.c.o: GP_EXTERNS := gSelectionZeroPoint
 
-EXPAND_UNITS := game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud_number \
+EXPAND_UNITS := game/mission_object gamevs/vs_missile_hit gamevs/vs_shot_hit \
+            game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud_number \
             gamevs/place_terrain game/speed_tape game/altitude_tape game/target_line \
             gamevs/target_line game/create_debris game/scatter_debris game/flight_hud \
             gamevs/flight_hud game/hud_target gamevs/hud_target game/health_panel \
@@ -477,7 +493,8 @@ EXPAND_UNITS := game/pitch_ladder gamevs/pitch_ladder game/hud_number gamevs/hud
             stop/script shared/gs_init_graph tittle/binding_remap shared/sequence_fade gamevs/trail_emitter game/aim_angles game/turret_angles gamevs/aim_angles game/relative_angle gamevs/relative_angle game/guide_attack game/attack_target game/flight_turn game/flight_hit gamevs/flight_turn gamevs/flight_hit game/apply_turn game/flight_bounce gamevs/apply_turn gamevs/flight_bounce game/flight_control gamevs/flight_control game/flight_recovery gamevs/flight_recovery game/crash_motion game/flight_crash gamevs/flight_crash game/stick_motion gamevs/stick_motion gamevs/flight_start game/flight_angles gamevs/flight_angles game/level_pitch game/roll_control gamevs/level_pitch gamevs/roll_control game/draw_decimal gamevs/draw_decimal game/memory_view gamevs/memory_view game/pitch_control game/manual_control gamevs/pitch_control gamevs/manual_control game/gun_burst game/launch_missile gamevs/gun_burst gamevs/launch_missile game/bearing game/warning_tiles gamevs/bearing gamevs/warning_tiles game/bomb_attack game/trail_object game/rotating_object game/compute_velocity game/terrain_bounds shared/disc_play
 $(EXPAND_UNITS:%=$(BUILD)/src/%.c.o): MASPSXFLAGS += --expand-div
 
-COMMON_G4 := missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
+COMMON_G4 := missel/shop_seek missel/shop_init missel/hangar_init \
+            missel/shop_overlay missel/shop_crosshair missel/wheel_animation missel/shop_motion \
             missel/shop_child missel/shop_cursor missel/shop_labels missel/shop_reveal \
             missel/shop_hint missel/shop_banner missel/shop_panel missel/unpack \
             missel/relocate missel/load_model missel/upload_textures missel/map_popup \
@@ -534,6 +551,9 @@ $(BUILD)/src/loader/flight.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -ma
 
 $(BUILD)/src/shared/seq_init.c.o: MASPSXFLAGS = --aspsx-version=2.09 --expand-div -G$(SDATA_G)
 $(BUILD)/src/shared/seq_init.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+
+$(filter $(BUILD)/src/shared/gte_%.c.o,$(O2_OBJECTS)): include/gte_io.h include/gte_macros.inc
+$(BUILD)/src/shared/project.c.o: include/gte_io.h include/gte_macros.inc
 
 # cpp -> cc1 -> maspsx (Sony's ASPSX) -> gas.
 $(BUILD)/%.c.o: %.c
