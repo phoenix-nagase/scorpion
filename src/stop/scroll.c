@@ -1,7 +1,7 @@
 #include "stop_menu.h"
 
 extern void blitStopRow(StopList *, StopRow *, int);
-extern const MenuOpcode gStopOpcodes[];
+#include "opcodes.h"
 extern MenuObject *gStopImageScript;
 extern MenuObject gStopTextCode[], gStopImageCode[];
 extern TitlePart gStopImage;

@@ -15,11 +15,13 @@ still unknown.
 
 ## Phase 13 · Storage and data
 
-The non-asset report credits 1,134,835 of 2,282,479 bytes (49.72%).
-The 1,167,788 bytes of reviewed embedded assets are tracked separately.
+The non-asset report credits 1,135,075 of 2,281,955 bytes (49.74%).
+The 1,168,312 bytes of reviewed embedded assets are tracked separately.
 [The recovered buffers](build.md#checking-recovered-storage) account
 for 1,073,924 bytes. The MOVIE mixer, position and controller data
-account for another 80 bytes.
+account for another 80 bytes. The [STOP tables](../regional/stop/README.md)
+recover 240 bytes of pointers and script records. The 524 bytes of
+scrolling text they reference count as assets.
 
 | Program | Unmatched BSS including small BSS | Unmatched initialized data including read-only data | Unnamed data addresses |
 | --- | ---: | ---: | ---: |
@@ -28,16 +30,16 @@ account for another 80 bytes.
 | MOVIE | 9,640 | 79,556 | 47 |
 | GAME | 184,604 | 39,560 | 580 |
 | GAMEVS | 182,664 | 32,524 | 472 |
-| STOP | Unknown | 29,832 | 15 |
+| STOP | Unknown | 29,068 | 12 |
 | MISSEL | 210,576 | 113,560 | 629 |
 | TITTLE | 109,128 | 36,340 | 296 |
-| **Tracked total** | **773,828** | **373,816** | **2,199** |
+| **Tracked total** | **773,828** | **373,052** | **2,196** |
 
 Start with MISSEL's menu tables and object pools. Compare the paired
 GAME and GAMEVS object layouts next. The remaining initialized bytes
-include 348,764 writable and 25,052 read-only bytes. Keep the
+include 348,524 writable and 24,528 read-only bytes. Keep the
 [asset inventory](../config/usa/assets.tsv) synchronized with split
-boundaries. Stagecoach finds names for 4,525 of 6,724 linked data
+boundaries. Stagecoach finds names for 4,527 of 6,723 linked data
 addresses, including shared copies.
 
 STOP's BSS extent is parked. All three regions have a zero length

@@ -1,4 +1,5 @@
 #include "stop_menu.h"
+#include "lines.h"
 
 void initStopRows(MenuObject *obj) {
     int i, j;

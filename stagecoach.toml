@@ -53,7 +53,8 @@ bss = 0x80072894
 [programs.stop]
 load = 0x80023000
 gp = 0x8008CF1C
-end = 0x8008D000
+# Inferred address limit for twins only. STOP has no header BSS allocation.
+end = 0x800970CC
 text = [0x80023EE8, 0x80044134]
 entry = 0x800272F8
 bss = 0x0

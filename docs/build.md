@@ -113,8 +113,10 @@ order, call destinations and the complete linked images establish the
 correspondence. SDK names and prototypes are inferred from the binaries.
 
 STOP has callback storage beyond its padded image. The symbol pins reflect
-its observed accesses. The full cleared range is still unknown, so twins
-can miss routines whose references fall outside the configured end.
+its observed accesses. The [regional checks](../regional/stop/README.md)
+support an exclusive upper bound of 0x800970CC for address classification.
+This raises strict GAME to STOP twins from 397 to 567. Keep the header's
+zero BSS fields until runtime evidence establishes the cleared range.
 
 ### Shared callbacks and LOADER small data
 

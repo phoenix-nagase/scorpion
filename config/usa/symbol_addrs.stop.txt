@@ -1,3 +1,4 @@
+gStopScrollText = 0x80023000;
 gGpuQueueError = 0x80023428; // type:func
 gGpuTimeoutFormat = 0x80023440; // type:func
 initStopResources = 0x80023EE8; // type:func
@@ -905,6 +906,8 @@ gGsViewOffset = 0x8008CFEC;
 gGsRenderer = 0x8008CFF0;
 gGsBufferIndex = 0x8008CFF4;
 gGsUseDrawOffset = 0x8008CFF8;
+gStopEndMarker = 0x8008CF1C;
+gStopBlankLine = 0x8008CF20;
 gGsSubdivision = 0x8008CFFC;
 gMenuGlyphPixels = 0x8008D0C0;
 gStopPadBuffer = 0x8008D1A0;

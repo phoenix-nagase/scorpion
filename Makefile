@@ -771,6 +771,8 @@ $(BUILD)/src/tittle/print_hex.c.o: SLOT_OPTIONS := --space-pairs
 $(BUILD)/src/shared/gte_roots.c.o: CC1FLAGS += -fno-delayed-branch
 $(BUILD)/src/shared/gs_sort_sprite.c.o: src/shared/gs_ordering.h
 
+$(BUILD)/src/stop/rows.c.o: src/stop/lines.h
+$(BUILD)/src/stop/scroll.c.o: src/stop/opcodes.h
 $(BUILD)/src/movie/buffer_address.c.o: RETURN_OPTIONS := --address
 
 $(BUILD)/src/movie/pad_stop.c.o: RETURN_OPTIONS := --top-link
