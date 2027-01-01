@@ -865,3 +865,10 @@ verify-jpn-frame: src/frame.c disc/jpn/main.text
 
 test-redux: $(BUILD)/$(VERSION)
 	$(PYTHON) tools/redux.py $< --until 0x80013B04
+
+.PHONY: verify-jpn-boot verify-eur-launcher
+verify-jpn-boot: verify
+	$(PYTHON) regional/jpn/main/verify.py
+
+verify-eur-launcher:
+	$(PYTHON) regional/eur/launcher/verify.py

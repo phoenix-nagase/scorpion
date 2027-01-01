@@ -92,7 +92,8 @@ Stagecoach recognizes the Japanese root `PSX.EXE` without a
 ```sh
 .venv/bin/python tools/extract.py "/path/to/European data track.bin"
 .venv/bin/python tools/extract.py "/path/to/Japanese data track.bin"
-make verify-eur-dispatch verify-jpn-frame
+bash tools/get_toolchain.sh 2.7.2-psx
+make verify-eur-dispatch verify-eur-launcher verify-jpn-boot
 .venv/bin/python tools/analysis/regions.py ident
 .venv/bin/python tools/analysis/regions.py funcs -r jpn -p main --top 10
 ```
@@ -100,26 +101,24 @@ make verify-eur-dispatch verify-jpn-frame
 * Europe matches 43,008 bytes of `X/PSX.EXE` from the linked US payload
   and an SCES header. The disc starts in a separate launcher at
   0x800234D4. Stagecoach compares that launcher as European `main`.
-  Keep it separate when mapping the seven secondary programs.
-* Japan matches 140 bytes at 0x80013A88 through 0x80013B13.
-  `resetFrameCount`, `waitFrame` and `bootPreExecHook` share
-  [the US C source](../src/frame.c). The Japanese build schedules
-  stack restoration in each return delay slot and links against the
-  Japanese frame counter and VSync addresses. Next compare the
-  dispatcher at 0x80013B14 and the disc queue. The regional analysis
-  pairs 88 unchanged pieces out of 122 US boot pieces after masking
-  relocation fields. Those pairs are candidates for matching.
+  The [launcher check](../regional/eur/launcher/README.md) verifies the
+  22 launcher-specific C routines and a switch table separately.
+* Japan rebuilds the entire [boot program](../regional/jpn/main/README.md)
+  byte-for-byte, including the regenerated header. The 110 C routines
+  account for 24,008 bytes. Startup, system calls and alignment account
+  for another 428 bytes. `make verify-jpn-frame` remains available for
+  checking just the three frame routines with the US compiler.
 
 For disc boot checks, use a local data track with
 `.venv/bin/python tools/redux.py --disc IMAGE --until ADDRESS --timeout 75`.
 The US disc reached 0x80013B04 and the MOVIE entry address
 0x800245B8. Europe reached 0x800234D4 and
 0x800139B0, and Japan reached 0x800139CC and 0x80013A88.
-These checks exercise the original discs. Only the direct US smoke
-test runs a rebuilt executable. All three STOP headers leave the BSS
+These checks exercise the original discs. The rebuilt Japanese boot program also reached
+0x80013B14 with `tools/redux.py build/reg-jmain/PSX.EXE --until 0x80013B14`. All three STOP headers leave the BSS
 size at zero, so the allocation boundary remains open.
 
 The release summary in `make progress` counts declared regional
 variants. No complete regional source lists have been declared yet.
 A zero there does not imply that every function matches. Use the
-two verification targets above for current regional coverage.
+verification targets above for current regional coverage.
