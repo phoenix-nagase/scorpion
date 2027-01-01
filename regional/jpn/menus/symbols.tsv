@@ -228,6 +228,7 @@ stop	biosStartStopPad	80027290
 stop	bootPrintf	800272D0
 stop	enableSpuEvent	80027100
 stop	gGsDisplayEnv	800897D4
+stop	gMenuCdTable	80080E94
 stop	gMenuLights	8008BE48
 stop	gMenuResources	800888D4
 stop	gSharedState	80088940

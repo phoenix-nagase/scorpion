@@ -19,7 +19,8 @@ def collect():
                     matched[p].add((int(addr, 16), int(size), name))
                 if root == 'regions':
                     references[p][name] = (us, status, obj)
-    for group in ('sdk', 'menus', 'playback', 'versus', 'flight', 'gpu', 'sound', 'geometry'):
+    for group in ('sdk', 'menus', 'playback', 'versus', 'flight', 'gpu', 'sound', 'geometry',
+                  'selection', 'title', 'storage'):
         path = Path(f'build/reg-j{group}/exact.tsv')
         for line in path.read_text().splitlines():
             p, addr, size, name = line.split()

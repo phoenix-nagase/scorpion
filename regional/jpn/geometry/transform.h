@@ -17,13 +17,19 @@ extern GsAxisMatrix gGsViewMatrix;
 void gsComposeLeft(GsAxisMatrix *, GsAxisMatrix *);
 void gsComposeRight(GsAxisMatrix *, GsAxisMatrix *);
 
-#ifdef SCREEN
+#ifdef BOTH
+#define TRANSFORM gsGetWorldAndScreenMatrices
+#elif defined(SCREEN)
 #define TRANSFORM gsGetScreenTransform
 #else
 #define TRANSFORM gsGetWorldTransform
 #endif
 
+#ifdef BOTH
+void TRANSFORM(GsCoord *coord, GsAxisMatrix *out, GsAxisMatrix *screen) {
+#else
 void TRANSFORM(GsCoord *coord, GsAxisMatrix *out) {
+#endif
     int depth = 0;
     int dirty = 100;
 
@@ -55,7 +61,10 @@ void TRANSFORM(GsCoord *coord, GsAxisMatrix *out) {
         gGsCoordPath[depth - 1]->flags = 1;
         depth--;
     }
-#ifdef SCREEN
+#ifdef BOTH
+    *screen = *out;
+    gsComposeRight(&gGsViewMatrix, screen);
+#elif defined(SCREEN)
     gsComposeRight(&gGsViewMatrix, out);
 #endif
 }

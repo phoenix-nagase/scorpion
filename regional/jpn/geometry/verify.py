@@ -7,7 +7,8 @@ OUT = Path('build/reg-jgeometry')
 HERE = Path('regional/jpn/geometry')
 CROSS = 'mipsel-linux-gnu-'
 UNITS = ['gs_reset', 'gs_init_graph', 'gs_view_clip', 'gs_draw_offset', 'gs_sort_line',
-         'gs_screen_transform', 'gs_world_transform', 'gs_sort_box', 'gs_sort_polygon']
+         'gs_screen_transform', 'gs_world_transform', 'gs_sort_box', 'gs_sort_polygon',
+         'gs_sort_sprite', 'gs_rotated_sprite', 'depth_cue', 'model_open', 'gs_combined_transform']
 
 
 def build():
@@ -18,11 +19,16 @@ def build():
         path = shared/f'{unit}.c'
         if unit.endswith('_transform'):
             mode = '#define SCREEN\n' if unit == 'gs_screen_transform' else ''
+            if unit == 'gs_combined_transform':
+                mode = '#define BOTH\n'
             source = mode + (HERE/'transform.h').read_text()
         elif (HERE/path.name).exists():
             source = (HERE/path.name).read_text()
         else:
             source = (Path('src/shared')/path.name).read_text()
+        if unit == 'model_open':
+            # Japanese OpenTMD always opens the first object.
+            source = source.replace('readTmdObject(src, index,', 'readTmdObject(src, 0,')
         if unit == 'gs_reset':
             source = source.replace('    gGsOffsetY = 0;\n    gGsOffsetX = 0;\n', '')
         if unit == 'gs_draw_offset':
@@ -32,6 +38,14 @@ def build():
     mk = OUT/'variants.mk'
     mk.write_text(Path('Makefile').read_text().replace('$(BUILD)/%.c.o: %.c',
                                                        '$(BUILD)/%.c.o: $(BUILD)/%.c'))
+    # The Japanese depth divisions use the earlier assembler's trap
+    # encoding. Keep the C compiler on the R3000 target.
+    with mk.open('a') as rules:
+        rules.write('''
+$(BUILD)/src/shared/depth_cue.c.o $(BUILD)/src/shared/gs_combined_transform.c.o: CC1FLAGS += -O2
+$(BUILD)/src/shared/depth_cue.c.o: ASFLAGS := $(filter-out -march=%,$(ASFLAGS)) -march=mips2
+$(BUILD)/src/shared/depth_cue.c.o: MASPSXFLAGS := --aspsx-version=2.09 --expand-div -G0
+''')
     with (OUT/'compile.log').open('w') as log:
         subprocess.run(['make', '-B', '-j4', '-f', mk, f'BUILD={OUT}', 'SDATA_G=0',
                         'REGION_DEF=-DREGION_JPN -Isrc/shared', *objects.values()],

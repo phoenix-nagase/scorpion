@@ -892,7 +892,7 @@ verify-jpn: verify-jpn-boot
 	done
 	$(PYTHON) regional/secondary.py jpn game --wide
 	$(PYTHON) regional/secondary.py jpn stop --wide
-	@set -e; for group in sdk menus playback versus flight gpu sound geometry; do \
+	@set -e; for group in sdk menus playback versus flight gpu sound geometry selection title storage; do \
 		$(PYTHON) regional/jpn/$$group/verify.py; \
 	done
 	$(PYTHON) regional/jpn/report.py

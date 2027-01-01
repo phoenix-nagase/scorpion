@@ -30,6 +30,12 @@ Their event globals and the calls in the card loader distinguish them.
 setup and saves each handle before preparing the next call. Other card
 file operations still differ internally.
 
+The comparison and controller initialization routines also match in
+MISSEL and TITTLE. Moving the pointer increment into a load delay
+reproduces the comparison loop. STOP shares the menu pan, texture,
+playlist initialization, pause and stop routines. The CD control
+table begins at 0x80080E94.
+
 ## Remaining differences
 
 The search tried GCC 2.6.3 and 2.7.2 with different scheduling and

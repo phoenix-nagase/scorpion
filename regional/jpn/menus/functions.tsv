@@ -1,5 +1,6 @@
 missel	80025DE4	flipSelectionBuffers	late-return	missel/flip
 missel	80025E28	drawSelectionTable	early-return	missel/flip
+missel	800261C4	initPadBuffers	default-return	shared/pad
 missel	800263A8	initSelectionDevices	late-return	missel/display
 missel	80026540	setupSelectionLights	ordered-return	missel/lights
 missel	80026A7C	setupSelectionMenu	ordered-return	missel/setup
@@ -78,6 +79,7 @@ missel	8003C7C0	updateStockArrows	before-return	missel/stock_actions
 missel	8003E638	validateSaveSlots	ordered-return	missel/save
 missel	8003E6F0	readSaveSlot	early	missel/save
 missel	8003E75C	writeSaveSlot	usa	missel/save
+missel	8003EDAC	saveDataDiffers	default	shared/save_compare
 missel	8003F6FC	updateScoreConfirmation	before-return	missel/scoremenu
 missel	80040454	waitScoreFrames	default	missel/score_file
 missel	8004161C	cardOnDone	default-return	shared/card_events
@@ -100,6 +102,7 @@ missel	80042144	createMenuCardFile	before-return	shared/card_files
 missel	800421F4	deleteMenuCardFile	ordered-return	shared/card_files
 missel	8004227C	checkMenuCardFile	ordered-return	shared/card_files
 missel	800428D8	cardPrepare	ordered-return	shared/card_save
+stop	80024214	panMenuScreen	ordered-return	shared/menu_pan
 stop	80024260	initStopLine	usa	stop/debug
 stop	800247D8	initStopScreen	delayed-return	stop/screen_init
 stop	80024A90	resetStopState	early-return	stop/screen_init
@@ -107,6 +110,7 @@ stop	80024C48	initMenuLights	delayed-return	stop/camera
 stop	80024D00	resetStopSettings	usa	stop/main
 stop	8002554C	exitStop	late-return	stop/exit
 stop	80025904	initMenuSprite	early-return	tittle/menu_draw
+stop	8002599C	uploadMenuTim	early-return	shared/menu_tim
 stop	80025ADC	endStopSequence	late	stop/script
 stop	80025B94	hideStopPart	usa	stop/script
 stop	80025BB8	showStopPart	usa	stop/script
@@ -114,6 +118,9 @@ stop	80025CEC	setStopDepth	default	stop/script
 stop	80025F60	waitStopFrames	default	stop/script
 stop	80025F94	uploadStopTexture	early-return	stop/script
 stop	80026578	initStopPad	late-return	stop/pad
+stop	80026874	initMenuPlaylist	late	shared/menu_playlist
+stop	80026A94	pauseMenuTrack	default-return	shared/menu_playlist
+stop	80027078	stopMenuTrack	default-return	shared/menu_stop
 tittle	800243C0	initTitleScreen	delayed-return	tittle/startup
 tittle	80024CA4	resetTitleState	early-return	tittle/reset
 tittle	80024E8C	initMenuLights	delayed-return	tittle/camera
@@ -133,10 +140,12 @@ tittle	8002AD74	menuRaiseValue	late	tittle/animation
 tittle	8002ADE4	menuLowerValue	late	tittle/animation
 tittle	8002F488	readSaveSlot	usa	tittle/save
 tittle	8002F4F4	writeSaveSlot	usa	tittle/save
+tittle	8002FB70	saveDataDiffers	default	shared/save_compare
 tittle	80031D5C	runScoreFile	late-return	tittle/score_file
 tittle	80031F6C	panMenuScreen	ordered-return	shared/menu_pan
 tittle	80032AB8	initTitleCharacters	delayed-return	tittle/character_init
 tittle	80032E60	printTitleHex	late-return	tittle/print_hex
+tittle	80033880	initPadBuffers	default-return	shared/pad
 tittle	80033B7C	initMenuPlaylist	late	shared/menu_playlist
 tittle	80033D9C	pauseMenuTrack	default-return	shared/menu_playlist
 tittle	80034380	stopMenuTrack	default-return	shared/menu_stop

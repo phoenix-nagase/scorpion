@@ -41,6 +41,10 @@ def compile_unit(unit, mode):
         source = obj.with_suffix(".s").read_bytes()
         if unit == "shared/card_events" and mode == "default-return":
             source = cards.schedule(source)
+        if unit == "shared/save_compare":
+            # Fill the second load delay with the first pointer increment.
+            source = source.replace(b"\taddu\t$5,$5,4\n\tlw\t$2,0($4)\n\t#nop\n",
+                                    b"\tlw\t$2,0($4)\n\taddu\t$5,$5,4\n")
         if mode.endswith("-return"):
             source = run(sys.executable, "scripts/epilogue.py", data=source)
         asm = run(sys.executable, "tools/maspsx/maspsx.py", "--aspsx-version=2.21",
