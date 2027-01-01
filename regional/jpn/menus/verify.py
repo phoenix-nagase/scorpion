@@ -5,6 +5,8 @@ import re
 import subprocess
 import sys
 
+import cards
+
 HERE = Path("regional/jpn/menus")
 OUT = Path("build/reg-jmenus")
 CROSS = "mipsel-linux-gnu-"
@@ -37,6 +39,8 @@ def compile_unit(unit, mode):
         run(gcc / "cc1", "-quiet", *FLAGS[mode.removesuffix("-return")], "-G0", obj.with_suffix(".i"),
             "-o", obj.with_suffix(".s"))
         source = obj.with_suffix(".s").read_bytes()
+        if unit == "shared/card_events" and mode == "default-return":
+            source = cards.schedule(source)
         if mode.endswith("-return"):
             source = run(sys.executable, "scripts/epilogue.py", data=source)
         asm = run(sys.executable, "tools/maspsx/maspsx.py", "--aspsx-version=2.21",

@@ -19,10 +19,16 @@ def collect():
                     matched[p].add((int(addr, 16), int(size), name))
                 if root == 'regions':
                     references[p][name] = (us, status, obj)
-    for group in ('sdk', 'menus', 'playback', 'versus', 'flight'):
+    for group in ('sdk', 'menus', 'playback', 'versus', 'flight', 'gpu', 'sound', 'geometry'):
         path = Path(f'build/reg-j{group}/exact.tsv')
         for line in path.read_text().splitlines():
             p, addr, size, name = line.split()
+            if name == 'DrawSyncCallback':
+                # The setters have identical code. The Japanese driver uses
+                # the stored address as its completion callback.
+                matched[p].discard((int(addr, 16), int(size), 'SetVideoMode'))
+                us, _, obj = references[p]['SetVideoMode']
+                references[p]['SetVideoMode'] = us, 'alias', obj
             matched[p].add((int(addr, 16), int(size), name))
     return matched, references
 

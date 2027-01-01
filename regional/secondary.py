@@ -1,6 +1,6 @@
 """Relink US C objects at candidate regional addresses and compare whole functions."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 from bisect import bisect_right
 from functools import cache
 from pathlib import Path
@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from regionmap import Mapping, regions, CROSS
+from regionmap import Mapping, regions, CROSS, call_targets, function_offsets
 
 BASE = Path('build/usa')
 PROGRAMS = regions.PROGRAMS[1:]
@@ -23,31 +23,27 @@ def placements(prog):
             yield kind, int(addr, 16), int(size, 16), path
 
 
-def resolver(mp, small=None):
-    calls = defaultdict(Counter)
-    for u, (v, kind) in mp.code.items():
-        first, second = mp.shape(mp.usa, u)[3], mp.shape(mp.other, v)[3]
-        for i, j in mp.align(u, v).items():
-            x, y = first[i], second[j]
-            if x and y and x[0] == y[0] == 'func':
-                calls[x[1]][y[1]] += 1 if kind == 'changed' else 1000
+def resolver(mp, pins, small=None):
+    calls, conflicts = call_targets(mp.calls)
     anchors = {mp.ustarts[i]: mp.other.pieces[j][0] for i, (j, k) in mp.code.items()}
     keys = sorted(anchors)
 
     @cache
     def resolve(a):
+        if a in pins:
+            return pins[a]
         if not mp.usa.load <= a < 0x80200000:
             return a
         b = mp.addr(a)[0]
-        if calls[a] and (b is None or max(calls[a].values()) >= 1000):
-            b = calls[a].most_common(1)[0][0]
+        if a in calls and (b is None or mp.calls[a][calls[a]] >= 1000):
+            b = calls[a]
         if b is None and mp.in_code(a):
             near = keys[max(0, bisect_right(keys, a) - 1)]
             b = a + anchors[near] - near
         if (small is None or a in small) and abs(a - mp.usa.gp) < 0x8000 and (b is None or abs(b - mp.other.gp) >= 0x8000):
             b = a + mp.other.gp - mp.usa.gp
         return b if b is not None else a
-    return resolve
+    return resolve, conflicts
 
 
 def prepare(region, prog, start=None, end=None):
@@ -78,6 +74,27 @@ def run(region, prog, launcher=False, wide=False):
     target = mp.other
     listing = subprocess.check_output([CROSS+'nm','-g','--defined-only', BASE/f'{prog}.elf'], text=True)
     objects = list(placements(prog))
+    pins = {}
+    if region == 'jpn':
+        names = {name: int(value, 16) for value, _, name in
+                 (line.split() for line in listing.splitlines())}
+        # The Japanese wait routine calls the shared printf vector.
+        # The GPU verifier independently checks LoadImage within gpu_images.
+        pins[names['biosVSyncPrintf']] = mp.addr(names['bootPrintf'])[0]
+        gpu = mp.addr(names['GetGraphType'])[0]
+        for name, offset in [('SetDispMask', 0x38), ('DrawSync', 0x78), ('LoadImage', 0xF8)]:
+            pins[names[name]] = gpu + offset
+        if prog == 'game':
+            # Both ending loops call this entry between the two loops.
+            pins[names['drawEndingText']] = 0x800261C4
+    # InitGeom has no address fields. In LOADER, aligned calls also
+    # suggest ResetGraph at this address. Require the complete US body.
+    if (region, prog) == ('jpn', 'loader'):
+        start, size = next((a, n) for kind, a, n, obj in objects
+                           if kind == 'text' and obj.endswith('/gte_init.c.o'))
+        offset = start - source.load
+        pos, = function_offsets(target.image, source.image[offset:offset+size], {})
+        pins[start] = target.load + pos
     small = None
     if wide:
         # Preserve distant Japanese globals unless an actual GP load needs them.
@@ -85,7 +102,11 @@ def run(region, prog, launcher=False, wide=False):
         relocs = subprocess.check_output([CROSS+'objdump', '-r', *paths], text=True)
         names = set(re.findall(r'R_MIPS_GPREL16\s+(\w+)', relocs))
         small = {int(a, 16) for a, _, n in (row.split() for row in listing.splitlines()) if n in names}
-    resolve = resolver(mp, small)
+    resolve, conflicts = resolver(mp, pins, small)
+    with (out/'conflicts.tsv').open('w') as report:
+        for source_pc, targets in sorted(conflicts.items()):
+            for dest, weight in sorted(targets.items()):
+                print(f'{source_pc:08X}\t{dest:08X}\t{weight}', file=report)
     script = [f'_gp = 0x{target.gp:X};', 'SECTIONS {']
     text = {}
     for i, (kind, start, length, path) in enumerate(objects):

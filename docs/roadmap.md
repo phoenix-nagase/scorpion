@@ -108,8 +108,8 @@ make verify-jpn
   account for 24,008 bytes. Startup, system calls and alignment account
   for another 428 bytes. `make verify-jpn-frame` remains available for
   checking just the three frame routines with the US compiler.
-  The [secondary inventory](../regional/jpn/README.md) tracks 4,758
-  verified functions and 824 open US references across seven programs.
+  The [secondary inventory](../regional/jpn/README.md) tracks 5,062
+  verified functions and 541 open US references across seven programs.
 
 For disc boot checks, use a local data track with
 `.venv/bin/python tools/redux.py --disc IMAGE --until ADDRESS --timeout 75`.

@@ -21,8 +21,8 @@ GCC 2.6.3 and 2.7.2 probes with O1, O2 and alternate scheduler settings
 left 41 LOADER functions and four MOVIE functions in the game-specific
 units. LOADER text rendering, frame setup, screen logic, queue handling,
 actor projection and flight routines still have instruction differences
-after allowing for address shifts. Some of the generated symbol estimates
-also conflate distinct functions such as InitGeom and ResetGraph.
+after allowing for address shifts. The secondary probe now locates InitGeom
+at 0x80031A30 independently of ResetGraph at 0x8002BA5C.
 
 In MOVIE the main routine skips the US video mode call. The call to
 playMovie puts its actual entry at 80023B4C, and the next routine starts

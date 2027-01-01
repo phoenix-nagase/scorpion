@@ -8,14 +8,14 @@ byte-identical functions at disjoint addresses enter the totals.
 
 | Program | Verified functions | Verified bytes | Open US references |
 | --- | ---: | ---: | ---: |
-| LOADER | 514 | 100,052 | 82 |
-| MOVIE | 348 | 76,408 | 43 |
-| GAME | 1,053 | 361,248 | 60 |
-| GAMEVS | 892 | 271,976 | 46 |
-| STOP | 546 | 105,656 | 97 |
-| MISSEL | 799 | 182,772 | 286 |
-| TITTLE | 606 | 115,596 | 210 |
-| Total | 4,758 | 1,213,708 | 824 |
+| LOADER | 548 | 108,856 | 51 |
+| MOVIE | 381 | 85,108 | 13 |
+| GAME | 1,096 | 373,256 | 20 |
+| GAMEVS | 922 | 281,352 | 19 |
+| STOP | 585 | 115,760 | 61 |
+| MISSEL | 860 | 196,784 | 228 |
+| TITTLE | 670 | 129,412 | 149 |
+| Total | 5,062 | 1,290,528 | 541 |
 
 Of these matches, 243 are [reviewed assembly](runtime.py) covering
 2,904 bytes. Each entry stub is assembled with the regional GP and main
@@ -30,7 +30,7 @@ The [report](report.py) writes three local inventories in `build/reg-jpn/`.
 * `parked.tsv` gives program, US address, symbol, baseline result and
   candidate object. For assembly the object is only the preceding C unit.
   Some US functions have no Japanese equivalent.
-* `uncovered.tsv` lists 478 gaps by program and half-open Japanese
+* `uncovered.tsv` lists 409 gaps by program and half-open Japanese
   address interval. The gaps cover the rest of each loaded image including
   Japanese-only code, data, assets and alignment. Program headers and
   cleared storage lie outside these ranges.
@@ -38,6 +38,24 @@ The [report](report.py) writes three local inventories in `build/reg-jpn/`.
 The next full links require regional section boundaries, resolved calls
 and data addresses, and a consistent placement for every object. Counts
 of US references cannot establish a Japanese completion percentage.
+
+## Library checks
+
+* The [GPU check](gpu/README.md) verifies 36 functions per program.
+  Three debugging routines per program have no US entry. The callback
+  setter replaces an earlier video-mode identification at the same
+  address. Both setters have the same instructions, but the GPU queue
+  calls the stored pointer.
+* The [sound check](sound/README.md) verifies initialization, timing,
+  shutdown and voice allocation. Japanese timer events go directly to
+  the sequence callback. The US tick wrappers remain open.
+* The [geometry check](geometry/README.md) verifies 35 functions including
+  buffer setup, coordinate transforms and primitive sorting.
+* Stagecoach now records competing direct call destinations in
+  `build/regions/jpn/<program>/conflicts.tsv`. Columns are the US
+  callee, Japanese candidate and evidence weight. The linker probe
+  uses uncontested calls and reviewed exceptions. LOADER locates
+  `InitGeom` independently from its complete instruction sequence.
 
 ## Parked differences
 
@@ -54,10 +72,10 @@ of US references cannot establish a Japanese completion percentage.
   path. The US wide-number candidate overlaps a verified HUD function.
 * [STOP, MISSEL and TITTLE](menus/README.md) need separate layouts for
   object initialization, route drawing and screen setup. MISSEL and
-  TITTLE account for 496 open references, including library routines.
-* The [SDK pass](sdk/README.md) resolves many library differences.
-  GPU queue, display, sprite and sound functions still differ. Mapping
-  can assign one address to distinct calls or shift all functions in a
-  unit together when their sizes change independently. GAME and STOP
-  also need a second placement pass that limits GP constraints to
-  actual GP-relative relocations.
+  TITTLE account for 377 open references, including library routines.
+* After the [SDK pass](sdk/README.md), sprite assembly and rotation
+  helpers still need independent placements. The masked `makeMatrixXYZ`
+  candidates in GAME and GAMEVS land on the verified `RotMatrix` bodies.
+  The Japanese CD polling path goes straight into `cdFetchSector`
+  without the US `cdWaitDma` entry there. The estimated `getCallbackState`
+  slot is occupied by `getInterruptMask` in MOVIE.

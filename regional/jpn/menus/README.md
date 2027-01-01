@@ -21,6 +21,15 @@ addresses and checks every byte of each whole function using its
 compiled size. Each placement is independent. Sibling functions within
 a unit can need different scheduling and placement.
 
+The shared card and menu pass adds 45 matches across MISSEL and TITTLE.
+Stagecoach’s `regionmap.function_offsets` locates candidates independently
+of preceding functions, masking only the compiled ELF relocations.
+The software and hardware event loops have the same instruction pattern.
+Their event globals and the calls in the card loader distinguish them.
+[Callback scheduling](cards.py) moves the first event load before stack
+setup and saves each handle before preparing the next call. Other card
+file operations still differ internally.
+
 ## Remaining differences
 
 The search tried GCC 2.6.3 and 2.7.2 with different scheduling and

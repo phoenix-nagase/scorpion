@@ -29,8 +29,8 @@ The caller at `8003DC50` is itself called by the routine at `8003DD80`,
 which also calls `loadTexturePack`. Recover this Japanese loading path
 separately. Its function boundaries differ from the US program.
 
-GPU queue and display setup, rotated sprites, and sound initialization
-still differ internally. Testing GCC 2.7.2-psx with `-O1` and `-O2` at
+The [GPU](../gpu/README.md) and [sound](../sound/README.md) passes
+now cover queue, display and sound setup. Rotated sprites remain open. Testing GCC 2.7.2-psx with `-O1` and `-O2` at
 `-G0` against alternate placements yielded no additional matches over
 2.6.3-psx. For further checks, keep per-unit flags such as `-mips2` on
 `gs_view_clip` when changing the small-data limit.

@@ -28,6 +28,6 @@ done
 
 These are individual matches. A coordinated executable link still needs
 regional object boundaries, the rest of the code and data layout.
-Open cases include display setup, rotated sprites, GPU queue handling,
-voice selection and sound initialization. Check each unit's regional
-start before changing the C.
+The [GPU](../gpu/README.md), [geometry](../geometry/README.md) and
+[sound](../sound/README.md) checks extend this pass. See the
+[combined inventory](../README.md) for remaining differences.
