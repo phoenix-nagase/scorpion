@@ -1,0 +1,7 @@
+/* Three functions between Japanese startup and main. */
+SECTIONS {
+    .text 0x80013A88 : SUBALIGN(4) { *(.text) }
+}
+gFrameCount = 0x80022434;
+VSync = 0x80019754;
+ASSERT(SIZEOF(.text) == 0x8C, "unexpected Japanese frame code size")

@@ -61,20 +61,63 @@ SDK instruction choices.
 
 Run `make test-gameplay` for synthetic host checks. The MOVIE test covers
 buffer alternation, slice uploads, centering, frame limits and signature
-failure with mocked hardware. Emulator testing is parked until a runnable
-emulator is available. Exercise mission transitions, versus play,
+failure with mocked hardware. Run `make test-redux` to load the rebuilt US
+boot executable in PCSX-Redux and stop at `main` (0x80013B04). See the
+[emulator guide](../tools/docs/console-traces.md) for discovery and setup.
+Full gameplay validation remains open. Exercise mission transitions, versus play,
 controller changes during movie playback and save/load with a separate
 test memory card.
 
 The two European dumps (standard and EDC) contain identical copies of
 all nine executables. Their boot file is `SCES_000.07`. The additional
-`X/PSX.EXE` has the same loadable image as the US boot program. Start
-there when adding a European build. The Japanese disc starts from
+`X/PSX.EXE` has the same loadable image as the US boot program.
+The check below regenerates its European header. Japan starts from
 `PSX.EXE` and has seven secondary programs. Its boot entry is
-`0x800139CC`. Regional support beyond the US is still unverified.
+`0x800139CC`. Neither regional build is complete.
 
 Run `make split`, then `make report` for US verification. Use
 `build/SLUS_000.01.json` for asset-separated section totals and
 `scripts/twins_report.py` to compare programs. The separate
 `make progress` source scan supplies data naming and raw offset counts.
 It can miss macro-generated functions.
+
+### Regional checks
+
+Start from a verified US build. Extract each data track separately.
+Stagecoach recognizes the Japanese root `PSX.EXE` without a
+`SYSTEM.CNF`. The two European dumps share the same extraction directory.
+
+```sh
+.venv/bin/python tools/extract.py "/path/to/European data track.bin"
+.venv/bin/python tools/extract.py "/path/to/Japanese data track.bin"
+make verify-eur-dispatch verify-jpn-frame
+.venv/bin/python tools/analysis/regions.py ident
+.venv/bin/python tools/analysis/regions.py funcs -r jpn -p main --top 10
+```
+
+* Europe matches 43,008 bytes of `X/PSX.EXE` from the linked US payload
+  and an SCES header. The disc starts in a separate launcher at
+  0x800234D4. Stagecoach compares that launcher as European `main`.
+  Keep it separate when mapping the seven secondary programs.
+* Japan matches 140 bytes at 0x80013A88 through 0x80013B13.
+  `resetFrameCount`, `waitFrame` and `bootPreExecHook` share
+  [the US C source](../src/frame.c). The Japanese build schedules
+  stack restoration in each return delay slot and links against the
+  Japanese frame counter and VSync addresses. Next compare the
+  dispatcher at 0x80013B14 and the disc queue. The regional analysis
+  pairs 88 unchanged pieces out of 122 US boot pieces after masking
+  relocation fields. Those pairs are candidates for matching.
+
+For disc boot checks, use a local data track with
+`.venv/bin/python tools/redux.py --disc IMAGE --until ADDRESS --timeout 75`.
+The US disc reached 0x80013B04 and the MOVIE entry address
+0x800245B8. Europe reached 0x800234D4 and
+0x800139B0, and Japan reached 0x800139CC and 0x80013A88.
+These checks exercise the original discs. Only the direct US smoke
+test runs a rebuilt executable. All three STOP headers leave the BSS
+size at zero, so the allocation boundary remains open.
+
+The release summary in `make progress` counts declared regional
+variants. No complete regional source lists have been declared yet.
+A zero there does not imply that every function matches. Use the
+two verification targets above for current regional coverage.

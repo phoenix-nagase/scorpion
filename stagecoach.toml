@@ -2702,3 +2702,15 @@ tittle = [
     "src/shared/spu_transfer_mode.c",
     "src/shared/spu_write.c",
 ]
+
+# Extraction and analysis only. The European boot file is a separate launcher.
+[[releases]]
+tag = "eur"
+boot = "SCES_000.07"
+files = ["X/GAME.EXE", "X/GAMEVS.EXE", "X/STOP.EXE", "X/LOADER.EXE",
+         "X/MOVIE.EXE", "X/MISSEL.EXE", "X/TITTLE.EXE", "X/PSX.EXE"]
+
+[[releases]]
+tag = "jpn"
+boot = "PSX.EXE"
+volume_id = "ACECOMBAT"

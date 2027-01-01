@@ -840,3 +840,26 @@ clean:
 
 distclean: clean
 	rm -rf asm $(addprefix $(CONFIG)/,$(addsuffix .ld,$(PROGRAMS))) $(CONFIG)/undefined_*_auto*.txt
+
+# Partial regional checks. Keep the US tracker independent of these targets.
+.PHONY: verify-eur-dispatch verify-jpn-frame test-redux
+verify-eur-dispatch: $(BUILD)/main.text disc/eur/X/PSX.EXE
+	@mkdir -p build/eur/X
+	$(PYTHON) tools/mkexe.py $< build/eur/X/PSX.EXE --entry $(ENTRY) \
+	    --addr $(LOAD_ADDR) --sp $(SP_ADDR) --region SCES
+	cmp build/eur/X/PSX.EXE disc/eur/X/PSX.EXE
+
+verify-jpn-frame: src/frame.c disc/jpn/main.text
+	@mkdir -p build/jpn
+	$(CPP) $(filter-out $(REGION_DEF) -Ibuild/usa,$(CPPFLAGS)) -Ibuild/jpn -DREGION_JPN $< build/jpn/frame.i
+	$(CC1) $(CC1FLAGS) build/jpn/frame.i -o build/jpn/frame.s
+	$(PYTHON) scripts/epilogue.py < build/jpn/frame.s > build/jpn/frame.scheduled
+	$(MASPSX) $(MASPSXFLAGS) < build/jpn/frame.scheduled > build/jpn/frame.masm
+	$(AS) $(ASFLAGS) -o build/jpn/frame.o build/jpn/frame.masm
+	$(LD) -EL -T config/jpn/frame.ld.in build/jpn/frame.o -o build/jpn/frame.elf
+	$(OBJCOPY) -O binary -j .text build/jpn/frame.elf build/jpn/frame.text
+	dd if=disc/jpn/main.text of=build/jpn/frame.expected bs=1 skip=$$((0x80013A88 - 0x80012000)) count=$$((0x8C))
+	cmp build/jpn/frame.text build/jpn/frame.expected
+
+test-redux: $(BUILD)/$(VERSION)
+	$(PYTHON) tools/redux.py $< --until 0x80013B04
