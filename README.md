@@ -93,7 +93,9 @@ project under the [MIT license](STAGECOACH-LICENSE).
 
 ## Regional builds and emulator checks
 
-[Regional checks](docs/roadmap.md#regional-checks) cover the European
-dispatcher, launcher routines and complete Japanese boot program. These partial targets
-stay separate from the US progress report. Run `make test-redux` after
-building to check that PCSX-Redux reaches the US boot program's C entry.
+All nine [European executables](regional/eur/README.md) and the
+[Japanese boot executable](regional/jpn/main/README.md) rebuild exactly.
+See [regional checks](docs/roadmap.md#regional-checks) for commands.
+The public progress report measures the US build only. Run
+`make test-redux` after building to check that PCSX-Redux reaches the
+US boot program's C entry.

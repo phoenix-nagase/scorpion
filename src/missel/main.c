@@ -51,7 +51,12 @@ void main(void) {
     stopSoundTick();
     closeSoundDriver();
     disableCounterIrq(0xF2000001);
+#ifdef REGION_EUR
+    StopCallback();
+#endif
     stopPadState();
     ResetGraph(3);
+#ifndef REGION_EUR
     StopCallback();
+#endif
 }

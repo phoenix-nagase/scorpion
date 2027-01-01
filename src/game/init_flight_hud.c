@@ -27,7 +27,45 @@ extern int gHudAttackState, gAimOffsetY, gAimOffsetX;
 extern int gAimAlert;
 extern int gTargetView;
 
+extern int gFlightTurnScale, gAimWarningLimit;
+
 void initFlightHud(void) {
+#ifdef REGION_EUR
+    register int value __asm__("$2"); /* FAKE(asm): scale accumulator */
+    register int temp __asm__("$3"); /* FAKE(asm): retain intermediate */
+    int factor;
+    factor = gFlightTurnScale;
+    value = factor << 2;
+    value += factor;
+    gSpeedTapeStep = value;
+    temp = value << 2;
+    gSpeedTapeScale = (value + temp) << 1;
+    value = (factor << 5) - factor;
+    value = (value << 2) + factor;
+    factor = gAimWarningLimit;
+    gHudWarningState = 0;
+    gHudWarningDelay = 0;
+    gAimWarningFlags = 0;
+    gAimWarningCount = 0;
+    gAimWarningTimer = 0;
+    gHudMessageState = 0;
+    gHudAttackState = 0;
+    gAimOffsetY = 0;
+    gAimOffsetX = 0;
+    gAimAlert = 0;
+    gSpeedTapeMinimum = value << 1;
+    value = factor << 2;
+    value += factor;
+    gAltitudeTapeStep = value;
+    temp = value << 2;
+    gAltitudeTapeScale = (value + temp) << 1;
+    value = (factor << 5) - factor;
+    value = (value << 2) + factor;
+    gAltitudeTapeMinimum = value << 1;
+    gHudNumberDepth = 1;
+    gAttackTimer = 3000;
+    gHudAttackTime = 3000;
+#else
     gSpeedTapeStep = 781255;
     gSpeedTapeScale = 7812550;
     gSpeedTapeMinimum = 39062750;
@@ -47,6 +85,7 @@ void initFlightHud(void) {
     gAimOffsetY = 0;
     gAimOffsetX = 0;
     gAimAlert = 0;
+#endif
     initHudCompass();
     initHudLabels();
     initHudGauge();

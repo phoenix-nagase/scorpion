@@ -66,6 +66,11 @@ done:
     closeSoundDriver();
     disableCounterIrq();
     stopPadState();
+#ifdef REGION_EUR
+    StopCallback();
+    ResetGraph(3);
+#else
     ResetGraph(3);
     StopCallback();
+#endif
 }

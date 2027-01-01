@@ -1,5 +1,6 @@
 #include "types.h"
 #include "scene.h"
+#include "../shared/gs_display.h"
 
 extern void SetPolyF4(void *);
 extern void SetPolyG4(void *);
@@ -10,7 +11,6 @@ extern void gsDefineBuffers(int, int, int, int);
 extern void gsInitGraph(int, int, int, int, s32);
 extern void gsInitViewScale(void);
 extern u32 gVersusTags[4][2048];
-extern s16 D_80085894;
 extern u8 D_800E620C;
 extern u8 D_800E6210;
 extern u8 D_800E6211;
@@ -28,6 +28,11 @@ void initRoundScreen(void) {
     s32 buffer;
     register s32 spacing __asm__("$17"); /* FAKE(asm): fix the loop index register */
     u8 blue;
+#ifdef REGION_EUR
+    register s16 *screen __asm__("$3"); /* FAKE(asm): preserve display pointer allocation */
+#else
+    s16 *screen;
+#endif
 
     gsInitGraph(0x140, 0xF0, 0, 1, 0);
     gsDefineBuffers(0, 0, 0, 0xF0);
@@ -104,7 +109,14 @@ void initRoundScreen(void) {
     (*(u8 *)((char *)&D_800E6304 + 0x3C)) = 0;
     (*(u8 *)((char *)&D_800E6304 + 0x3D)) = 0;
     (*(u8 *)((char *)&D_800E6304 + 0x3E)) = 0xC0;
+    screen = gGsDisplayEnv.screen;
+#ifdef REGION_EUR
+    __asm__("" : "=r"(screen) : "0"(screen)); /* FAKE(asm): load before the last quad stores */
+#endif
     (*(u8 *)((char *)&D_800E6304 + 0x1A)) = blue;
     (*(u8 *)((char *)&D_800E6304 + 0x12)) = blue;
-    D_80085894 = 2;
+    screen[0] = 2;
+#ifdef REGION_EUR
+    screen[1] = 24;
+#endif
 }

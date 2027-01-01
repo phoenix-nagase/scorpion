@@ -23,6 +23,7 @@ extern char gPlayerFlights[];
 extern void GsSortSprite(HudSprite *, void *, int);
 extern HudSprite gSpeedIcon, gSpeedUnitIcon, gSpeedDigits[];
 extern int gSpeedPosition[];
+extern int gVsFlightRatio;
 extern int drawHudNumber(HudSprite *, int, int, int, int);
 
 void drawSpeedDisplay(int slot) {
@@ -56,7 +57,11 @@ void drawSpeedDisplay(int slot) {
     value = player * 968;
     value = *(int *)(gPlayerFlights + value + 0x140);
     __asm__(""); /* FAKE(asm): preserve load and argument order */
+#ifdef REGION_EUR
+    temp = gVsFlightRatio;
+#else
     temp = 0x2625B;
+#endif
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
     value /= temp;
     a = (int)gSpeedDigits;

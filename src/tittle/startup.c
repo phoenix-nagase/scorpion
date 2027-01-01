@@ -12,6 +12,9 @@ extern void initTitleSequence(void), initTitleAudio(void), initMenuCamera(void),
 extern SelectionOT gTitleOT[];
 extern unsigned gTitleTags[][4], gTitleClearRow[];
 extern GpuDisplayEnv gGsDisplayEnv;
+#ifdef REGION_EUR
+extern int SetVideoMode(int);
+#endif
 extern int MoveImage(GpuRect *, int, int);
 
 void initTitleScreen(void) {
@@ -23,6 +26,9 @@ void initTitleScreen(void) {
     InitGeom();
     initGameSoundRegisters();
     initMenuCards();
+#ifdef REGION_EUR
+    SetVideoMode(1);
+#endif
     ResetGraph(0);
     SetGraphDebug(0);
     gsInitGraph(640, 480, 1, 0, 0);
@@ -54,6 +60,11 @@ void initTitleScreen(void) {
         DrawSync(0);
     }
     gGsDisplayEnv.screen.x = 2;
+#ifdef REGION_EUR
+    gGsDisplayEnv.screen.y = 24;
+    gGsDisplayEnv.screen.w = 256;
+    gGsDisplayEnv.screen.h = 240;
+#endif
     SetDispMask(1);
 }
 
@@ -91,7 +102,11 @@ extern void setSequenceVolume(short, int, int), setSequencePlayback(short, int, 
 
 void initTitleSequence(void) {
     setSequenceTable(gTitleSequenceTable, 1, 1);
+#ifdef REGION_EUR
+    setSoundTickMode(4);
+#else
     setSoundTickMode(1);
+#endif
     gTitleBankId = SsVabOpenHead(gTitleBankHead, -1);
     transferSoundBank(gTitleBank, gTitleBankId);
     SsVabTransCompleted(1);

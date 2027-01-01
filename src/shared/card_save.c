@@ -17,13 +17,19 @@ void initMenuCardHeader(unsigned *buffer) {
     do { *p++ = 0; } while (p < (unsigned char *)buffer + 4096);
     ((unsigned char *)buffer)[0] = 'S';
     ((unsigned char *)buffer)[1] = 'C';
+#ifdef REGION_EUR
+    ((unsigned char *)buffer)[2] = 0x11; /* one icon frame */
+#else
     ((unsigned char *)buffer)[2] = 19;
+#endif
     ((unsigned char *)buffer)[3] = 1;
     __builtin_memcpy((unsigned *)buffer + 4 / 4, gSaveCardTitle, 19);
     __builtin_memcpy((unsigned *)buffer + 96 / 4, gSaveCardPalette, 32);
     __builtin_memcpy((unsigned *)buffer + 128 / 4, gSaveCardImageA, 128);
+#ifndef REGION_EUR
     __builtin_memcpy((unsigned *)buffer + 256 / 4, gSaveCardImageB, 128);
     __builtin_memcpy((unsigned *)buffer + 384 / 4, gSaveCardImageC, 128);
+#endif
 }
 
 int createMenuSave(CardPort port, void *buffer) {

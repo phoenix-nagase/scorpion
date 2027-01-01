@@ -6,7 +6,7 @@ extern int DrawSync(int), VSync(int);
 extern u8 *gFileScratch, *gFileCursor, **gSelectionPartsA;
 extern u8 *unpackSelection(u8 *, u8 *);
 extern void uploadSelectionTextures(u8 **, unsigned short);
-extern void updateMapRoutes(void);
+extern void updateMapRoutes(void), initSelectionLabels(void);
 extern short gSelectionSequence;
 extern void setSequenceVolume(short, int, int), setSequencePlayback(short, int, int);
 extern u8 gSelectionBackdrop[];
@@ -28,8 +28,15 @@ extern SiteDescription gMapSiteDescriptions[];
 void initSelectionMap(void) {
     u8 *images[8];
     int i, j, count, site; unsigned status;
+#ifdef REGION_EUR
+    gSelectionBackdrop[0] = 0;
+    gSelectionBackdrop[1] = 0;
+    gSelectionBackdrop[2] = 0;
+    initSelectionLabels();
+#else
     DrawSync(0);
     VSync(0);
+#endif
     gFileCursor = gFileScratch;
     MAP_IMAGE(0, 0);
     uploadSelectionTextures(images, 1);

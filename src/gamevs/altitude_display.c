@@ -23,6 +23,8 @@ extern char gPlayerFlights[];
 extern void GsSortSprite(HudSprite *, void *, int);
 extern HudSprite gAltitudeIcon, gAltitudeUnitIcon, gAltitudeDigits[];
 extern int gAltitudePosition[];
+extern int gAimWarningLimit;
+extern int drawHudNumber(HudSprite *, int, int, int, int);
 extern int drawWideHudNumber(HudSprite *, int, int, int, int, int);
 
 void drawAltitudeDisplay(int slot) {
@@ -53,6 +55,22 @@ void drawAltitudeDisplay(int slot) {
     a = pos - 4;
     *(s16 *)(pos + 2) = value + temp;
     GsSortSprite((HudSprite *)a, (void *)b, c);
+#ifdef REGION_EUR
+    value = player * 968;
+    value = *(int *)(gPlayerFlights + value + 0x4C);
+    __asm__(""); /* FAKE(asm): preserve load and argument order */
+    temp = gAimWarningLimit;
+    __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
+    value = -value;
+    value /= temp;
+    a = (int)gAltitudeDigits;
+    __asm__("" : "=r"(a) : "0"(a)); /* FAKE(asm): preserve load and argument order */
+    c = *(s16 *)pos;
+    e = *(s16 *)(pos + 2);
+    __asm__(""); /* FAKE(asm): preserve load and argument order */
+    b = 1;
+    drawHudNumber((HudSprite *)a, b, c + 14, e, value);
+#else
     value = *(s16 *)(pos + 2);
     e = *(s16 *)pos;
     drawWideHudNumber(gAltitudeDigits, 5, 1, e + 14, value, ({
@@ -65,6 +83,7 @@ void drawAltitudeDisplay(int slot) {
         value /= temp;
         value;
     }));
+#endif
     value = *(u16 *)pos;
     b = (int)gAimTable;
     __asm__(""); /* FAKE(asm): preserve load and argument order */

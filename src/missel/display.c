@@ -31,12 +31,33 @@ extern void gsSwapBuffers(void);
 
 int gSelectionFrame = 0;
 
+#ifdef REGION_EUR
+extern int ClearImage(GpuRect *, u8, u8, u8), SetVideoMode(int);
+extern GpuDisplayEnv gGsDisplayEnv;
+#endif
+
 void initSelectionDisplay(void) {
+#ifdef REGION_EUR
+    GpuRect bounds;
+    SetVideoMode(1);
+#endif
     ResetGraph(0);
     SetGraphDebug(0);
+#ifdef REGION_EUR
+    bounds.x = 0;
+    bounds.y = 0;
+    bounds.w = 640;
+    bounds.h = 480;
+    ClearImage(&bounds, 1, 1, 1);
+    DrawSync(0);
+#endif
     gsInitGraph(640, 480, 1, 1, 0);
     gsDefineBuffers(0, 0, 0, 0);
     gSelectionDisplayMode = 2;
+#ifdef REGION_EUR
+    gGsDisplayEnv.screen.y = 27;
+    gGsDisplayEnv.screen.h = 239;
+#endif
     gsInitViewScale();
     setSoundCounter(0xF2000001, 2400, 8192);
     startSoundCounter(0xF2000001);

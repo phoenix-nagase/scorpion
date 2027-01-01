@@ -600,6 +600,9 @@ PROLOGUE_UNITS := game/place_terrain game/mission_lights game/run_alt_ending gam
             game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/flight_ending game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity shared/gs_batch_color_ft3
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
+ifeq ($(REGION_DEF),-DREGION_EUR)
+$(BUILD)/src/game/init_flight_hud.c.o: SHARE_PROLOGUE := 1
+endif
 
 $(BUILD)/src/missel/task_transform.c.o: tools/gpextern.py
 $(BUILD)/src/missel/task_transform.c.o: SDATA_G := 8
@@ -771,6 +774,8 @@ $(BUILD)/src/tittle/print_hex.c.o: SLOT_OPTIONS := --space-pairs
 $(BUILD)/src/shared/gte_roots.c.o: CC1FLAGS += -fno-delayed-branch
 $(BUILD)/src/shared/gs_sort_sprite.c.o: src/shared/gs_ordering.h
 
+$(BUILD)/src/game/frame_present.c.o $(BUILD)/src/game/pause_frame.c.o $(BUILD)/src/game/mission_transition.c.o: src/game/frame_timing.h
+$(BUILD)/src/game/screen.c.o $(BUILD)/src/gamevs/select_screen.c.o $(BUILD)/src/gamevs/round_screen.c.o: src/shared/gs_display.h
 $(BUILD)/src/stop/rows.c.o: src/stop/lines.h
 $(BUILD)/src/stop/scroll.c.o: src/stop/opcodes.h
 $(BUILD)/src/movie/buffer_address.c.o: RETURN_OPTIONS := --address
@@ -872,3 +877,10 @@ verify-jpn-boot: verify
 
 verify-eur-launcher:
 	$(PYTHON) regional/eur/launcher/verify.py
+
+.PHONY: verify-eur
+verify-eur: verify
+	$(MAKE) verify-eur-dispatch
+	$(PYTHON) regional/secondary.py eur loader --launcher
+	$(PYTHON) regional/eur/launcher/build.py
+	$(PYTHON) regional/eur/build.py

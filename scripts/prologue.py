@@ -204,7 +204,27 @@ def schedule_count_save(match):
     return match[0].replace(match['stores'], ''.join(stores))
 
 
+def schedule_tape_setup(text):
+    # PAL flight HUD uses the second unit conversion load's delay for the
+    # frame allocation. Only move the saves over straight-line arithmetic
+    # and independent global accesses that leave sp and ra alone.
+    if '\ninitFlightHud:\n' not in text:
+        return text
+    save = '\tsubu\t$sp,$sp,24\n\tsw\t$31,16($sp)\n'
+    before, found, body = text.partition(save)
+    load = '\tlw\t$4,gAimWarningLimit\n'
+    prefix, tail, after = body.partition(load)
+    if not found or not tail or not prefix.startswith('\tlw\t$4,gFlightTurnScale\n'):
+        return text
+    for line in prefix.splitlines():
+        if (not re.fullmatch(r'\t(?:#nop|(?:lw|sw|sll|addu|subu)\t[^\n]+)', line)
+                or re.search(r'\$(?:sp|ra|29|31)\b', line)):
+            return text
+    return before + prefix + load + save + after
+
+
 def prepare(text):
+    text = schedule_tape_setup(text)
     text = COUNT_SAVE.sub(schedule_count_save, text)
     text = LEAF_COUNT.sub(r"\g<head>\g<load>\g<push>", text)
     text = INDEXED_GLOBAL.sub(schedule_indexed_global, text)

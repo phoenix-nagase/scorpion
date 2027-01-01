@@ -35,6 +35,16 @@ s16 addLoaderNumber(u16, u16, int, u16, u16);
 /* Preserve the signed task index in the call. */
 #define attachTask ((int (*)(int, LoaderActor *, int))attachLoaderActor)
 
+#ifdef REGION_EUR
+#define FLIGHT_SECONDS (gFlightTimer / 50)
+#define FLIGHT_BONUS_RATE 400
+#define FLIGHT_CENTISECONDS (gFlightTimer % 50 * 2)
+#else
+#define FLIGHT_SECONDS (gFlightTimer / 60)
+#define FLIGHT_BONUS_RATE 460
+#define FLIGHT_CENTISECONDS (gFlightTimer % 60 * 10 / 6)
+#endif
+
 void updateLoaderFlight(void) {
     int i;
     int rate;
@@ -77,12 +87,12 @@ void updateLoaderFlight(void) {
         }
         gFlightPreviousScore = gLoaderScore;
         addLoaderText(16, 8, gFlightTimeLabel);
-        addLoaderNumber(64, 8, gFlightTimer / 60, 2, 0);
-        addLoaderNumber(88, 8, gFlightTimer % 60 * 10 / 6, 2, 1);
+        addLoaderNumber(64, 8, FLIGHT_SECONDS, 2, 0);
+        addLoaderNumber(88, 8, FLIGHT_CENTISECONDS, 2, 1);
         addLoaderText(16, 16, gFlightScoreLabel);
         addLoaderNumber(64, 16, gLoaderScore, 5, 0);
         addLoaderText(16, 24, gFlightRateLabel);
-        rate = gLoaderScore * 10000 / (gFlightTimer / 60 * 100 + gFlightTimer % 60 * 10 / 6 + 1);
+        rate = gLoaderScore * 10000 / (FLIGHT_SECONDS * 100 + FLIGHT_CENTISECONDS + 1);
         addLoaderNumber(64, 24, rate / 100, 2, 0);
         addLoaderNumber(88, 24, rate % 100, 2, 1);
         if ((unsigned)gLoaderFrameCount % 60 < 30)
@@ -103,10 +113,10 @@ void updateLoaderFlight(void) {
         gLoaderExiting = 2;
         addLoaderText(16, 24, gFlightFinalLabel);
         addLoaderText(16, 32, gFlightFinalUnits);
-        rate = gLoaderScore * 10000 / (gFlightTimer / 60 * 100 + gFlightTimer % 60 * 10 / 6 + 1);
+        rate = gLoaderScore * 10000 / (FLIGHT_SECONDS * 100 + FLIGHT_CENTISECONDS + 1);
         addLoaderNumber(64, 24, rate / 100, 2, 0);
         addLoaderNumber(88, 24, rate % 100, 2, 1);
-        if (rate >= 460) {
+        if (rate >= FLIGHT_BONUS_RATE) {
             addLoaderText(98, 104, gFlightBonusLabel);
             gLoaderState->flags |= 0x100000;
         }

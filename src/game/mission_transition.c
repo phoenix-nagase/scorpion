@@ -1,3 +1,4 @@
+#include "frame_timing.h"
 #include "types.h"
 
 extern int gTextTableIndex, gWarningTimer, gEngineVoice, gAimTable;
@@ -96,7 +97,7 @@ page:
             HALF(gEffects, value + 84) = temp;
         }
     } while (++i < 5);
-    gWarningTimer = 315;
+    gWarningTimer = TRANSITION_DURATION;
     setScaledVoiceVolume(gEngineVoice, 0, 0);
     value = gWarningTimer;
     if (value) {
@@ -146,7 +147,7 @@ page:
             value = gWarningTimer;
             __asm__("" : : "r"(value) : "$17"); /* FAKE(asm): preserve load and argument order */
             i = 0;
-            if (value < 195) {
+            if (value < TRANSITION_FADE) {
                 b = gAimTable;
                 c = data[4][9];
                 GsSortSprite((int)gEffects + 728, b, c);
@@ -173,12 +174,12 @@ page:
             } while (++i < 4);
             DrawSync(0);
             i = readSoundCounter(0xf2000001);
-            if (i < 271) {
+            if (i < FRAME_EARLY) {
 wait:
-                if (readSoundCounter(0xf2000001) < 300) goto wait; /* FAKE(goto): preserve the shared control path */
+                if (readSoundCounter(0xf2000001) < FRAME_WAIT) goto wait; /* FAKE(goto): preserve the shared control path */
                 goto sync; /* FAKE(goto): preserve the shared control path */
             }
-            value = i - 510;
+            value = i - FRAME_WINDOW;
             if ((unsigned)value >= 91) {
 sync:
                 VSync(0);

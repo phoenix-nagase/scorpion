@@ -40,14 +40,22 @@ void main(void) {
     initGameSoundRegisters();
     padStatus = initMoviePad(0);
     ChangeClearPAD(0);
+#ifdef REGION_EUR
+    SetVideoMode(1);
+#else
     SetVideoMode(0);
+#endif
     ResetGraph(0);
     SetGraphDebug(0);
     CdMix(mix.mode[SOUND]);
     rect.x = 0;
     rect.y = 0;
     rect.w = 960;
+#ifdef REGION_EUR
+    rect.h = 511;
+#else
     rect.h = 480;
+#endif
     ClearImage(&rect, 0, 0, 0);
     setMovieBuffers(gMovieInputBuffer0, gMovieInputBuffer1, gMovieRingBuffer, gMovieOutputBuffer);
     setMovieRects(0, 0, 0, 240);
@@ -55,6 +63,10 @@ void main(void) {
     if (padStatus == -1)
         mask = 0;
     id = MOVIE & 0x7FFF;
+#ifdef REGION_EUR
+    sectors = files[id].sectors / 10u;
+    playMovie((u8 *)&files[id].pos, sectors * 99 / 100, 0, mask);
+#else
     sectors = files[id].sectors / 5u;
     __asm__("" : "=r"(sectors) : "0"(sectors)); /* FAKE(asm): preserve load and argument order */
     length = sectors & 0xFFFF;
@@ -68,6 +80,7 @@ void main(void) {
     if (id == 259)
         frames -= 45;
     playMovie(pos, frames, 0, mask);
+#endif
     CdControlB(9, 0, 0);
     switch (MOVIE & 0x7FFF) {
     case 258:
@@ -88,6 +101,11 @@ void main(void) {
     closeSoundDriver();
     disableCounterIrq();
     stopMoviePad();
+#ifdef REGION_EUR
+    StopCallback();
+    ResetGraph(3);
+#else
     ResetGraph(3);
     StopCallback();
+#endif
 }

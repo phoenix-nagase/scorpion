@@ -25,12 +25,17 @@ extern u8 gFlightPlaylist;
 extern void *gDiscBase;
 extern s16 gFlightBank;
 
+extern int SetVideoMode(int);
+
 void main(void) {
     Label label = gFlightLabel; /* FAKE(pad): preserve the unused label copy. */
     ResetCallback();
     gDiscBase = (void *)0x80010000;
     CdInit();
     initDiscPlaylist(&gFlightPlaylist);
+#ifdef REGION_EUR
+    SetVideoMode(1);
+#endif
     ResetGraph(0);
     restoreMissionConfig();
     loadFlightResources();
@@ -45,7 +50,12 @@ void main(void) {
     stopSoundTick();
     closeSoundDriver();
     disableCounterIrq(0xF2000001);
+#ifdef REGION_EUR
+    StopCallback();
+#endif
     stopPadState();
     ResetGraph(3);
+#ifndef REGION_EUR
     StopCallback();
+#endif
 }

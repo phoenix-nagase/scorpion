@@ -98,6 +98,19 @@ void initFlightSprites(void) {
     gFlightScrollTextures[1].clut = GetClut(64, 61);
     initLoaderActor(&gFlightScrollSprites[0].actor, gFlightScrollQuads, gFlightScrollTextures, 1);
     attachTask(gFlightScrollTask, &gFlightScrollSprites[0].actor, 0);
+#ifdef REGION_EUR
+    switch (gLoaderState->nextProgram) {
+    case 5:
+        gFlightScrollSprites[0].index = 0x10B4C;
+        break;
+    case 2:
+        gFlightScrollSprites[0].index = 0xBA00;
+        break;
+    default:
+        gFlightScrollSprites[0].index = 0xD599;
+        break;
+    }
+#else
     switch (gLoaderState->nextProgram) {
     case 5:
         gFlightScrollSprites[0].index = 0xDEC0;
@@ -109,6 +122,7 @@ void initFlightSprites(void) {
         gFlightScrollSprites[0].index = 0xB200;
         break;
     }
+#endif
     gFlightSpinnerTask = addLoaderTask((ActorTask)spinLoaderSprite);
     for (i = 0; i < 8; i++) {
         gFlightSpinnerTextures[i].page = GetTPage(0, 1, 64, 0);

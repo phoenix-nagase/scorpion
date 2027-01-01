@@ -123,7 +123,13 @@ int main(void) {
     closeSoundDriver();
     disableCounterIrq(0xf2000001);
     CdSync(0, 0);
+#ifdef REGION_EUR
+    StopCallback();
+    stopPadState();
+    ResetGraph(3);
+#else
     stopPadState();
     ResetGraph(3);
     StopCallback();
+#endif
 }

@@ -48,7 +48,11 @@ void initLoaderDevices(void) {
 }
 
 void initLoaderScreen(void) {
+#ifdef REGION_EUR
+    SetVideoMode(1);
+#else
     SetVideoMode(0);
+#endif
     ResetGraph(0);
     SetGraphDebug(0);
     gsSetGeometryOffset(160, 88);
@@ -57,12 +61,21 @@ void initLoaderScreen(void) {
     SetDefDrawEnv(&gLoaderFrames[1].draw, 0, 272, 320, 208);
     SetDefDispEnv(&gLoaderFrames[1].display, 0, 64, 320, 240);
     SetDefDispEnv(&gLoaderFrames[0].display, 0, 272, 320, 240);
+#ifdef REGION_EUR
+    gLoaderFrames[0].display.screen.x = 2;
+    gLoaderFrames[0].display.screen.y = 59;
+    gLoaderFrames[0].display.screen.h = 208;
+    gLoaderFrames[1].display.screen.x = 2;
+    gLoaderFrames[1].display.screen.y = 59;
+    gLoaderFrames[1].display.screen.h = 208;
+#else
     gLoaderFrames[0].display.screen.x = -1;
     gLoaderFrames[0].display.screen.y = 32;
     gLoaderFrames[0].display.screen.h = 208;
     gLoaderFrames[1].display.screen.x = -1;
     gLoaderFrames[1].display.screen.y = 32;
     gLoaderFrames[1].display.screen.h = 208;
+#endif
     gLoaderFrameCount = 0;
     setSoundCounter(0xF2000001, 880, 0);
     startSoundCounter(0xF2000001);

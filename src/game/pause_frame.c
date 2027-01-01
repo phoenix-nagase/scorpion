@@ -1,3 +1,4 @@
+#include "frame_timing.h"
 #include "types.h"
 
 extern void DrawSync(int);
@@ -85,14 +86,14 @@ void drawPauseFrame(void) {
     }
     DrawSync(0);
     spacing = readSoundCounter(0xF2000001);
-    if (spacing < 0x10F) {
+    if (spacing < FRAME_EARLY) {
 loop_14:
-        if (readSoundCounter(0xF2000001) < 0x12C) {
+        if (readSoundCounter(0xF2000001) < FRAME_WAIT) {
             goto loop_14; /* FAKE(goto): poll the counter until the next frame. */
         }
         goto block_17; /* FAKE(goto): join the vertical sync path. */
     }
-    if ((u32) (spacing - 0x1FE) >= 0x5BU) {
+    if ((u32) (spacing - FRAME_WINDOW) >= 0x5BU) {
 block_17:
         VSync(0);
     }

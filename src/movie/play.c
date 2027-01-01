@@ -70,7 +70,11 @@ again:
         SetDefDrawEnv(&draw, BACK.x, BACK.y, BACK.w, BACK.h);
         disp.display.w = disp.display.w * 2 / 3;
         disp.rgb24 = 1;
+#ifdef REGION_EUR
+        disp.screen.y = 24;
+#else
         disp.screen.x = -1;
+#endif
         PutDispEnv(&disp);
         PutDrawEnv(&draw);
         SetDispMask(1);

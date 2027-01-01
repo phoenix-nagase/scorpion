@@ -4,13 +4,16 @@ extern void initMissionTables(void);
 extern void gsDefineBuffers(int, int, int, int);
 extern void gsInitGraph(int, int, int, int, s32);
 extern void gsInitViewScale(void);
-extern s16 D_8009EF2C;
+#include "../shared/gs_display.h"
 extern unsigned char gDropMatrix;
 
 void initMissionScreen(void) {
     gsInitGraph(0x140, 0xF0, 0, 1, 0);
     gsDefineBuffers(0, 0, 0, 0xF0);
-    D_8009EF2C = 2;
+    gGsDisplayEnv.screen[0] = 2;
+#ifdef REGION_EUR
+    gGsDisplayEnv.screen[1] = 24;
+#endif
     gsInitViewScale();
     initMissionTables();
     (*(s16 *)((char *)&gDropMatrix + 0x0)) = 0x1000;

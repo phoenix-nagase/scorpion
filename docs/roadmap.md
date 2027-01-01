@@ -75,7 +75,7 @@ all nine executables. Their boot file is `SCES_000.07`. The additional
 `X/PSX.EXE` has the same loadable image as the US boot program.
 The check below regenerates its European header. Japan starts from
 `PSX.EXE` and has seven secondary programs. Its boot entry is
-`0x800139CC`. Neither regional build is complete.
+`0x800139CC`. The Japanese secondary programs are still in progress.
 
 Run `make split`, then `make report` for US verification. Use
 `build/SLUS_000.01.json` for asset-separated section totals and
@@ -93,16 +93,16 @@ Stagecoach recognizes the Japanese root `PSX.EXE` without a
 .venv/bin/python tools/extract.py "/path/to/European data track.bin"
 .venv/bin/python tools/extract.py "/path/to/Japanese data track.bin"
 bash tools/get_toolchain.sh 2.7.2-psx
-make verify-eur-dispatch verify-eur-launcher verify-jpn-boot
+make verify-eur
+make verify-jpn-boot
 .venv/bin/python tools/analysis/regions.py ident
 .venv/bin/python tools/analysis/regions.py funcs -r jpn -p main --top 10
 ```
 
-* Europe matches 43,008 bytes of `X/PSX.EXE` from the linked US payload
-  and an SCES header. The disc starts in a separate launcher at
-  0x800234D4. Stagecoach compares that launcher as European `main`.
-  The [launcher check](../regional/eur/launcher/README.md) verifies the
-  22 launcher-specific C routines and a switch table separately.
+* Europe matches [all nine executables](../regional/eur/README.md)
+  on both the standard and EDC discs. PCSX-Redux reached 0x80023770
+  in the rebuilt launcher. The individual `verify-eur-launcher` target
+  checks only the launcher-specific C and header.
 * Japan rebuilds the entire [boot program](../regional/jpn/main/README.md)
   byte-for-byte, including the regenerated header. The 110 C routines
   account for 24,008 bytes. Startup, system calls and alignment account

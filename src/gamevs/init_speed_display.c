@@ -62,7 +62,12 @@ int initSpeedDisplay(void) {
     temp = (int)&gSpeedUnitIcon.w;
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
     ((short *)temp)[0] = 16;
+#ifdef REGION_EUR
+    ((u8 *)temp)[6] = 24;
+    ((u8 *)temp)[7] = 16;
+#else
     ((u8 *)temp)[6] = 40;
     ((u8 *)temp)[7] = 80;
+#endif
     return 0;
 }

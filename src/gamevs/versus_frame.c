@@ -1,5 +1,11 @@
 #include "types.h"
 
+#ifdef REGION_EUR
+#define VS_COUNTER_OFFSET 32
+#else
+#define VS_COUNTER_OFFSET 0
+#endif
+
 extern int gCueDisabled, gPressedButtons, D_80074588, gTextTableIndex;
 extern int gTintCounter, gRoundDelay, gVsCenterX, gVsScale;
 extern s16 gGsCenter[];
@@ -110,10 +116,10 @@ void updateVersusFrame(void) {
         DrawSync(0);
         tmp = readSoundCounter(0xF2000001);
         __asm__("" : "=r"(tmp) : "0"(tmp)); /* FAKE(asm): preserve load and argument order */
-        if (tmp < 271) {
-            while (readSoundCounter(0xF2000001) < 300) {}
+        if (tmp < 271 + VS_COUNTER_OFFSET) {
+            while (readSoundCounter(0xF2000001) < 300 + VS_COUNTER_OFFSET) {}
             VSync(0);
-        } else if ((value = tmp < 510))
+        } else if ((value = tmp < 510 + VS_COUNTER_OFFSET))
             VSync(0);
         stopSoundCounter(0xF2000001);
         width = 159;

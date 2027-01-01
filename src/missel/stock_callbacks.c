@@ -64,7 +64,11 @@ void registerStockCallbacks(void) {
     gSelectionBankId = finalizeSoundBank(gSelectionBankId);
     if (gSelectionBankId < 0) bootPrintf(gStockLoadError);
     setSequenceTable(gStockSequenceTable, 1, 1);
+#ifdef REGION_EUR
+    setSoundTickMode(0x1032);
+#else
     setSoundTickMode(0x103C);
+#endif
     gSelectionSequence = openSequence(gStockSequence, gSelectionBankId);
     if (gSelectionSequence < 0) bootPrintf(gStockSequenceError);
     SsInit();

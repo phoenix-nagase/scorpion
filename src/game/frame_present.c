@@ -1,3 +1,4 @@
+#include "frame_timing.h"
 #include "types.h"
 
 extern void DrawSync(int);
@@ -23,14 +24,14 @@ void presentMissionFrame(void) {
     int frame;
     DrawSync(0);
     buffer = readSoundCounter(0xF2000001);
-    if (buffer < 0x10F) {
+    if (buffer < FRAME_EARLY) {
 loop_2:
-        if (readSoundCounter(0xF2000001) < 0x12C) {
+        if (readSoundCounter(0xF2000001) < FRAME_WAIT) {
             goto loop_2; /* FAKE(goto): wait for frame counter */
         }
         goto block_5; /* FAKE(goto): share vertical sync */
     }
-    if ((u32) (buffer - 0x1FE) >= 0x5BU) {
+    if ((u32) (buffer - FRAME_WINDOW) >= 0x5BU) {
 block_5:
         VSync(0);
     }

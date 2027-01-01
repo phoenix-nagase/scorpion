@@ -77,10 +77,17 @@ void chooseLoaderScreen(void) {
         PutDrawEnv(&gLoaderFrames[0].draw);
         gLoaderFrames[0].draw.clear = 0;
         gLoaderFrames[1].draw.clear = 0;
+#ifdef REGION_EUR
+        gLoaderFrames[0].display.screen.x = 0;
+        gLoaderFrames[0].display.screen.y = 28;
+        gLoaderFrames[1].display.screen.x = 0;
+        gLoaderFrames[1].display.screen.y = 28;
+#else
         gLoaderFrames[0].display.screen.x = -1;
         gLoaderFrames[0].display.screen.y = 0;
         gLoaderFrames[1].display.screen.x = -1;
         gLoaderFrames[1].display.screen.y = 0;
+#endif
         placeLoaderImage(gLandingImages, 0, 256, 0, 0);
         PutDispEnv(&gLoaderFrames[0].display);
         PutDrawEnv(&gLoaderFrames[0].draw);

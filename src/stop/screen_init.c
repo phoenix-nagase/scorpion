@@ -21,10 +21,16 @@ extern void gsDefineBuffers(short, short, short, short);
 extern SelectionOT gStopOT[];
 extern unsigned gStopTags[][4];
 extern GpuDisplayEnv gGsDisplayEnv;
+#ifdef REGION_EUR
+extern int SetVideoMode(int);
+#endif
 extern void initStopAudio(void), initStopObjects(void), resetStopState(void);
 
 void initStopScreen(void) {
     ResetCallback();
+#ifdef REGION_EUR
+    SetVideoMode(1);
+#endif
     ResetGraph(0);
     CdInit();
     initStopPad();
@@ -48,6 +54,11 @@ void initStopScreen(void) {
     initMenuLights();
     initStopDebug();
     gGsDisplayEnv.screen.x = 2;
+#ifdef REGION_EUR
+    gGsDisplayEnv.screen.y = 24;
+    gGsDisplayEnv.screen.w = 256;
+    gGsDisplayEnv.screen.h = 240;
+#endif
     SetDispMask(1);
 }
 

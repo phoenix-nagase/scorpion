@@ -12,17 +12,26 @@ int gMapStep, gMapDelay, gMapResult;
 extern void initSelectionMap(void);
 extern int updateMapChoice(void);
 
+#ifdef REGION_EUR
+#define VIEW_TOP 3
+#else
+#define VIEW_TOP 0
+#endif
+
 #define RESET_VIEWS() \
         gMapViews[0].x = 0; \
-        gMapViews[0].y = 0; \
+        gMapViews[0].y = VIEW_TOP; \
         gMapViews[0].width = 640; \
-        gMapViews[0].height = 480; \
+        gMapViews[0].height = 480 - VIEW_TOP; \
         gMapViews[1].x = 0; \
-        gMapViews[1].y = 0; \
+        gMapViews[1].y = VIEW_TOP; \
         gMapViews[1].width = 640; \
-        gMapViews[1].height = 480
+        gMapViews[1].height = 480 - VIEW_TOP
 
 int stepSelectionMap(void) {
+#ifdef REGION_EUR
+    volatile int pad[2]; /* FAKE(pad): preserve the European map step's 32-byte frame */
+#endif
     if (gMapResult) {
         int result = gMapResult;
         if (!gMapDelay) gMapDelay = 8;

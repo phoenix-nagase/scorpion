@@ -134,9 +134,11 @@ int handleStockInput(void) {
     }
     if (gStockState == 1) gSelectionTransforms[0].p.y -= 2;
     if (gStockState == 2) {
+#ifndef REGION_EUR
         gSelectionBackdrop[0] = 4;
         gSelectionBackdrop[1] = 4;
         gSelectionBackdrop[2] = 4;
+#endif
         return gStockMenuResult;
     }
     return 0;

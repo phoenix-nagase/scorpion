@@ -3,6 +3,17 @@ import unittest
 from prologue import prepare
 
 
+class TapeSetupTest(unittest.TestCase):
+    def test_move_only_independent_saves(self):
+        head = '\ninitFlightHud:\n'
+        save = '\tsubu\t$sp,$sp,24\n\tsw\t$31,16($sp)\n'
+        loads = '\tlw\t$4,gFlightTurnScale\n\tlw\t$4,gAimWarningLimit\n'
+        self.assertEqual(prepare(head + save + loads), head + loads + save)
+        for blocked in ('\tjal\tother\n', '\tlw\t$2,0($sp)\n'):
+            text = head + save + loads.replace('\n\t', '\n' + blocked + '\t')
+            self.assertEqual(prepare(text), text)
+
+
 class PrologueTest(unittest.TestCase):
     head = "\t.fmask\t0x00000000,0\n\tlw\t$2,flag\n\tsubu\t$sp,$sp,32\n"
     save0 = "\tsw\t$16,16($sp)\n"

@@ -1,12 +1,12 @@
 #include "types.h"
 #include "scene.h"
+#include "../shared/gs_display.h"
 
 extern void gsClearOT(int, int, void *);
 extern void gsDefineBuffers(int, int, int, int);
 extern void gsInitGraph(int, int, int, int, s32);
 extern void gsInitViewScale(void);
 u32 gVersusTags[4][2048];
-extern s16 D_80085894;
 extern SelectionOT *gAimTable;
 extern SelectionOT gTextOrderTables[4];
 
@@ -27,5 +27,8 @@ void initSelectionScreen(void) {
     gsClearOT(0, 0, &gTextOrderTables[2]);
     gsClearOT(0, 0, &gTextOrderTables[3]);
     gsInitViewScale();
-    D_80085894 = 2;
+    gGsDisplayEnv.screen[0] = 2;
+#ifdef REGION_EUR
+    gGsDisplayEnv.screen[1] = 24;
+#endif
 }

@@ -90,6 +90,7 @@ def main():
             total += end - start
     print(f"SCES_000.07: {len(UNITS)} C functions, {total:,} code bytes, "
           "20 jump table bytes and the EXE header match")
+    return header
 
 
 if __name__ == "__main__":

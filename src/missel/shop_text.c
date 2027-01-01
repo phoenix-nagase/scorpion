@@ -30,7 +30,11 @@ int stepShopText(void) {
         drawMenuText(({ register int x __asm__("$4") = 32; x; }), 416, gShopTextBottom); /* FAKE(asm): set x separately for each text line */
         if (gSelectionPadHeld[0] & 0x20) { register int skip __asm__("$2") = 1; gShopTextFast = skip; } /* FAKE(asm): keep fast-forward value local */
         if (gShopTextRow >= 2) {
+#ifdef REGION_EUR
+            gShopTextDelay = 64;
+#else
             gShopTextDelay = 88;
+#endif
             gShopTextFast = 0;
             gShopModeLocal++;
             break;
