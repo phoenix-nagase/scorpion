@@ -18,13 +18,19 @@ void runEndingLoop(void) {
     do {
         updateMissionFrame();
         drawMissionEnding();
+#ifdef REGION_JPN
+        clearTransientObjects();
+        presentMissionFrame();
+#endif
         if (gCampaignStage == 0xA) {
             drawEndingText(3);
         } else if (gWarningTimer == -0x3C) {
             updateSoundCue(0x25);
         }
+#ifndef REGION_JPN
         clearTransientObjects();
         presentMissionFrame();
+#endif
         if ((gEndingTimer == 0) && (gEndingStep == 0x14)) {
             gViewMode = 7;
         }

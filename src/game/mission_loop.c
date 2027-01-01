@@ -152,7 +152,9 @@ s32 runMission(void) {
     }
     countDestroyedTargets();
     initGlyphQueue();
+#ifndef REGION_JPN
     initEndingText();
+#endif
     switch (gMissionMode) {
     case 1:
         runWarningLoop();

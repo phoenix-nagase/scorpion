@@ -600,7 +600,7 @@ PROLOGUE_UNITS := game/place_terrain game/mission_lights game/run_alt_ending gam
             game/drop_special game/drop_timed gamevs/trail_emitter game/guide_attack game/debris game/flight_normal game/flight_ending game/burst_attack game/bomb_attack game/falling_object game/rotating_object game/turret game/update_shadow gamevs/update_shadow game/update_projectile game/compute_velocity shared/gs_batch_color_ft3
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): scripts/prologue.py
 $(PROLOGUE_UNITS:%=$(BUILD)/src/%.c.o): SHARE_PROLOGUE := 1
-ifeq ($(REGION_DEF),-DREGION_EUR)
+ifneq ($(filter -DREGION_EUR -DREGION_JPN,$(REGION_DEF)),)
 $(BUILD)/src/game/init_flight_hud.c.o: SHARE_PROLOGUE := 1
 endif
 
@@ -884,3 +884,15 @@ verify-eur: verify
 	$(PYTHON) regional/secondary.py eur loader --launcher
 	$(PYTHON) regional/eur/launcher/build.py
 	$(PYTHON) regional/eur/build.py
+
+.PHONY: verify-jpn
+verify-jpn: verify-jpn-boot
+	@set -e; for program in loader movie game gamevs stop missel tittle; do \
+		$(PYTHON) regional/secondary.py jpn $$program; \
+	done
+	$(PYTHON) regional/secondary.py jpn game --wide
+	$(PYTHON) regional/secondary.py jpn stop --wide
+	@set -e; for group in sdk menus playback versus flight; do \
+		$(PYTHON) regional/jpn/$$group/verify.py; \
+	done
+	$(PYTHON) regional/jpn/report.py

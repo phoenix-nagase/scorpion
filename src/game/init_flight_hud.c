@@ -30,7 +30,7 @@ extern int gTargetView;
 extern int gFlightTurnScale, gAimWarningLimit;
 
 void initFlightHud(void) {
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     register int value __asm__("$2"); /* FAKE(asm): scale accumulator */
     register int temp __asm__("$3"); /* FAKE(asm): retain intermediate */
     int factor;

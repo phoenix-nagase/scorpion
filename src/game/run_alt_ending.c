@@ -23,9 +23,15 @@ void runAltEnding(void) {
     do {
         updateMissionFrame();
         drawAltEnding();
+#ifdef REGION_JPN
+        clearTransientObjects();
+        presentMissionFrame();
+        drawEndingText(index);
+#else
         drawEndingText(index);
         clearTransientObjects();
         presentMissionFrame();
+#endif
         if (!gEndingTimer && gEndingStep == step) gViewMode = mode;
         __asm__("" : : : "memory"); /* FAKE(asm): reload object fields */
         if (gViewMode == mode) fadeFlightVolume();

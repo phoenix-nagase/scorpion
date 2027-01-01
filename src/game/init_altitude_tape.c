@@ -97,7 +97,7 @@ void initAltitudeTape(void) {
     temp = (int)&gAltitudeTapePointer.u;
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
     ((u8 *)temp)[0] = 128;
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     offset = 16;
     ((u8 *)temp)[1] = offset;
 #else
@@ -114,7 +114,7 @@ void initAltitudeTape(void) {
     initHudSprite((HudSprite *)a);
     temp = (int)&gAltitudeTapeUnit.w;
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     ((short *)temp)[0] = 24;
     ((u8 *)temp)[6] = 40;
     ((u8 *)temp)[7] = offset;
@@ -128,7 +128,7 @@ void initAltitudeTape(void) {
     value = ((int *)a)[0];
     b = (int)gAltitudeTapeUnitPos;
     __asm__("" : "=r"(b) : "0"(b)); /* FAKE(asm): preserve load and argument order */
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     ((int *)b)[0] = value - 12;
 #else
     ((int *)b)[0] = value - 4;

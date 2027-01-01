@@ -1442,7 +1442,6 @@ gGsDrawEnv = 0x800856C0;
 gGridSprites = 0x8008571C;
 gTwistCenters = 0x80085884;
 gGsDisplayEnv = 0x8008588C;
-D_80085894 = 0x80085894;
 gFlightParticles = 0x800858A0;
 gSequenceBusy = 0x800864A0;
 gTwistLowerRanges = 0x800864A4;

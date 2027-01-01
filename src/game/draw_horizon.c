@@ -103,14 +103,22 @@ void drawHorizon(void) {
         v = 6;
         __asm__("" : "=r"(v) : "0"(v)); /* FAKE(asm): preserve load and argument order */
         v = width / v;
+#ifdef REGION_JPN
+        u = 8192;
+#else
         u = 7864;
+#endif
         v += 328;
     } else {
         v = 1024 - width;
         u = 3;
         __asm__("" : "=r"(u) : "0"(u)); /* FAKE(asm): preserve load and argument order */
         v /= u;
+#ifdef REGION_JPN
+        u = 8192;
+#else
         u = 7964;
+#endif
         v += 228;
     }
     width = u / v;

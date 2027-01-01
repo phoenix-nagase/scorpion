@@ -102,7 +102,7 @@ void initSpeedTape(void) {
     temp = (int)&gSpeedTapePointer.u;
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
     ((u8 *)temp)[0] = 120;
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     offset = 16;
     ((u8 *)temp)[1] = offset;
 #else
@@ -119,7 +119,7 @@ void initSpeedTape(void) {
     initHudSprite((HudSprite *)a);
     temp = (int)&gSpeedTapeUnit.w;
     __asm__("" : "=r"(temp) : "0"(temp)); /* FAKE(asm): preserve load and argument order */
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     ((short *)temp)[0] = 40;
     ((u8 *)temp)[6] = 0;
     ((u8 *)temp)[7] = offset;
@@ -133,7 +133,7 @@ void initSpeedTape(void) {
     value = ((int *)a)[0];
     b = (int)gSpeedTapeUnitPos;
     __asm__("" : "=r"(b) : "0"(b)); /* FAKE(asm): preserve load and argument order */
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     ((int *)b)[0] = value - 20;
 #else
     ((int *)b)[0] = value - 8;

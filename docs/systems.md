@@ -213,6 +213,16 @@ three sound bank opening wrappers also match in LOADER, GAME, GAMEVS,
 TITTLE and MISSEL. Keep these wrappers separate from the tick routines
 because their placement varies by program.
 
+## GAME radio captions
+
+The Japanese pause screen at 0x800255B8 toggles the caption setting
+with button masks 4 and 8. It selects the on or off label and shortens
+the cue timer to one tick when disabling captions. Save and restore
+use bit 1 of the mission flags. The corresponding US variable at
+0x8009DAE8 is `gCaptionsDisabled`. US restore sets it to one and save
+clears the bit. Sound playback still runs before the flag gates
+`loadCueText`, and the cue panel checks the same flag.
+
 ## Mission objects and aircraft speed
 
 In GAME the pointer table and the contiguous object pool have different

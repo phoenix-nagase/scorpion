@@ -23,7 +23,7 @@ def placements(prog):
             yield kind, int(addr, 16), int(size, 16), path
 
 
-def resolver(mp):
+def resolver(mp, small=None):
     calls = defaultdict(Counter)
     for u, (v, kind) in mp.code.items():
         first, second = mp.shape(mp.usa, u)[3], mp.shape(mp.other, v)[3]
@@ -44,7 +44,7 @@ def resolver(mp):
         if b is None and mp.in_code(a):
             near = keys[max(0, bisect_right(keys, a) - 1)]
             b = a + anchors[near] - near
-        if abs(a - mp.usa.gp) < 0x8000 and (b is None or abs(b - mp.other.gp) >= 0x8000):
+        if (small is None or a in small) and abs(a - mp.usa.gp) < 0x8000 and (b is None or abs(b - mp.other.gp) >= 0x8000):
             b = a + mp.other.gp - mp.usa.gp
         return b if b is not None else a
     return resolve
@@ -61,8 +61,8 @@ def prepare(region, prog, start=None, end=None):
     return build
 
 
-def run(region, prog, launcher=False):
-    out = Path('build/regions') / region / prog
+def run(region, prog, launcher=False, wide=False):
+    out = Path('build/reg-native' if wide else 'build/regions') / region / prog
     out.mkdir(exist_ok=True, parents=True)
     source = prepare('usa', prog, *regions.P.program(prog).text)
     if launcher:
@@ -76,8 +76,16 @@ def run(region, prog, launcher=False):
             other.end = {'eur':0x800970f0,'jpn':0x8008c010}[region]
     mp = Mapping.from_builds(source, other)
     target = mp.other
-    resolve = resolver(mp)
+    listing = subprocess.check_output([CROSS+'nm','-g','--defined-only', BASE/f'{prog}.elf'], text=True)
     objects = list(placements(prog))
+    small = None
+    if wide:
+        # Preserve distant Japanese globals unless an actual GP load needs them.
+        paths = sorted({path for *_, path in objects})
+        relocs = subprocess.check_output([CROSS+'objdump', '-r', *paths], text=True)
+        names = set(re.findall(r'R_MIPS_GPREL16\s+(\w+)', relocs))
+        small = {int(a, 16) for a, _, n in (row.split() for row in listing.splitlines()) if n in names}
+    resolve = resolver(mp, small)
     script = [f'_gp = 0x{target.gp:X};', 'SECTIONS {']
     text = {}
     for i, (kind, start, length, path) in enumerate(objects):
@@ -86,7 +94,6 @@ def run(region, prog, launcher=False):
         if kind == 'text':
             text[start] = (i, addr)
     script += ['/DISCARD/ : { *(*) }', '}']
-    listing = subprocess.check_output([CROSS+'nm','-g','--defined-only', BASE/f'{prog}.elf'], text=True)
     for line in listing.splitlines():
         value, kind, name = line.split()
         if name == '_gp' or not re.fullmatch(r'[a-zA-Z_]\w*', name):
@@ -144,7 +151,10 @@ if __name__ == '__main__':
     parser.add_argument('region', choices=['eur','jpn'])
     parser.add_argument('program', choices=PROGRAMS)
     parser.add_argument('--launcher', action='store_true', help='map the US loader SDK to SCES_000.07')
+    parser.add_argument('--wide', action='store_true', help='only constrain GP-relative symbols')
     args = parser.parse_args()
+    if args.wide and (args.region != 'jpn' or args.program not in ('game', 'stop')):
+        parser.error('--wide requires Japanese GAME or STOP')
     if args.launcher and (args.region, args.program) != ('eur', 'loader'):
         parser.error('--launcher requires eur loader')
-    run(args.region, args.program, args.launcher)
+    run(args.region, args.program, args.launcher, args.wide)

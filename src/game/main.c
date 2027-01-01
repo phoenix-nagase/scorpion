@@ -19,7 +19,12 @@ extern void restoreMissionConfig(void);
 extern void saveMissionConfig(void);
 extern void stopPadState(void);
 extern void stopSoundTick(void);
-typedef struct { char bytes[9]; } Label;
+#ifdef REGION_JPN
+#define FLIGHT_LABEL_SIZE 14
+#else
+#define FLIGHT_LABEL_SIZE 9
+#endif
+typedef struct { char bytes[FLIGHT_LABEL_SIZE]; } Label;
 extern Label gFlightLabel;
 extern u8 gFlightPlaylist;
 extern void *gDiscBase;
@@ -50,12 +55,12 @@ void main(void) {
     stopSoundTick();
     closeSoundDriver();
     disableCounterIrq(0xF2000001);
-#ifdef REGION_EUR
+#if defined(REGION_EUR) || defined(REGION_JPN)
     StopCallback();
 #endif
     stopPadState();
     ResetGraph(3);
-#ifndef REGION_EUR
+#if !defined(REGION_EUR) && !defined(REGION_JPN)
     StopCallback();
 #endif
 }

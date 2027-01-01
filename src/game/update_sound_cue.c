@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern short gCuePriorities[], gCueSounds[], gCueDurations[];
-extern int gCurrentCue, gControllerReady, gCueState, gCueTimer;
+extern int gCurrentCue, gCaptionsDisabled, gCueState, gCueTimer;
 extern void stopSoundCue(int), playSoundCueAlt(int, int, int), loadCueText(int);
 
 int updateSoundCue(int index) {
@@ -36,7 +36,7 @@ int updateSoundCue(int index) {
     __asm__("" : "=r"(a) : "0"(a)); /* FAKE(asm): preserve load and argument order */
     playSoundCueAlt(a, 127, 127);
     gCueTimer = *(short *)((int)gCueDurations + offset);
-    value = gControllerReady;
+    value = gCaptionsDisabled;
     gCurrentCue = cue;
     if (value) return 1;
     gCueState = cue;

@@ -66,7 +66,11 @@ void updateEngineSound(void) {
             distance = b;
         }
     } while (++i < 64);
+#ifdef REGION_JPN
+    if (distance < 8192) {
+#else
     if (!gMissionMode && distance < 8192) {
+#endif
         a = nearest << 2;
         value = (int)gFlightObjects;
         a += value;

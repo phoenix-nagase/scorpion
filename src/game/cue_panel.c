@@ -15,7 +15,7 @@ typedef struct {
 
 extern void GsSortSprite(HudSprite *, void *, int);
 extern void *gAimTable;
-extern int gCueState, gControllerReady, gTargetView;
+extern int gCueState, gCaptionsDisabled, gTargetView;
 extern HudSprite gCuePanel;
 extern char gCueBackdrop[];
 extern void gsSortBox(void *, void *, int);
@@ -28,7 +28,7 @@ void drawCuePanel(void) {
         __asm__(""); /* FAKE(asm): preserve load and argument order */
         GsSortSprite(&gCuePanel, table, 1);
     }
-    if ((!gTargetView || gCueState) && !gControllerReady) {
+    if ((!gTargetView || gCueState) && !gCaptionsDisabled) {
         table = gAimTable;
         __asm__(""); /* FAKE(asm): preserve load and argument order */
         gsSortBox(gCueBackdrop, table, 1);

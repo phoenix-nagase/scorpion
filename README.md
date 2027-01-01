@@ -95,6 +95,7 @@ project under the [MIT license](STAGECOACH-LICENSE).
 
 All nine [European executables](regional/eur/README.md) and the
 [Japanese boot executable](regional/jpn/main/README.md) rebuild exactly.
+The [Japanese secondary programs](regional/jpn/README.md) have 4,758 verified functions.
 See [regional checks](docs/roadmap.md#regional-checks) for commands.
 The public progress report measures the US build only. Run
 `make test-redux` after building to check that PCSX-Redux reaches the

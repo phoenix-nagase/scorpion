@@ -18,12 +18,17 @@ extern int gCampaignStage, gMissionMode, gWingmanEnabled;
 extern int gMissionFactorA, gMissionFactorB, gDifficulty;
 extern int gMissionField138, gMissionField13C, gMissionField150;
 
+extern int gCaptionsDisabled;
+
 void saveMissionConfig(void) {
     gDiscBase->field138 = gMissionField138;
     gDiscBase->field13C = gMissionField13C;
     gDiscBase->factorA = gMissionFactorA;
     gDiscBase->factorB = gMissionFactorB;
     gDiscBase->flags &= ~2;
+#ifdef REGION_JPN
+    gDiscBase->flags |= (gCaptionsDisabled << 1) & 2;
+#endif
     switch (gMissionMode) {
     case 2:
         if (gCampaignStage != 19) {

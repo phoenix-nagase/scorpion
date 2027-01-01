@@ -18,7 +18,7 @@ extern int gMissionFactorA, gMissionFactorB, gDifficulty;
 extern int gMissionField138, gMissionField13C, gMissionField150;
 extern int gMissionField1C, gControllerLayout, gUseNegcon;
 extern int gMissionField120, gSelectedWingman, gMissionSlot;
-extern int gControllerReady, gControllerBindings[];
+extern int gCaptionsDisabled, gControllerBindings[];
 extern int gTwistCenter, gTwistLowerRange, gTwistUpperRange;
 extern u8 gMissionFlags[];
 
@@ -48,11 +48,22 @@ void restoreMissionConfig(void) {
     gMissionSlot = gDiscBase->slot;
     __asm__("" : : : "memory"); /* FAKE(asm): keep the controller settings loads after the mission fields */
     diff = saved->difficulty;
+#ifdef REGION_JPN
+    __asm__(""); /* FAKE(asm): keep the config loads ordered */
+    gDifficulty = diff;
+    __asm__(""); /* FAKE(asm): write difficulty before reading saved flags */
+    diff = saved->flags;
+    __asm__(""); /* FAKE(asm): finish config loads before setting up bindings */
+    i = 0;
+    use = gUseNegcon;
+    gCaptionsDisabled = (diff & 2) >> 1;
+#else
     use = gUseNegcon;
     __asm__(""); /* FAKE(asm): read the controller type before the loop setup */
     gDifficulty = diff;
     i = 0;
-    gControllerReady = 1;
+    gCaptionsDisabled = 1;
+#endif
     layout = gControllerLayout;
     dest = gControllerBindings;
     __asm__(""); /* FAKE(asm): delay the config pointer reload */

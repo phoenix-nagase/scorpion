@@ -18,6 +18,10 @@ extern void stopSoundCounter(int);
 extern void updateDebugButtons(void);
 extern void updateDiscTrack(void);
 extern s32 gPauseDelay;
+#ifdef REGION_JPN
+extern s32 gPressedButtons, gCaptionsDisabled, gCueTimer;
+extern u8 gCaptionOnLabel, gCaptionOffLabel;
+#endif
 extern u8 D_8008CD50;
 extern u8 D_8008CD54;
 extern u8 D_8008CD58;
@@ -55,9 +59,24 @@ void drawPauseFrame(void) {
     updateFlightCamera();
     queueMissionScene();
     gTextBufferIndex = gTextTableIndex;
+#ifdef REGION_JPN
+    if ((gPressedButtons & 4) || (gPressedButtons & 8)) {
+        gPauseDelay = 18;
+        gCaptionsDisabled ^= 1;
+        if (gCaptionsDisabled)
+            gCueTimer = 1;
+    }
+#endif
     timeLeft = gPauseDelay - 1;
     gPauseDelay = timeLeft;
+#ifdef REGION_JPN
+    if (timeLeft > 0) {
+        if (gCaptionsDisabled) drawDebugText(120, 140, &gCaptionOffLabel);
+        else drawDebugText(120, 140, &gCaptionOnLabel);
+    } else {
+#else
     if (timeLeft <= 0) {
+#endif
         gPauseDelay = 0;
     }
     elapsed = gPauseTime + 1;

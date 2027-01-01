@@ -53,10 +53,10 @@ allocation. The data denominator may change with new evidence.
 MOVIE uses the same 16-byte file record as the boot program and a
 shared display structure across decoding and playback. GAMEVS now
 sets ordering table depth and tag pointers through named fields.
-The source scan flags 2,556 raw offset expressions across program builds.
-Prioritize GAME (998), GAMEVS (748) and MISSEL (605). Review callback
+The source scan flags 2,572 raw offset expressions across program builds.
+Prioritize GAME (1,008), GAMEVS (752) and MISSEL (606). Review callback
 signatures and the 34 prototype annotations before removing register or
-stack constraints. The 5,079 steering annotations include intentional
+stack constraints. The 5,091 steering annotations include intentional
 SDK instruction choices.
 
 ## Phase 15 · Validation and regional assessment
@@ -94,7 +94,7 @@ Stagecoach recognizes the Japanese root `PSX.EXE` without a
 .venv/bin/python tools/extract.py "/path/to/Japanese data track.bin"
 bash tools/get_toolchain.sh 2.7.2-psx
 make verify-eur
-make verify-jpn-boot
+make verify-jpn
 .venv/bin/python tools/analysis/regions.py ident
 .venv/bin/python tools/analysis/regions.py funcs -r jpn -p main --top 10
 ```
@@ -108,6 +108,8 @@ make verify-jpn-boot
   account for 24,008 bytes. Startup, system calls and alignment account
   for another 428 bytes. `make verify-jpn-frame` remains available for
   checking just the three frame routines with the US compiler.
+  The [secondary inventory](../regional/jpn/README.md) tracks 4,758
+  verified functions and 824 open US references across seven programs.
 
 For disc boot checks, use a local data track with
 `.venv/bin/python tools/redux.py --disc IMAGE --until ADDRESS --timeout 75`.
